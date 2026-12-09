@@ -1,0 +1,7 @@
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); padding: var(--s-2) var(--s-3); margin-bottom: var(--s-3); background: var(--act-tint, #fdf3d9); border: 1px solid var(--act, #E9B949); border-radius: var(--radius); font-size: var(--fs-sm); }
+.line { margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.card { flex: 1 1 260px; }
+.card summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 650; color: var(--brand); }
+.card p { margin: var(--s-1) 0 0; }
+.small { color: var(--muted); }
+.end { margin-left: auto; min-height: 44px; display: inline-flex; align-items: center; font-weight: 650; }

@@ -53,3 +53,17 @@ of prototype scope.
 - **Answer-first:** lawyer replies open with the number ("22 of 60 ULAS hours, 412 days left.") and link to the screen with the detail.
 - **Parts:** transcript (live log), suggested-reply chips (only the latest set is active), text box (Enter sends), "Scripted, not AI" label, "Start over", short bilingual notice above the box plus the full notice under the panel, summary and redaction cards before the brief is made.
 - **Rules:** C5 (notice, no case advice), C7 (consent asked in the chat before the story; reuses the form's consent), D15/D34 (scripted, nothing leaves the browser), M18 (answers unreviewed).
+
+## 9. Evidence and test sessions (grill round 1)
+
+### `/evidence`
+- **Question it answers:** what does the team believe, and how is it testing that?
+- **Answer-first line:** "0 of 9 experiments run. 10 assumptions mapped, 1 Learning Card so far."
+- **Parts:** counts against targets, assumptions 2×2 (critical/less critical × little evidence/tested), assumption table, experiment cards (measure, pass, if it fails, result), Learning Cards.
+- **Rule:** aggregated and anonymised results only. Zeros stay visible.
+
+### `/admin/test` and the test bar
+- **Question it answers:** how did each participant do against the pass marks?
+- **Parts:** start form (participant code, scenario, language), running-session panel, results table (E2, E3), sessions table, CSV download, clear with confirmation.
+- **Test bar:** on every page during a session; "Read the card" disclosure; End session.
+- **Brief test (lawyer sessions):** on the brief page; yes/no "decidable from this page", checkboxes for what is missing, saves time taken. No free text.

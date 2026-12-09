@@ -1,4 +1,5 @@
 "use client";
+import { logStep } from "@/lib/testlog";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -46,6 +47,7 @@ export default function Describe() {
     if (form.story.trim().length < 10) { setError(true); document.getElementById("story")?.focus(); return; }
     setError(false);
     set((x) => ({ ...x, intake: intake() }));
+    logStep("story-submitted", { chars: form.story.trim().length, wantsGiven: !!form.wants, otherPartyGiven: !!form.otherParty.trim(), deadlineGiven: !!form.deadline, fil: lang === "fil" });
     setStep("check");
     window.scrollTo({ top: 0 });
   };
@@ -58,6 +60,7 @@ export default function Describe() {
     setTimeout(() => setMaking(3), fast * 2);
     setTimeout(() => {
       set((x) => ({ ...x, draft: buildBrief(intake()) }));
+      logStep("brief-made", { viaChat: false });
       router.push("/describe/review/");
     }, fast * 3);
   };
@@ -105,6 +108,7 @@ export default function Describe() {
                   return;
                 }
                 set((x) => ({ ...x, consent: { store: true, read: true, share: true } }));
+                logStep("consent-given", { viaChat: false });
                 setStep("story");
               }}>{t("c.continue")}</button>
           </div>

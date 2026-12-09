@@ -86,6 +86,8 @@ export default function Page() {
         </ul>
         <p className="hint">These follow the business plan&rsquo;s reading of the CPRA. A lawyer has not yet reviewed them.</p>
       </section>
+
+      <p className={s.evidence}>What we assume, how we are testing it, and what we have learned so far: <Link href="/evidence/">see the evidence</Link>.</p>
     </div>
   );
 }

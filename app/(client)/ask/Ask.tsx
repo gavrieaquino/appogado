@@ -2,6 +2,7 @@
 // Client assistant (decision D34): tell the problem as a chat, or ask a general question. Intake
 // ends in the same brief review as the form (/describe/review/), so it leads to a brief in a
 // lawyer's inbox (problem constraint 2). Scripted: keyword rules in the browser, nothing is sent.
+import { logStep } from "@/lib/testlog";
 import Link from "next/link";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -33,9 +34,11 @@ export default function Ask() {
   const save = (turns: Turn[], state: ClientState) => set((x) => ({ ...x, chat: { ...x.chat, client: { turns, state } } }));
 
   const onAction = (a: ChatAction) => {
-    if (a.type === "consent") set((x) => ({ ...x, consent: a.consent }));
+    if (a.type === "consent") { set((x) => ({ ...x, consent: a.consent })); logStep("consent-given", { viaChat: true }); }
     if (a.type === "handoff") {
       set((x) => ({ ...x, intake: a.intake, draft: buildBrief(a.intake) }));
+      logStep("chat-handoff", { fil: lang === "fil" });
+      logStep("brief-made", { viaChat: true });
       router.push("/describe/review/");
     }
     if (a.type === "to-form") {

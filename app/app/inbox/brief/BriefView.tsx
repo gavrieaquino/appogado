@@ -9,6 +9,9 @@ import { translate } from "@/lib/i18n";
 import BriefCard from "@/components/BriefCard";
 import BottomSheet from "@/components/BottomSheet";
 import Term from "@/components/Term";
+import { logStep, useTestLog } from "@/lib/testlog";
+import { scenarioById } from "@/lib/scenarios";
+import BriefTest from "./BriefTest";
 import s from "./brief.module.css";
 
 type Conflict = "none" | "yes" | "unsure" | null;
@@ -23,6 +26,7 @@ export default function BriefView() {
   const [ask, setAsk] = useState("");
   const [askError, setAskError] = useState(false);
   const conflictRef = useRef<HTMLFieldSetElement>(null);
+  const planted = scenarioById(useTestLog().active?.scenario ?? "")?.plantedConflict === id;
   // Accept stays locked until the conflict check (rule C10), but remains focusable and
   // explains itself on click instead of being a dead, unfocusable button.
   const tryAccept = (as: "paid" | "probono") => {
@@ -66,7 +70,7 @@ export default function BriefView() {
         <p className="small">Other side named in this brief: <strong>{brief.otherParty}</strong>. Do you or your office act for this person, or have a personal link to them?</p>
         {([["none", "No conflict"], ["yes", "Yes, there is a conflict"], ["unsure", "Not sure yet"]] as const).map(([v, l]) => (
           <label key={v} className={s.radio}>
-            <input type="radio" name="conflict" checked={conflict === v} onChange={() => { setConflict(v); if (v === "yes") { setMode("decline"); setReason(REASONS[0]); } }} />
+            <input type="radio" name="conflict" checked={conflict === v} onChange={() => { setConflict(v); logStep("conflict-answered", { planted, conflictYes: v === "yes", conflictNone: v === "none", conflictUnsure: v === "unsure" }); if (v === "yes") { setMode("decline"); setReason(REASONS[0]); } }} />
             {l}
           </label>
         ))}
@@ -119,6 +123,7 @@ export default function BriefView() {
         <div className="btn-row no-print" style={{ marginTop: "var(--s-3)" }}>
           <button className="btn" onClick={() => window.print()}>Print brief</button>
         </div>
+        <BriefTest briefId={brief.id} />
       </div>
       <div className={`${s.side} no-print`}>
         <BottomSheet peek={<p className={s.peek} aria-live="polite">{status}</p>} openLabel="Show decision" closeLabel="Hide decision">
