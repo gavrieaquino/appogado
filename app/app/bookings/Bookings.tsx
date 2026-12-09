@@ -6,6 +6,7 @@ import { closeBooking, scheduleBooking } from "@/lib/actions";
 import { DEMO_TODAY, fmtDate, fmtHours } from "@/lib/demo";
 import type { Booking } from "@/lib/types";
 import { Answer } from "@/components/Honest";
+import SubTabs, { MATTER_TABS } from "@/components/SubTabs";
 import s from "./bookings.module.css";
 
 function Row({ b }: { b: Booking }) {
@@ -71,7 +72,8 @@ export default function Bookings() {
   const toSchedule = all.filter((b) => b.status === "to-schedule").length;
   return (
     <div className="page-in">
-      <Answer kicker="Bookings">
+      <SubTabs label="Matters" tabs={MATTER_TABS} />
+      <Answer kicker="Appointments">
         {next ? `Next: ${fmtDate(next.date!)} at ${next.time}, ${next.tag === "probono" ? "pro bono" : "paid"}.` : "No upcoming appointments."} {toSchedule ? `${toSchedule} to schedule.` : ""}
       </Answer>
       {GROUPS.map((g) => {

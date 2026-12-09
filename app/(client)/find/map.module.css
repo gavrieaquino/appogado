@@ -115,3 +115,6 @@
 
 /* Map controls ride above the phone sheet (Apple Maps / Turo pattern) */
 .side :global(.leaflet-bottom) { bottom: var(--sheet-h, 0px); transition: bottom var(--spring-spatial-ms) var(--spring-spatial); }
+.pfacts { margin: 0 0 var(--s-2); display: grid; gap: var(--s-1); }
+.pfacts dt { color: var(--muted); font-size: var(--fs-xs); font-weight: 650; }
+.pfacts dd { margin: 0; font-size: var(--fs-sm); }

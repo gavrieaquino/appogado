@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useBriefs, useUlas } from "@/lib/useLawyer";
 import { minimumBasis, personalLine, portalRows, ULAS_CONFIG, type UlasMode } from "@/lib/ulas";
 import { DEMO_TODAY, fmtDate, fmtHours, fmtNum, peso } from "@/lib/demo";
-import { logHours } from "@/lib/actions";
+import { evidenceFor, logHours } from "@/lib/actions";
+import { useDemo } from "@/lib/store";
 import { downloadCsv } from "@/lib/csv";
 import { fullName, me } from "@/lib/data";
 import { Answer, Honest } from "@/components/Honest";
@@ -16,6 +17,7 @@ import s from "./ulas.module.css";
 export default function Ulas() {
   const { hours, sum, setMode } = useUlas();
   const briefs = useBriefs();
+  const [demo] = useDemo();
   const proBonoMatters = briefs.filter((b) => b.status === "accepted" && b.acceptedAs === "probono");
   const [form, setForm] = useState({ date: DEMO_TODAY, matter: proBonoMatters[0]?.id ?? "other", other: "", hours: "1" });
   const [pesos, setPesos] = useState("");
@@ -30,7 +32,7 @@ export default function Ulas() {
     const h = Number(form.hours);
     if (!(h > 0)) return;
     const title = form.matter === "other" ? form.other.trim() || "Other legal aid activity" : matterTitle(form.matter) ?? "Pro bono matter";
-    logHours({ date: form.date, matter: title, briefId: form.matter === "other" ? undefined : form.matter, hours: h });
+    logHours({ date: form.date, matter: title, briefId: form.matter === "other" ? undefined : form.matter, hours: h, evidence: form.matter === "other" ? "attendance" : evidenceFor(form.matter, demo.sent) });
     setLogged(`${fmtHours(h)} logged for ${title}.`);
   };
 

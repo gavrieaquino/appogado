@@ -1,0 +1,11 @@
+.wrap { max-width: 760px; }
+.lead { max-width: 62ch; }
+.order { color: var(--muted); font-size: var(--fs-sm); }
+.chosen { font-weight: 600; }
+.list { display: grid; gap: var(--s-4); margin: var(--s-4) 0 0; padding: 0; list-style: none; }
+.form { display: grid; gap: var(--s-2); margin-top: var(--s-3); padding-top: var(--s-3); border-top: 1px solid var(--line); }
+.form input { min-height: 44px; }
+.h3 { margin: 0; font-size: 1.05rem; }
+.small { margin: 0; color: var(--muted); font-size: var(--fs-sm); }
+.err { margin: 0; color: var(--warn-ink); font-size: var(--fs-sm); font-weight: 600; }
+.demo { margin: 0; font-size: var(--fs-xs); color: var(--muted); }

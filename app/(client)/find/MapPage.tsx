@@ -1,5 +1,7 @@
 "use client";
-// Map-first "Near you" page for the Quezon City pilot (decision D29), built on the gis-ui-kit
+// Map-first "Free legal help near you" page for the Quezon City pilot (D29, repurposed in D43): law
+// school clinics, the Public Attorney's Office, IBP legal aid and barangay desks. No lawyers are on this
+// map (D42: there is no public directory). Built on the gis-ui-kit
 // map page: full-bleed map, a 380 px card column (answer card → sections → office list → legend),
 // a status island over the map, a More options drawer, and on phones the column becomes a bottom
 // sheet whose peek is exactly the answer card. Location rules (D21): GPS only on tap, kept in page
@@ -8,15 +10,12 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { fullName, lawyers, offices, pilotArea, places } from "@/lib/data";
-import { search, type Filters } from "@/lib/directory";
+import { partners, pilotArea, places } from "@/lib/data";
 import { distanceKm, fmtKm, inBounds } from "@/lib/geo";
 import { withBase } from "@/lib/demo";
-import { AVAILABILITY, LANGUAGES, PRACTICE, PRACTICE_KEYS } from "@/lib/practice";
 import { useT } from "@/lib/i18n";
 import { resetDemo, useDemo } from "@/lib/store";
-import type { LanguageCode, LatLng, PracticeArea } from "@/lib/types";
-import Term from "@/components/Term";
+import type { LatLng, Partner } from "@/lib/types";
 import Icon from "@/components/Icon";
 import LangToggle from "@/components/LangToggle";
 import type { MapRow } from "@/components/OfficeMap";
@@ -26,7 +25,7 @@ import s from "./map.module.css";
 const OfficeMap = dynamic(() => import("@/components/OfficeMap"), { ssr: false });
 
 type From = LatLng & { source: "gps" | "place"; label: string; accuracy?: number };
-const YEARS = [3, 5, 10, 15];
+const KINDS: Partner["kind"][] = ["clinic", "PAO", "IBP", "barangay"];
 
 export default function MapPage() {
   const params = useSearchParams();
@@ -39,15 +38,10 @@ export default function MapPage() {
   const [status, setStatus] = useState<"idle" | "asking" | "denied" | "outside">("idle");
   const [hoverId, setHoverId] = useState<string | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
-  const [showAll, setShowAll] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [mapReady, setMapReady] = useState(false);
 
-  const f: Filters = {
-    area: (params.get("area") as PracticeArea) || undefined,
-    lang: (params.get("lang") as LanguageCode) || undefined,
-    minYears: params.get("years") ? Number(params.get("years")) : undefined,
-  };
+  const kind = KINDS.find((k) => k === params.get("kind"));
   const place = places.find((p) => p.name === params.get("near"));
   const from: From | null = gps ?? (place ? { lat: place.lat, lng: place.lng, source: "place", label: place.name } : null);
 
@@ -75,31 +69,20 @@ export default function MapPage() {
   const chooseArea = (name: string) => { setGps(null); setStatus("idle"); setParams({ near: name }); };
   const stopLocation = () => { setGps(null); setStatus("idle"); setParams({ near: "" }); };
 
-  // Data: lawyers that match the filters, grouped by office; offices ordered by distance when a
-  // location is set, else by name. Closed lawyers never count as a match for "nearest".
-  const matched = useMemo(() => search(lawyers, f).filter((l) => l.availability !== "closed"), [f.area, f.lang, f.minYears]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Data: places of the chosen kind, by distance when a location is set, else by name.
   const rows = useMemo(() => {
-    const list = offices.map((o) => {
-      const here = matched.filter((l) => l.officeId === o.id).sort((a, b) => a.surname.localeCompare(b.surname, "en"));
-      return { ...o, km: from ? distanceKm(from, o) : null, lawyers: here };
-    });
+    const list = partners.filter((p) => !kind || p.kind === kind).map((p) => ({ ...p, km: from ? distanceKm(from, p) : null }));
     list.sort((a, b) => (from ? (a.km! - b.km!) : 0) || a.name.localeCompare(b.name, "en"));
-    let n = 0;
-    return list.map((o) => ({ ...o, rank: from && o.lawyers.length ? ++n : null }));
-  }, [matched, from?.lat, from?.lng]); // eslint-disable-line react-hooks/exhaustive-deps
-  const shown = showAll ? rows : rows.filter((o) => o.lawyers.length);
-  const nearest = from ? rows.find((o) => o.lawyers.length) ?? null : null;
-  const officesWithMatch = rows.filter((o) => o.lawyers.length).length;
+    return list.map((p, i) => ({ ...p, rank: from ? i + 1 : null }));
+  }, [kind, from?.lat, from?.lng]); // eslint-disable-line react-hooks/exhaustive-deps
+  const shown = rows;
+  const nearest = from ? rows[0] ?? null : null;
   const hovered = rows.find((o) => o.id === hoverId) ?? null;
+  const kindLabel = (k: Partner["kind"]) => t(`hn.k.${k}` as "hn.k.clinic");
 
-  const sub = (o: (typeof rows)[number]) => [
-    o.barangay,
-    o.km !== null ? fmtKm(o.km) : null,
-    o.lawyers.length ? (o.lawyers.length === 1 ? t("mp.match1") : t("mp.match", { n: o.lawyers.length })) : t("mp.noMatch"),
-  ].filter(Boolean).join(" · ");
-  const mapRows: MapRow[] = useMemo(() => shown.map((o) => ({ id: o.id, name: o.name, lat: o.lat, lng: o.lng, matches: o.lawyers.length, rank: o.rank, sub: sub(o) })), [shown, lang]); // eslint-disable-line react-hooks/exhaustive-deps
+  const sub = (o: (typeof rows)[number]) => [o.barangay, o.km !== null ? fmtKm(o.km) : null, kindLabel(o.kind)].filter(Boolean).join(" · ");
+  const mapRows: MapRow[] = useMemo(() => shown.map((o) => ({ id: o.id, name: o.name, lat: o.lat, lng: o.lng, matches: 1, rank: o.rank, sub: sub(o) })), [shown, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const areaLabel = f.area ? PRACTICE[f.area][lang].toLowerCase() : "";
 
   // Phone sheet (SnapSheet): peek = handle + answer card height, measured; half and full above it.
   const acRef = useRef<HTMLElement>(null);
@@ -165,7 +148,7 @@ export default function MapPage() {
             <span className={s.place}>{from?.source === "place" ? from.label : from?.source === "gps" ? t("mp.yourLoc") : "Quezon City"}</span>
             <span className={s.pilot}>{t("near.pilot")}</span>
           </div>
-          <h1 id="mp-q" className={s.q}>{f.area ? t("mp.qArea", { area: areaLabel }) : t("mp.qAny")}</h1>
+          <h1 id="mp-q" className={s.q}>{kind ? t("mp.qKind", { kind: kindLabel(kind) }) : t("mp.qAny")}</h1>
 
           <div className={s.locRow}>
             <button type="button" className={`btn btn-sm ${from?.source === "gps" ? "" : "btn-primary"}`} onClick={useGps} aria-pressed={from?.source === "gps"}>
@@ -187,29 +170,30 @@ export default function MapPage() {
             {nearest ? (
               <div className={s.st}><dt className={s.stl}>{t("mp.stKm")}</dt><dd className={s.stn}>{fmtKm(nearest.km!)}</dd><dd className={s.sts}>{nearest.name}, {nearest.barangay}</dd></div>
             ) : (
-              <div className={s.st}><dt className={s.stl}>{t("mp.stOfficesAll")}</dt><dd className={s.stn}>{offices.length}</dd></div>
+              <div className={s.st}><dt className={s.stl}>{t("mp.stOfficesAll")}</dt><dd className={s.stn}>{partners.length}</dd></div>
             )}
-            <div className={s.st}><dt className={s.stl}>{t("mp.stMatch")}</dt><dd className={s.stn}>{matched.length}</dd><dd className={s.sts}>{t("mp.stOffices", { n: officesWithMatch })}</dd></div>
+            {kind && <div className={s.st}><dt className={s.stl}>{t("mp.stMatch")}</dt><dd className={s.stn}>{rows.length}</dd></div>}
           </dl>
           <p className={s.honest}>{t("mp.honest")}</p>
           {state.draft && <p className={s.draft} role="status">{t("mp.draft")}</p>}
           <p className={s.act}>{from ? t("mp.actFrom") : t("mp.actNone")}</p>
+          <p className={s.honest}>{t("hn.noLawyers")} <Link href="/describe/">{t("hn.describe")}</Link></p>
           {from && <button type="button" className="btn-quiet" onClick={stopLocation}>{t("near.clear")}</button>}
         </section>
 
         <section className={s.sec} aria-labelledby="sec-kind">
-          <h2 id="sec-kind" className="sr-only">{t("fd.area")}</h2>
-          <label htmlFor="area" className={s.secLabel}>{t("fd.area")}</label>
-          <select id="area" className="select" value={f.area ?? ""} onChange={(e) => setParams({ area: e.target.value })}>
-            <option value="">{t("fd.any")}</option>
-            {PRACTICE_KEYS.map((k) => <option key={k} value={k}>{PRACTICE[k][lang]}</option>)}
+          <h2 id="sec-kind" className="sr-only">{t("hn.kind")}</h2>
+          <label htmlFor="kind" className={s.secLabel}>{t("hn.kind")}</label>
+          <select id="kind" className="select" value={kind ?? ""} onChange={(e) => setParams({ kind: e.target.value })}>
+            <option value="">{t("hn.any")}</option>
+            {KINDS.map((k) => <option key={k} value={k}>{kindLabel(k)}</option>)}
           </select>
         </section>
 
         <section className={s.sec} aria-labelledby="sec-off">
           <h2 id="sec-off" className={s.secH}>{from ? t("mp.officesNear") : t("mp.offices")}</h2>
-          <p className={s.order}>{from ? t("mp.order") : t("mp.orderAz")} <Term def={t("t.verified")}>{lang === "en" ? "Verified?" : "Beripikado?"}</Term></p>
-          {shown.length === 0 && <p className={s.note}>{t("fd.none")}</p>}
+          <p className={s.order}>{from ? t("mp.order") : t("mp.orderAz")}</p>
+          {shown.length === 0 && <p className={s.note}>{t("mp.iNone")}</p>}
           <ul className={s.sites}>
             {shown.map((o) => {
               const open = openId === o.id;
@@ -217,7 +201,7 @@ export default function MapPage() {
                 <li key={o.id} id={`row-${o.id}`} className={`${s.srow} ${open ? s.srowOpen : ""}`}>
                   <button type="button" className={`${s.site} ${hoverId === o.id ? s.siteOn : ""}`} aria-expanded={open} aria-controls={`det-${o.id}`}
                     onClick={() => setOpenId(open ? null : o.id)} onMouseEnter={() => setHoverId(o.id)} onMouseLeave={() => setHoverId(null)} onFocus={() => setHoverId(o.id)} onBlur={() => setHoverId(null)}>
-                    {o.rank ? <span className={s.badge} aria-hidden>{o.rank}</span> : <span className={o.lawyers.length ? s.dot : s.ring} aria-hidden />}
+                    {o.rank ? <span className={s.badge} aria-hidden>{o.rank}</span> : <span className={s.dot} aria-hidden />}
                     <span className={s.siteT}>
                       <span className={s.siteName}>{o.name}</span>
                       <span className={s.siteSub}>{sub(o)}</span>
@@ -226,16 +210,11 @@ export default function MapPage() {
                   </button>
                   <div id={`det-${o.id}`} className={s.det} inert={!open}>
                     <div>
-                      {o.lawyers.length ? (
-                        <ul className={s.lawyers}>
-                          {o.lawyers.map((l) => (
-                            <li key={l.id}>
-                              <Link href={`/find/${l.id}/`} className={s.lname}>{fullName(l)}</Link>
-                              <span className={s.lsub}>{l.practiceAreas.map((a) => PRACTICE[a][lang]).join(", ")} · {AVAILABILITY[l.availability][lang]}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : <p className={s.note}>{t("mp.noMatch")}</p>}
+                      <dl className={s.pfacts}>
+                        <div><dt>{t("hn.helps")}</dt><dd>{o.helpsWith}</dd></div>
+                        <div><dt>{t("hn.hours")}</dt><dd>{o.hours}</dd></div>
+                      </dl>
+                      {o.refers && <p className={s.note}>{t("hn.refers")}</p>}
                     </div>
                   </div>
                 </li>
@@ -249,7 +228,6 @@ export default function MapPage() {
           <ul className={s.lg}>
             <li><span className={s.badge} aria-hidden>1</span>{t("mp.lgGold")}</li>
             <li><span className={s.dot} aria-hidden />{t("mp.lgDot")}</li>
-            <li><span className={s.ring} aria-hidden />{t("mp.lgGrey")}</li>
             <li><span className={s.you} aria-hidden />{t("mp.lgYou")}</li>
           </ul>
           <p className={s.src}>{t("mp.src")} {t("near.privacy")}</p>
@@ -285,22 +263,6 @@ export default function MapPage() {
           <div className={s.drawerBody}>
             <p className={s.optsH}>{t("lang.label")}</p>
             <LangToggle />
-            <p className={s.optsH}>{t("mp.filters")}</p>
-            <div className="field">
-              <label htmlFor="lang">{t("fd.lang")}</label>
-              <select id="lang" className="select" value={f.lang ?? ""} onChange={(e) => setParams({ lang: e.target.value })}>
-                <option value="">{t("fd.any")}</option>
-                {(Object.keys(LANGUAGES) as LanguageCode[]).map((k) => <option key={k} value={k}>{LANGUAGES[k]}</option>)}
-              </select>
-            </div>
-            <div className="field">
-              <label htmlFor="years">{t("fd.years")}</label>
-              <select id="years" className="select" value={f.minYears ?? ""} onChange={(e) => setParams({ years: e.target.value })}>
-                <option value="">{t("fd.any")}</option>
-                {YEARS.map((y) => <option key={y} value={y}>{t("fd.min", { n: y })}</option>)}
-              </select>
-            </div>
-            <label className="switch">{t("mp.showAll")}<input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} /></label>
             <p className={s.optsH}>{t("mp.links")}</p>
             <div className={s.links}>
               <Link href="/describe/">{t("home.cta")}</Link>

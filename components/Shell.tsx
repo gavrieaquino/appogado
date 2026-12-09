@@ -10,7 +10,7 @@ import TestBanner from "./TestBanner";
 import Icon, { type IconName } from "./Icon";
 import s from "./Shell.module.css";
 
-export type NavItem = { href: string; label: Key | string; short?: Key | string; icon: IconName; exact?: boolean };
+export type NavItem = { href: string; label: Key | string; short?: Key | string; icon: IconName; exact?: boolean; also?: string[] };
 type Props = { audience: "client" | "lawyer" | "admin"; items: NavItem[]; children: React.ReactNode };
 
 const isActive = (path: string, href: string, exact = false) => (href === "/" || exact ? path === href : path === href || path.startsWith(href));
@@ -29,7 +29,7 @@ export default function Shell({ audience, items, children }: Props) {
   const indRef = useRef<HTMLSpanElement>(null);
   const [open, setOpen] = useState(true);
   const [weaving, setWeaving] = useState(0);
-  const activeIndex = items.findIndex((i) => isActive(path, i.href, i.exact));
+  const activeIndex = items.findIndex((i) => isActive(path, i.href, i.exact) || (i.also ?? []).some((h) => isActive(path, h)));
   const full = FULL_BLEED.includes(path);
 
   useEffect(() => {
@@ -101,6 +101,7 @@ export default function Shell({ audience, items, children }: Props) {
         </ul>
         <div className={s.foot}>
           <div className={s.lang}><LangToggle compact tone="brand" /></div>
+          {audience === "lawyer" && <Link href="/app/account/" className={s.item} title="Account and plan" aria-current={path.startsWith("/app/account/") ? "page" : undefined}><Icon name="user" /><span className={s.full}>Account</span></Link>}
           <Link href={other.href} className={s.item} title={other.text}><Icon name="swap" /><span className={s.full}>{other.short}</span></Link>
           <button type="button" className={s.item} title={t("foot.reset")}
             onClick={() => { resetDemo(); window.location.assign(withBase(audience === "client" ? "/" : "/app/")); }}>
@@ -120,6 +121,7 @@ export default function Shell({ audience, items, children }: Props) {
         <main id="main" tabIndex={-1} className={full ? s.mainFull : s.main} data-density={audience === "client" ? undefined : "dense"}>{!full && <TestBanner />}{children}</main>
         {!full && (
           <footer className={`${s.pageFoot} no-print`}>
+            {audience === "lawyer" && <Link href="/app/account/">Account and plan</Link>}
             <Link href={other.href}>{other.text}</Link>
             <button type="button" className="btn-quiet" onClick={() => { resetDemo(); window.location.assign(withBase(audience === "client" ? "/" : "/app/")); }}>{t("foot.reset")}</button>
             <span>Demo date {fmtDate(DEMO_TODAY)}</span>

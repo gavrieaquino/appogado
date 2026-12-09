@@ -6,6 +6,7 @@ import { useDemo } from "@/lib/store";
 import { useT } from "@/lib/i18n";
 import { sendBrief } from "@/lib/actions";
 import { PRACTICE, PRACTICE_KEYS } from "@/lib/practice";
+import { places } from "@/lib/data";
 import type { PracticeArea } from "@/lib/types";
 import BriefCard from "@/components/BriefCard";
 import Notice from "@/components/Notice";
@@ -19,6 +20,7 @@ export default function Review() {
   const { t, lang } = useT();
   const [editing, setEditing] = useState(false);
   const [pb, setPb] = useState(false);
+  const [near, setNear] = useState("");
   const draft = state.draft;
 
   if (!draft) {
@@ -79,17 +81,26 @@ export default function Review() {
       <aside className={s.side} aria-labelledby="choose">
         <h2 id="choose" className={s.sideTitle}>{t("rv.choose")}</h2>
         <div className={s.option}>
-          <h3>{t("rv.pick")}</h3>
+          <h3><Term def={t("t.matched")}>{t("rv.pickH")}</Term></h3>
           <p className="muted small">{t("rv.pickD", { area: area.toLowerCase() })}</p>
-          <Link className="btn btn-primary" href={`/find/?area=${draft.category}`} aria-disabled={editing || undefined}>{t("rv.pick")}</Link>
+          <div className="field">
+            <label htmlFor="near">{t("rv.near")}</label>
+            <p className="hint" id="near-hint">{t("rv.nearHint")}</p>
+            <select id="near" className="select" aria-describedby="near-hint" value={near} onChange={(e) => setNear(e.target.value)}>
+              <option value="">{t("rv.nearAny")}</option>
+              {places.map((p) => <option key={p.name} value={p.name}>{p.name}</option>)}
+            </select>
+          </div>
+          <button className="btn btn-primary" aria-disabled={editing || undefined}
+            onClick={() => { if (editing) return; sendBrief("matched", near || undefined); router.push("/sent/"); }}>{t("rv.pick")}</button>
         </div>
         <div className={s.option}>
-          <h3><Term def={t("t.probono")}>{t("rv.pb")}</Term></h3>
+          <h3><Term def={t("t.probono")}>{t("rv.pbH")}</Term></h3>
           <p className="muted small">{t("rv.pbD")}</p>
           {pb ? (
-            <button className="btn btn-primary" onClick={() => { sendBrief("probono-routing", true); router.push("/sent/"); }}>{t("rv.pbSend")}</button>
+            <button className="btn btn-primary" onClick={() => { sendBrief("pool"); router.push("/sent/"); }}>{t("rv.pbSend")}</button>
           ) : (
-            <button className="btn" onClick={() => setPb(true)} disabled={editing}>{t("rv.pb")}</button>
+            <button className="btn" aria-disabled={editing || undefined} onClick={() => { if (!editing) setPb(true); }}>{t("rv.pb")}</button>
           )}
         </div>
       </aside>

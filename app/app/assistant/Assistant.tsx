@@ -3,7 +3,7 @@
 // firm, answered from the same data and rules as the screens. Scripted, not AI. English only (D18).
 import { useEffect, useMemo } from "react";
 import { update, useDemo } from "@/lib/store";
-import { useBookings, useBriefs, useHours } from "@/lib/useLawyer";
+import { useBookings, useBriefs, useClients, useHours, useMatters, usePool } from "@/lib/useLawyer";
 import { demoToday } from "@/lib/demo";
 import { lawyerEngine, type LawyerState } from "@/lib/chat/lawyer";
 import type { Turn } from "@/lib/chat/types";
@@ -16,9 +16,12 @@ const fresh = () => toTurns(lawyerEngine.start({ briefs: [], hours: [], bookings
 export default function Assistant() {
   const [demo, set] = useDemo();
   const briefs = useBriefs();
+  const pool = usePool();
+  const matters = useMatters();
+  const clients = useClients();
   const hours = useHours();
   const bookings = useBookings();
-  const ctx = useMemo(() => ({ briefs, hours, bookings, today: demoToday(), ulasMode: demo.ulasMode }), [briefs, hours, bookings, demo.ulasMode]);
+  const ctx = useMemo(() => ({ briefs, hours, bookings, today: demoToday(), ulasMode: demo.ulasMode, pool, matters, clients }), [briefs, hours, bookings, demo.ulasMode, pool, matters, clients]);
   const saved = demo.chat.lawyer;
 
   useEffect(() => {

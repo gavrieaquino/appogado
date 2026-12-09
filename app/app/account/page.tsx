@@ -1,4 +1,4 @@
-import Link from "next/link";
+import LawyerCard from "@/components/LawyerCard";
 import { account, fullName, me } from "@/lib/data";
 import { fmtDate, peso } from "@/lib/demo";
 import { Answer } from "@/components/Honest";
@@ -38,8 +38,8 @@ export default function Page() {
       </div>
       <section className={`panel ${s.public}`}>
         <h2 className={s.h2}>What clients see</h2>
-        <p className="small">Your plan, price and billing are never shown on your public profile. Every lawyer&rsquo;s card in the directory looks the same and is listed by surname, whatever they pay. You cannot pay to be listed higher.</p>
-        <Link className="btn" href={`/find/${me.id}/`}>View my public profile</Link>
+        <p className="small">There is no public directory. When you offer to take a matched brief, the client sees this card next to the cards of the other lawyers who offered. Every card looks the same. Your plan, price and billing are never shown, and paying never changes which briefs reach you.</p>
+        <LawyerCard lawyer={me} lang="en" />
       </section>
     </div>
   );

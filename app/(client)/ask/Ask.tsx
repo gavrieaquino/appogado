@@ -76,6 +76,7 @@ export default function Ask() {
         }}
       />
       <p className={s.alt}><Link href="/describe/">{t("ask.form")}<Icon name="arrow" size={16} className="arrow" /></Link></p>
+      <p className={s.alt}><Link href="/qa/">{t("ask.qa")}<Icon name="arrow" size={16} className="arrow" /></Link></p>
       <Notice />
     </div>
   );

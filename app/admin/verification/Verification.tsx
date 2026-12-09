@@ -64,7 +64,7 @@ export default function Verification() {
       <dialog ref={dlg} className={s.dialog} onClose={() => setTarget(null)}>
         <form method="dialog">
           <h2 className={s.h2}>Reject {verificationQueue.find((v) => v.id === target)?.name}?</h2>
-          <p className="small">They will not appear in the directory. They can apply again with corrected details.</p>
+          <p className="small">They will not receive matched briefs or pool matters. They can apply again with corrected details.</p>
           <div className="btn-row">
             <button className="btn" value="cancel">Keep in queue</button>
             <button className="btn btn-danger" value="reject" onClick={() => target && mark(target, "rejected")}>Reject</button>

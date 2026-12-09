@@ -8,3 +8,13 @@
 .copy summary { min-height: var(--touch); display: flex; align-items: center; cursor: pointer; font-weight: 650; color: var(--brand-dark); }
 .demo { padding: var(--s-3); border-radius: var(--radius-sm); background: var(--warn-bg); }
 .demo a { color: var(--warn-ink); font-weight: 650; }
+.chosen { margin: 0 0 var(--s-4); font-weight: 600; }
+.replies { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.reply { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); padding: var(--s-2) 0; border-bottom: 1px solid var(--line); }
+.reply:last-child { border-bottom: 0; }
+.who { flex: 1 1 12rem; font-weight: 600; }
+.state { padding: 2px var(--s-2); border-radius: var(--radius-pill); font-size: var(--fs-sm); font-weight: 650; background: var(--bg); color: var(--muted); }
+.offered { background: var(--ok-bg); color: var(--ok-ink); }
+.asked { background: var(--act-tint); color: var(--ink); }
+.passed, .pending { background: var(--bg); color: var(--muted); }
+.sim { font-size: var(--fs-xs); color: var(--muted); }
