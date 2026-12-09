@@ -7,7 +7,7 @@ Rule numbers refer to `docs/compliance-rules.md`. Any "no" blocks the merge.
 - [ ] **C2** Directory cards identical across tiers; order is filter match then alphabetical, stated on screen
 - [ ] **C3** No "best", "#1", superiority ratings
 - [ ] **C4** No lawyer surface lists clients or lets a lawyer start contact
-- [ ] **C5** Info-not-advice notice present in EN and FIL on every AI or forum surface and on the brief preview
+- [ ] **C5** Info-not-advice notice present in EN and FIL on every AI, chat or forum surface (incl. `/ask`) and on the brief preview
 - [ ] **C6** No "our lawyers" (run: `grep -riE "our lawyers?" app/`)
 - [ ] **C7** Itemised consent precedes upload; redaction step shown before AI processing
 - [ ] **C8** No tier, price or billing state on public profile

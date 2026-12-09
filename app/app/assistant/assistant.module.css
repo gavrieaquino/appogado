@@ -1,0 +1,5 @@
+.page { max-width: 880px; --chat-top: 270px; --chat-top-phone: 156px; }
+.head { margin-bottom: var(--s-3); }
+.title { margin: var(--s-1) 0 var(--s-1); font-size: var(--fs-lg); }
+.lead { max-width: 70ch; color: var(--muted); margin: 0; font-size: var(--fs-sm); }
+@media (max-width: 767px) { .lead { display: none; } }

@@ -1,0 +1,155 @@
+{
+  "_note": "SAMPLE general legal information for the scripted chat assistant (decision D34). DRAFT: not reviewed by a lawyer (open item M18). Filipino is a draft translation (M9). Every answer is general information, never advice on a specific case (rule C5).",
+  "items": [
+    {
+      "id": "final-pay",
+      "area": "labor",
+      "keys": ["final pay", "last pay", "backpay", "back pay", "huling sahod", "certificate of employment", "coe", "resign", "nag-resign", "quit", "separation"],
+      "q": { "en": "When should I get my final pay after leaving a job?", "fil": "Kailan dapat makuha ang final pay pagkaalis sa trabaho?" },
+      "a": {
+        "en": "Under DOLE Labor Advisory No. 06, Series of 2020, final pay should generally be released within 30 days from the date you left, unless your contract or company policy gives a shorter time. A certificate of employment should be issued within 3 days after you ask for it.",
+        "fil": "Ayon sa DOLE Labor Advisory No. 06, Serye ng 2020, karaniwang dapat ibigay ang final pay sa loob ng 30 araw mula nang umalis ka, maliban kung mas maikli ang nakasaad sa kontrata o patakaran ng kompanya. Dapat ibigay ang certificate of employment sa loob ng 3 araw matapos mo itong hingin."
+      },
+      "help": {
+        "en": "You can ask the DOLE field office for a free SEnA conference, where an officer helps you and the employer settle.",
+        "fil": "Puwede kang humingi sa DOLE field office ng libreng SEnA conference, kung saan tutulungan kayo ng isang opisyal na magkasundo ng employer."
+      },
+      "reviewed": false
+    },
+    {
+      "id": "13th-month",
+      "area": "labor",
+      "keys": ["13th month", "13th-month", "thirteenth month", "ika-13", "bonus", "christmas pay"],
+      "q": { "en": "Who gets 13th month pay, and how much?", "fil": "Sino ang may 13th month pay, at magkano?" },
+      "a": {
+        "en": "Under Presidential Decree No. 851, rank-and-file employees who worked at least one month in the calendar year are entitled to 13th month pay. It is one twelfth of the basic salary earned in that year, paid on or before 24 December. If you left during the year, you are owed a share for the months you worked.",
+        "fil": "Ayon sa Presidential Decree No. 851, may karapatan sa 13th month pay ang mga rank-and-file na empleyadong nagtrabaho nang kahit isang buwan sa taon. Ito ay ikalabindalawang bahagi ng basic salary na kinita sa taong iyon, at ibinibigay hanggang 24 Disyembre. Kung umalis ka sa gitna ng taon, may bahagi ka para sa mga buwang nagtrabaho ka."
+      },
+      "help": {
+        "en": "Unpaid 13th month pay can be raised with the DOLE field office (SEnA) for free.",
+        "fil": "Puwedeng idulog sa DOLE field office (SEnA) nang libre ang hindi naibigay na 13th month pay."
+      },
+      "reviewed": false
+    },
+    {
+      "id": "eviction",
+      "area": "land",
+      "keys": ["evict", "eviction", "palayas", "pinapaalis", "vacate", "landlord", "upa", "rent", "tenant", "nangungupahan", "lease", "padlock", "kandado"],
+      "q": { "en": "Can my landlord make me leave right away?", "fil": "Puwede ba akong paalisin agad ng may-ari ng inuupahan ko?" },
+      "a": {
+        "en": "In general, a landlord who wants a tenant out must have a legal reason, such as unpaid rent or an ended lease, and must give a written demand. If the tenant does not leave, the landlord has to file an ejectment case in court. Only a court order, carried out by a court sheriff, can force a tenant out. Many of these disputes must first go to barangay conciliation.",
+        "fil": "Sa pangkalahatan, kailangang may legal na dahilan ang may-ari na gustong paalisin ang umuupa, gaya ng hindi nabayarang upa o natapos na kontrata, at kailangan ng nakasulat na demand. Kung hindi umalis ang umuupa, kailangang magsampa ang may-ari ng kasong ejectment sa korte. Utos lang ng korte, na ipatutupad ng sheriff, ang makapagpapaalis nang sapilitan. Kadalasan, kailangan munang dumaan sa barangay ang ganitong away."
+      },
+      "help": {
+        "en": "Keep every notice and receipt. A lawyer can tell you which rules apply to your rent and your dates.",
+        "fil": "Itago ang lahat ng notice at resibo. Masasabi ng abogado kung aling patakaran ang sakop ng upa at mga petsa mo."
+      },
+      "reviewed": false
+    },
+    {
+      "id": "online-lending",
+      "area": "consumer",
+      "keys": ["online lending", "lending app", "loan app", "collector", "collection", "harass", "pinapahiya", "tinatakot", "contacts", "utang", "sec"],
+      "q": { "en": "A lending app is harassing me and my contacts. Is that allowed?", "fil": "Hina-harass ako at ang mga contact ko ng lending app. Pinapayagan ba iyon?" },
+      "a": {
+        "en": "SEC Memorandum Circular No. 18, Series of 2019, bans unfair debt collection by lending and financing companies. This includes threats, insults, profane language, and contacting people in your phone list who are not your co-borrowers or guarantors. You still owe a valid debt, but collection must be done fairly.",
+        "fil": "Ipinagbabawal ng SEC Memorandum Circular No. 18, Serye ng 2019, ang hindi patas na paniningil ng mga lending at financing company. Kasama rito ang pananakot, pang-iinsulto, pagmumura, at pagkontak sa mga tao sa phone list mo na hindi co-borrower o guarantor. May utang ka pa rin kung tama ito, pero dapat patas ang paniningil."
+      },
+      "help": {
+        "en": "Save screenshots with dates. You can report the company to the SEC, and misuse of your contacts to the National Privacy Commission.",
+        "fil": "I-screenshot at itago ang mga petsa. Puwede mong i-report ang kompanya sa SEC, at ang maling paggamit ng contacts mo sa National Privacy Commission."
+      },
+      "reviewed": false
+    },
+    {
+      "id": "barangay",
+      "area": null,
+      "keys": ["barangay", "lupon", "katarungang pambarangay", "kapitan", "certificate to file", "settle", "areglo", "ayos"],
+      "q": { "en": "Do I need to go to the barangay first?", "fil": "Kailangan ko bang dumaan muna sa barangay?" },
+      "a": {
+        "en": "Under the Katarungang Pambarangay system in the Local Government Code, many disputes between people who live in the same city or municipality must first go to the barangay for conciliation before a court case can be filed. If no settlement is reached, the barangay issues a certificate to file action. There are exceptions, for example when one side is the government or the matter is urgent.",
+        "fil": "Sa ilalim ng Katarungang Pambarangay sa Local Government Code, maraming away ng mga taong nakatira sa iisang lungsod o bayan ang kailangang dumaan muna sa barangay para sa pagkakasundo bago makapagsampa ng kaso sa korte. Kung walang kasunduan, magbibigay ang barangay ng certificate to file action. May mga eksepsiyon, halimbawa kung gobyerno ang isang panig o madalian ang usapin."
+      },
+      "help": {
+        "en": "Ask your barangay hall about the Lupon schedule. A lawyer can tell you whether your matter is an exception.",
+        "fil": "Magtanong sa barangay hall tungkol sa iskedyul ng Lupon. Masasabi ng abogado kung eksepsiyon ang usapin mo."
+      },
+      "reviewed": false
+    },
+    {
+      "id": "small-claims",
+      "area": "consumer",
+      "keys": ["small claims", "maliit na halaga", "collect", "singilin", "hindi nagbabayad", "won't pay", "owes me", "may utang sa akin", "pautang"],
+      "q": { "en": "Someone owes me money. What is small claims?", "fil": "May utang sa akin ang isang tao. Ano ang small claims?" },
+      "a": {
+        "en": "Small claims is a simpler court process for collecting a sum of money. Under the current Supreme Court rules, claims of up to 1,000,000 pesos (not counting interest and costs) can be filed this way. The court uses fill-in forms, and lawyers cannot appear for the parties at the hearing, though you may ask a lawyer for help beforehand.",
+        "fil": "Ang small claims ay mas simpleng proseso sa korte para maningil ng pera. Sa kasalukuyang patakaran ng Korte Suprema, puwedeng isampa sa ganitong paraan ang singil na hanggang 1,000,000 piso (hindi kasama ang interes at gastos). May mga form na pupunan, at hindi puwedeng humarap ang abogado para sa mga partido sa hearing, pero puwede kang humingi ng tulong sa abogado bago nito."
+      },
+      "help": {
+        "en": "Check the amount limit and forms with the first-level court in your city. Barangay conciliation may be needed first.",
+        "fil": "Alamin ang limitasyon ng halaga at mga form sa first-level court sa lungsod mo. Maaaring kailangan munang dumaan sa barangay."
+      },
+      "reviewed": false
+    },
+    {
+      "id": "free-legal-aid",
+      "area": null,
+      "keys": ["free", "libre", "pao", "public attorney", "legal aid", "walang pambayad", "can't afford", "cannot afford", "pro bono", "ibp"],
+      "q": { "en": "Where can I get free legal help?", "fil": "Saan ako makakakuha ng libreng tulong legal?" },
+      "a": {
+        "en": "The Public Attorney's Office (PAO) gives free legal help to people who pass its income test. The Integrated Bar of the Philippines (IBP) chapters and law school legal aid clinics also take some cases for free. On APPogado, you can ask for pro bono (free) help when you send your brief, and it goes to lawyers or clinics who take pro bono matters.",
+        "fil": "Nagbibigay ng libreng tulong legal ang Public Attorney's Office (PAO) sa mga pumapasa sa income test nito. Tumatanggap din ng ilang libreng kaso ang mga chapter ng Integrated Bar of the Philippines (IBP) at mga legal aid clinic ng law school. Sa APPogado, puwede kang humingi ng pro bono (libreng) tulong kapag ipinadala mo ang buod, at mapupunta ito sa mga abogado o clinic na tumatanggap ng pro bono."
+      },
+      "help": {
+        "en": "Bring an ID and proof of income when you go to PAO.",
+        "fil": "Magdala ng ID at patunay ng kita kapag pupunta sa PAO."
+      },
+      "reviewed": false
+    },
+    {
+      "id": "child-support",
+      "area": "family",
+      "keys": ["child support", "sustento", "suporta", "support", "anak", "child", "tatay", "father", "hindi nagbibigay"],
+      "q": { "en": "The father of my child does not give support. What can I do?", "fil": "Hindi nagbibigay ng sustento ang ama ng anak ko. Ano ang puwede kong gawin?" },
+      "a": {
+        "en": "Under the Family Code, parents must support their children, whether or not the parents are married. Support covers food, shelter, clothing, medical needs, education and transport, and the amount depends on the child's needs and the parent's means. It can be asked for in writing, and if refused, through a case in court. Deliberately withholding support from a woman or her child can also count as economic abuse under Republic Act No. 9262.",
+        "fil": "Ayon sa Family Code, obligasyon ng mga magulang ang suportahan ang kanilang mga anak, kasal man o hindi ang mga magulang. Saklaw ng sustento ang pagkain, tirahan, damit, gamot, pag-aaral at pamasahe, at nakadepende ang halaga sa pangangailangan ng bata at kakayahan ng magulang. Puwede itong hingin nang nakasulat, at kung tumanggi, sa pamamagitan ng kaso sa korte. Ang sadyang hindi pagbibigay ng sustento sa babae o sa anak niya ay maaari ring ituring na economic abuse sa ilalim ng Republic Act No. 9262."
+      },
+      "help": {
+        "en": "Keep the child's birth certificate and a list of monthly expenses. A family lawyer, PAO or a women's desk can help.",
+        "fil": "Itago ang birth certificate ng bata at listahan ng buwanang gastos. Makakatulong ang family lawyer, PAO o women's desk."
+      },
+      "reviewed": false
+    },
+    {
+      "id": "inheritance",
+      "area": "estate",
+      "keys": ["inherit", "inheritance", "mana", "namatay", "died", "estate", "heir", "tagapagmana", "will", "testamento", "extrajudicial", "estate tax"],
+      "q": { "en": "A parent died without a will. How is the property divided?", "fil": "Namatay ang magulang nang walang testamento. Paano hahatiin ang ari-arian?" },
+      "a": {
+        "en": "When there is no will, the Civil Code says who the heirs are and their shares. If there are no debts and all heirs are adults (or properly represented) and agree, they can divide the estate out of court through an extrajudicial settlement, which must be in a public document and published. The estate tax return is generally due within one year from the death.",
+        "fil": "Kapag walang testamento, ang Civil Code ang nagsasabi kung sino ang mga tagapagmana at ang bahagi nila. Kung walang utang at lahat ng tagapagmana ay nasa hustong gulang (o may tamang kinatawan) at magkasundo, puwede nilang hatiin ang ari-arian sa labas ng korte sa pamamagitan ng extrajudicial settlement, na kailangang nasa pampublikong dokumento at nailathala. Karaniwang dapat maihain ang estate tax return sa loob ng isang taon mula sa pagkamatay."
+      },
+      "help": {
+        "en": "Gather the death certificate, titles and tax declarations. A lawyer prepares and notarises the settlement.",
+        "fil": "Ihanda ang death certificate, mga titulo at tax declaration. Abogado ang maghahanda at magnonotaryo ng kasunduan."
+      },
+      "reviewed": false
+    },
+    {
+      "id": "what-to-bring",
+      "area": null,
+      "keys": ["what to bring", "ano ang dadalhin", "prepare", "maghanda", "first meeting", "unang pagkikita", "consultation", "konsulta", "documents", "dokumento"],
+      "q": { "en": "What should I prepare before talking to a lawyer?", "fil": "Ano ang dapat kong ihanda bago kausapin ang abogado?" },
+      "a": {
+        "en": "Write down what happened in date order, the names of the people involved, and what you want to happen. Bring copies of every document, letter, receipt, text message or screenshot that relates to the problem, and any notice that has a deadline on it. This is what your APPogado brief collects, so the lawyer can read it before you meet.",
+        "fil": "Isulat ang nangyari ayon sa petsa, ang mga pangalan ng mga sangkot, at ang gusto mong mangyari. Magdala ng kopya ng bawat dokumento, sulat, resibo, text o screenshot na may kinalaman sa problema, at anumang notice na may deadline. Ito ang tinitipon ng buod mo sa APPogado, para mabasa ito ng abogado bago kayo magkita."
+      },
+      "help": {
+        "en": "Do not throw away originals. Bring copies and keep the originals safe.",
+        "fil": "Huwag itapon ang orihinal. Magdala ng kopya at ingatan ang orihinal."
+      },
+      "reviewed": false
+    }
+  ]
+}

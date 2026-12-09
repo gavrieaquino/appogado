@@ -1,0 +1,13 @@
+.page { max-width: 820px; --chat-top: 330px; --chat-top-phone: 164px; }
+.head { margin-bottom: var(--s-4); }
+.title { margin: var(--s-1) 0 var(--s-2); font-size: var(--fs-xl); }
+.lead { max-width: 62ch; color: var(--muted); margin: 0; }
+.alt { margin: var(--s-3) 0 0; }
+.alt a { display: inline-flex; align-items: center; gap: var(--s-1); min-height: var(--touch); font-weight: 600; }
+/* Phones: the chat is the page. The heading stays for screen readers and the panel fills the view. */
+@media (max-width: 767px) {
+  .head { margin-bottom: var(--s-2); }
+  .title { font-size: var(--fs-lg); }
+  .lead { display: none; }
+  .head :global(.eyebrow) { display: none; }
+}

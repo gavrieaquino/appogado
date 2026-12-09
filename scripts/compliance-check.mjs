@@ -18,7 +18,7 @@ const BANNED = [
   [/\b(stars?|rating)\b.*\blawyer/i, "C3 ratings framed as superiority"],
 ];
 // Surfaces that show AI output, a brief preview, or forum-like content must render <Notice />.
-const NEEDS_NOTICE = ["app/(client)/Home.tsx", "app/(client)/describe/Describe.tsx", "app/(client)/describe/review/Review.tsx"];
+const NEEDS_NOTICE = ["app/(client)/Home.tsx", "app/(client)/describe/Describe.tsx", "app/(client)/describe/review/Review.tsx", "app/(client)/ask/Ask.tsx"];
 
 const files = [];
 const walk = (d) => {
