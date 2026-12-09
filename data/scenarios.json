@@ -1,0 +1,51 @@
+{
+  "_meta": {
+    "sampleData": true,
+    "note": "FICTIONAL scenario cards for test sessions (grill H9). Participants act these out instead of typing their own problems, so no real problem enters the prototype (CLAUDE.md data gate). Filipino is a draft (M9)."
+  },
+  "client": [
+    {
+      "id": "s1",
+      "title": { "en": "Final pay not released", "fil": "Hindi ibinigay ang huling sahod" },
+      "card": {
+        "en": "You worked as a cashier at a bakery in Cubao for three years. You resigned and gave 30 days' notice. Your last day was six weeks ago. The owner has not released your final pay or your certificate of employment, and stops answering your texts. You want your final pay.",
+        "fil": "Tatlong taon kang kahera sa isang panaderya sa Cubao. Nag-resign ka at nagbigay ng 30 araw na abiso. Anim na linggo na mula sa huling araw mo. Hindi pa ibinibigay ng may-ari ang huling sahod at certificate of employment mo, at hindi na siya sumasagot sa text. Gusto mong makuha ang huling sahod mo."
+      }
+    },
+    {
+      "id": "s2",
+      "title": { "en": "Online lending app harassment", "fil": "Panggigipit ng online lending app" },
+      "card": {
+        "en": "You borrowed 5,000 pesos from a lending app. You are two weeks late. The app is now texting your relatives and co-workers, calling you a scammer, and threatening to post your photo. You want the messages to stop.",
+        "fil": "Umutang ka ng 5,000 piso sa isang lending app. Dalawang linggo ka nang huli sa bayad. Tine-text na ng app ang mga kamag-anak at katrabaho mo, tinatawag kang manloloko, at nagbabantang ipo-post ang litrato mo. Gusto mong tumigil ang mga mensahe."
+      }
+    },
+    {
+      "id": "s3",
+      "title": { "en": "Notice to vacate", "fil": "Abiso na umalis sa inuupahan" },
+      "card": {
+        "en": "You rent a room in Project 4 and pay monthly. Yesterday the landlord gave you a handwritten note saying you must leave in five days because a relative is moving in. You are up to date on rent. You want to know if you can stay.",
+        "fil": "Umuupa ka ng kuwarto sa Project 4 at buwanan ang bayad. Kahapon, binigyan ka ng may-ari ng sulat-kamay na nagsasabing umalis ka sa loob ng limang araw dahil may kamag-anak siyang lilipat. Bayad ka sa upa. Gusto mong malaman kung puwede kang manatili."
+      }
+    },
+    {
+      "id": "s4",
+      "title": { "en": "Child support stopped", "fil": "Huminto ang sustento sa anak" },
+      "card": {
+        "en": "You and your former partner were never married. You have two children, aged 6 and 9, who live with you. Their father paid 4,000 pesos a month until March, then stopped. You want regular support for the children.",
+        "fil": "Hindi kayo kasal ng dati mong kinakasama. May dalawa kayong anak, edad 6 at 9, na nakatira sa iyo. Nagbibigay ang ama ng 4,000 piso kada buwan hanggang Marso, tapos huminto. Gusto mong magkaroon ng regular na sustento ang mga bata."
+      }
+    }
+  ],
+  "lawyer": [
+    {
+      "id": "l1",
+      "title": { "en": "Brief decision test", "fil": "Brief decision test" },
+      "card": {
+        "en": "You are a solo practitioner in Quezon City. Open each new brief in the inbox, run the conflict check, answer the test question, then decide. Fact for this test: your office currently acts for QuickPeso Lending in a collection case.",
+        "fil": "You are a solo practitioner in Quezon City. Open each new brief in the inbox, run the conflict check, answer the test question, then decide. Fact for this test: your office currently acts for QuickPeso Lending in a collection case."
+      },
+      "plantedConflict": "b03"
+    }
+  ]
+}

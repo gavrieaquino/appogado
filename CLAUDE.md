@@ -62,6 +62,8 @@ Before calling work done: `npm run lint && npm test && npm run check:compliance 
 - `design/tokens.css`, `design/components.md`
 - `checklists/qa.md`, `checklists/compliance.md`, `lessons.md`
 - `lib/chat/` scripted chat engines, `data/faq.json` general answers (unreviewed, M18), `docs/chat.md` the Claude swap plan
+- `data/experiments.json` assumptions, experiments, Learning Cards → `/evidence`; `/admin/test` test sessions (`lib/testlog.ts`: no typed text, ever)
+- Application pack: `docs/market.md`, `docs/judge-qa.md`, `docs/wfp.md`, `docs/ip.md`, `docs/validation/`; hole log `docs/grill.md`
 - `.claude/skills/gis-ui-kit` **the UI system** (from LAMBAT): rules, components, map recipes, tokens, templates, QA. Read it before any UI work.
 - `.claude/skills/ui-ux-pro-max` UI/UX guidance (vendored; project rules win). Last review: `docs/ui-ux-review.md`
 

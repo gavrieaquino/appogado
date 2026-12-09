@@ -36,6 +36,8 @@ The intake is one page (`/describe`) with three steps: consent, story, personal-
 | Route | Screen |
 |---|---|
 | `/admin/verification` | Lawyer verification queue: roll number, IBP ID, SC Law List check, date |
+| `/admin/test` | Facilitator console for test sessions: participant code, scenario card, results against pass marks, CSV of the step log (D39) |
+| `/evidence` | Assumptions map, experiment sequence, Learning Cards, counts against targets (D40). English. Not in client nav |
 
 ## Shared state in the URL
 

@@ -18,7 +18,7 @@ export default function Assistant() {
   const briefs = useBriefs();
   const hours = useHours();
   const bookings = useBookings();
-  const ctx = useMemo(() => ({ briefs, hours, bookings, today: demoToday() }), [briefs, hours, bookings]);
+  const ctx = useMemo(() => ({ briefs, hours, bookings, today: demoToday(), ulasMode: demo.ulasMode }), [briefs, hours, bookings, demo.ulasMode]);
   const saved = demo.chat.lawyer;
 
   useEffect(() => {

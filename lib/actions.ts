@@ -3,6 +3,7 @@
 import { update } from "./store";
 import type { Booking, Brief, HourEntry } from "./types";
 import { DEMO_TODAY } from "./demo";
+import { logStep } from "./testlog";
 
 export function sendBrief(addressedTo: string, proBono = false) {
   update((s) => {
@@ -10,6 +11,7 @@ export function sendBrief(addressedTo: string, proBono = false) {
     const sent: Brief = { ...s.draft, id: `d${Date.now().toString(36)}`, addressedTo, proBonoRequested: s.draft.proBonoRequested || proBono, receivedAt: new Date().toISOString(), status: "new" };
     return { ...s, sent: [...s.sent, sent], draft: null, intake: null };
   });
+  logStep("brief-sent", { proBono, routed: addressedTo === "probono-routing" });
 }
 
 export function decide(brief: Brief, d: Pick<Brief, "status" | "acceptedAs" | "declineReason">) {
@@ -21,6 +23,7 @@ export function decide(brief: Brief, d: Pick<Brief, "status" | "acceptedAs" | "d
     }
     return next;
   });
+  logStep("brief-decided", { accepted: d.status === "accepted", proBono: d.acceptedAs === "probono", declined: d.status === "declined", moreInfo: d.status === "more-info" });
 }
 
 export function logHours(entry: Omit<HourEntry, "id" | "kind" | "demo">) {

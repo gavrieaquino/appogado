@@ -26,7 +26,7 @@ const server = createServer((req, res) => {
 const BASE = `http://localhost:${server.address().port}`;
 
 const ROUTES = ["/", "/app/", "/describe/", "/describe/review/", "/sent/", "/find/", "/find/?area=family&near=Cubao%20(Socorro)", "/find/l05/", "/for-lawyers/",
-  "/app/inbox/", "/app/inbox/brief/?id=b03", "/app/ulas/", "/app/ulas/report/", "/app/firm/", "/app/bookings/", "/app/account/", "/admin/verification/", "/ask/", "/app/assistant/"];
+  "/app/inbox/", "/app/inbox/brief/?id=b03", "/app/ulas/", "/app/ulas/report/", "/app/firm/", "/app/bookings/", "/app/account/", "/admin/verification/", "/ask/", "/app/assistant/", "/evidence/", "/admin/test/"];
 const SIZES = [[1440, 900], [390, 844], [375, 667]];
 const failures = [];
 const fail = (m) => { failures.push(m); console.log("  FAIL", m); };
@@ -138,10 +138,14 @@ const shot = async (page, name) => { await page.waitForTimeout(900); await page.
     await row.getByText(/2 hours logged to ULAS/).waitFor();
     await shot(page, "08-bookings");
   });
-  await step("ULAS shows 24 of 60 hours", async () => {
+  await step("ULAS shows 24 of 60 hours and the solo minimum", async () => {
     await page.goto(BASE + "/app/ulas/");
-    await page.getByRole("heading", { name: /^24 of 60 hours\./ }).waitFor();
+    await page.getByRole("heading", { name: /^24 of 60 hours logged\. 6 more hours must be your own service \(30-hour minimum/ }).waitFor();
     await shot(page, "09-ulas");
+    await page.getByLabel(/Through a registered organization/).check();
+    await page.getByRole("heading", { name: /Your 15-hour personal minimum is met\./ }).waitFor();
+    await page.getByLabel(/On my own/).check();
+    await page.getByRole("heading", { name: /30-hour minimum/ }).waitFor();
     await page.goto(BASE + "/app/ulas/report/");
     await shot(page, "10-ulas-report");
   });
@@ -376,6 +380,61 @@ const shot = async (page, name) => { await page.waitForTimeout(900); await page.
     console.log("ok   chat: phone layout keeps the input above the tab bar");
   } catch (e) { fail(`chat phone: ${String(e).split("\n")[0]}`); }
   await phone.close();
+}
+
+// 7. Test sessions (grill H9–H11): facilitator starts a session, the banner shows the card,
+// the lawyer brief test records the planted conflict, and the console counts it.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+  const page = await ctx.newPage();
+  const errs = [];
+  let at = "";
+  page.on("pageerror", (e) => errs.push(String(e)));
+  try {
+    at = "evidence page";
+    await page.goto(BASE + "/evidence/");
+    await page.getByRole("heading", { name: /^0 of 9 experiments run\./ }).waitFor();
+    await shot(page, "34-evidence");
+    at = "client session start";
+    await page.goto(BASE + "/admin/test/");
+    await page.getByLabel("Participant code").fill("Juan");
+    await page.getByRole("button", { name: "Reset the demo and start" }).click();
+    await page.getByText("Use a code like P03.").waitFor();
+    await page.getByLabel("Participant code").fill("P01");
+    await page.getByRole("button", { name: "Reset the demo and start" }).click();
+    await page.waitForURL((u) => new URL(u).pathname === "/");
+    await page.getByRole("region", { name: "Test session" }).getByText("Test session P01").waitFor();
+    await page.getByText("Read the card").click();
+    await page.getByText(/cashier at a bakery in Cubao/).waitFor();
+    await shot(page, "35-test-banner");
+    at = "client session end";
+    await page.getByRole("link", { name: "End session" }).click();
+    await page.getByRole("button", { name: "Reset the demo and start" }).waitFor();
+    at = "lawyer session";
+    await page.getByLabel(/A lawyer/).check();
+    await page.getByLabel("Participant code").fill("L01");
+    await page.getByRole("button", { name: "Reset the demo and start" }).click();
+    await page.waitForURL("**/app/inbox/");
+    await page.goto(BASE + "/app/inbox/brief/?id=b03");
+    await page.getByLabel("Yes, there is a conflict").check();
+    await page.getByRole("button", { name: "Save test answer" }).click();
+    await page.getByText("Choose yes or no first.").waitFor();
+    await page.getByLabel("Yes", { exact: true }).check();
+    await page.getByLabel("Amounts of money").check();
+    await page.getByRole("button", { name: "Save test answer" }).click();
+    await page.getByText("Answer saved for this session.").waitFor();
+    await shot(page, "36-brief-test");
+    at = "console counts";
+    await page.goto(BASE + "/admin/test/");
+    await page.getByRole("button", { name: "End session" }).click();
+    await page.getByRole("cell", { name: "1 of 1" }).waitFor();
+    await page.getByRole("cell", { name: "100% of 1" }).waitFor();
+    await page.getByRole("cell", { name: "L01" }).waitFor();
+    await shot(page, "37-test-console");
+    if (errs.length) throw new Error(errs.join(" | "));
+    console.log("ok   test sessions: banner, brief test and console counts");
+  } catch (e) { fail(`test sessions at ${at}: ${String(e).split("\n")[0]}`); }
+  await ctx.close();
 }
 
 await browser.close();

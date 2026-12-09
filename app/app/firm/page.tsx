@@ -8,14 +8,14 @@ export const metadata = { title: "Firm view · APPogado for lawyers (prototype)"
 
 export default function Page() {
   const f = firmSummary(firm.members);
-  const min = ULAS_CONFIG.personalMinimum.value;
+  const min = ULAS_CONFIG.orgPersonalMinimum.value;
   return (
     <div className="page-in">
       <Answer kicker={`${firm.name} · ${firm.members.length} lawyers`}>
         {f.behind.length} of {f.covered} covered lawyers have not met the {min}-hour personal minimum. Firm pool: {f.rendered} of {f.required} hours.
       </Answer>
       <Honest>
-        <p>The firm pool is {ULAS_CONFIG.minimumHours.value} hours for each covered lawyer. Each lawyer must still give {min} hours personally; the firm cannot cover those. These rules are unconfirmed. This view uses a separate sample firm; the demo lawyer is a solo practitioner.</p>
+        <p>If the firm is registered with the ULAS Board, its pool is {ULAS_CONFIG.minimumHours.value} hours for each covered lawyer, and each lawyer must still give {min} hours personally; the firm cannot cover those. These rules are unconfirmed and the ULAS Board decides which hours count. This view uses a separate sample firm; the demo lawyer is a solo practitioner.</p>
       </Honest>
       <UlasMeter value={f.rendered} max={f.required} label="Firm pool hours" />
       <div className="table-wrap">

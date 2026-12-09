@@ -6,6 +6,7 @@ import { resetDemo } from "@/lib/store";
 import { useT, type Key } from "@/lib/i18n";
 import { DEMO_TODAY, fmtDate, withBase } from "@/lib/demo";
 import LangToggle from "./LangToggle";
+import TestBanner from "./TestBanner";
 import Icon, { type IconName } from "./Icon";
 import s from "./Shell.module.css";
 
@@ -109,13 +110,14 @@ export default function Shell({ audience, items, children }: Props) {
         </div>
       </nav>
       <div className={s.view}>
+        {full && <TestBanner edge />}
         {!full && (
           <div className={`${s.topline} no-print`}>
             <p className={s.sample} role="note">{t("sample.banner")}</p>
             <span className={s.phoneLang}><LangToggle compact /></span>
           </div>
         )}
-        <main id="main" tabIndex={-1} className={full ? s.mainFull : s.main} data-density={audience === "client" ? undefined : "dense"}>{children}</main>
+        <main id="main" tabIndex={-1} className={full ? s.mainFull : s.main} data-density={audience === "client" ? undefined : "dense"}>{!full && <TestBanner />}{children}</main>
         {!full && (
           <footer className={`${s.pageFoot} no-print`}>
             <Link href={other.href}>{other.text}</Link>
