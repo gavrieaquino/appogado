@@ -83,3 +83,16 @@ of prototype scope.
 - **Parts:** start form (participant code, scenario, language), running-session panel, results table (E2, E3), sessions table, CSV download, clear with confirmation.
 - **Test bar:** on every page during a session; "Read the card" disclosure; End session.
 - **Brief test (lawyer sessions):** on the brief page; yes/no "decidable from this page", checkboxes for what is missing, saves time taken. No free text.
+
+## 10. Lawyer sign-up and verification (`/for-lawyers/join`, `/admin/verification`; D47)
+- **User:** a lawyer joining; the admin who checks them.
+- **Job:** lawyer: give public facts and permission, then see where the application stands. Admin: check the roll number on the SC Law List by hand, approve or reject with a reason, and see which re-checks are due.
+- **Answer-first:** "Join in about 5 minutes. An admin checks your roll number before any brief reaches you." Admin: "3 lawyers wait for verification. 0 re-checks are due."
+- **Parts:** three-step strip, form (you, your practice, your permission), status panel, admin queue table, reject dialog with reasons, re-checks table.
+- **Rules:** C2, C13, C18; D26 (validate on click).
+
+## 11. Client files (`/describe`; D48)
+- **User:** client.
+- **Job:** add a photo of a notice or a letter without exposing it to every lawyer.
+- **Parts:** file picker (ghost pill), thumbnails with Remove, warning plus a separate tick, inline errors (too many, too big, wrong type), labels on the brief, files on the matter page after the client chose the lawyer.
+- **Rules:** C7, C19; M7 (nothing reads the files).

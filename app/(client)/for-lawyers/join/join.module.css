@@ -1,0 +1,29 @@
+.wrap { max-width: 760px; }
+.kicker { margin: 0 0 var(--s-2); font-weight: 700; color: var(--brand-dark); font-size: var(--fs-sm); }
+.title { margin: 0 0 var(--s-2); font-size: var(--fs-xl); line-height: 1.1; letter-spacing: -0.02em; }
+.lead { margin: 0 0 var(--s-4); color: var(--muted); }
+.steps { margin: 0 0 var(--s-5); padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+.steps li { background: var(--surface); border-radius: var(--radius); padding: var(--s-3); box-shadow: var(--shadow-soft); font-size: var(--fs-sm); }
+.steps b { display: block; font-family: var(--font-display); font-size: 1.4rem; color: var(--brand-dark); }
+.form { display: grid; gap: var(--s-1); }
+.section { margin: var(--s-4) 0 var(--s-2); font-size: 1.15rem; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+.group { border: 0; margin: 0 0 var(--s-4); padding: 0; min-width: 0; }
+.group legend { font-weight: 600; margin-bottom: var(--s-1); padding: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-1); margin-top: var(--s-1); }
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: var(--touch); padding: 0 14px; border-radius: var(--radius-pill); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; }
+.chip:has(input:checked) { background: var(--brand-wash); box-shadow: inset 0 0 0 2px var(--brand); font-weight: 600; }
+.chip:has(input:focus-visible) { outline: 3px solid var(--focus, var(--brand)); outline-offset: 2px; }
+.chip input { accent-color: var(--brand); width: 18px; height: 18px; margin: 0; }
+.check { display: flex; gap: var(--s-2); align-items: flex-start; min-height: var(--touch); cursor: pointer; margin-bottom: var(--s-2); }
+.check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--brand); flex: none; }
+.idRow { display: flex; gap: var(--s-3); align-items: center; flex-wrap: wrap; }
+.idThumb { width: 120px; height: 76px; object-fit: cover; border-radius: 8px; box-shadow: var(--shadow-soft); }
+.status { border-left: 4px solid var(--act); margin-bottom: var(--s-4); }
+.status h2 { margin: 0 0 var(--s-2); font-size: 1.25rem; }
+.status p { margin: 0 0 var(--s-2); }
+@media (max-width: 640px) { .two, .steps { grid-template-columns: 1fr; } }
+.form > * { min-width: 0; }
+.idRow input[type="file"] { max-width: 100%; }
+.form :global(.field) { min-width: 0; }
+.idRow input[type="file"] { width: 100%; min-width: 0; }

@@ -1,5 +1,6 @@
 // Template brief builder. Prototype only: keyword rules, not AI (decision D15). The UI says so.
-import type { Brief, Lang, PracticeArea, Urgency } from "./types";
+import type { Attachment, Brief, Lang, PracticeArea, Urgency } from "./types";
+import { attachmentLabels } from "./files";
 import { redact } from "./redact";
 import { PRACTICE } from "./practice";
 
@@ -47,7 +48,7 @@ export function sentences(text: string, max = 5): string[] {
     .map((s) => (/[.!?]$/.test(s) ? s : `${s}.`));
 }
 
-export type IntakeInput = { story: string; wants: string; otherParty: string; deadline: string | null; files: string[]; city: string; language: Lang; proBono: boolean };
+export type IntakeInput = { story: string; wants: string; otherParty: string; deadline: string | null; files: string[]; attachments?: Attachment[]; city: string; language: Lang; proBono: boolean };
 
 export function buildBrief(i: IntakeInput): Brief {
   const category = classify(`${i.story} ${i.wants}`);
@@ -64,7 +65,9 @@ export function buildBrief(i: IntakeInput): Brief {
     facts: sentences(clean),
     wants: redact(i.wants.trim()) || "Not stated.",
     otherParty: i.otherParty.trim() || "Not given",
-    documents: i.files,
+    // Labels, never file names: a file name can name a person (D48).
+    documents: i.attachments?.length ? attachmentLabels(i.attachments) : i.files,
+    attachments: i.attachments?.length ? i.attachments : undefined,
     city: i.city,
     proBonoRequested: i.proBono,
     source: "client",

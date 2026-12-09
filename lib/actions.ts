@@ -8,6 +8,7 @@ import { DEMO_TODAY } from "./demo";
 import { logStep } from "./testlog";
 import { ME_ID, sampleBriefs } from "./data";
 import { routeForDemo } from "./routing";
+import { approvedLawyers } from "./applicants";
 
 /** Send the draft. "matched": to up to 3 matching lawyers. "pool": the pro bono pool (D44). */
 export function sendBrief(how: "matched" | "pool", nearName?: string) {
@@ -18,7 +19,7 @@ export function sendBrief(how: "matched" | "pool", nearName?: string) {
     const base: Brief = { ...s.draft, id, receivedAt: new Date().toISOString(), status: "new" };
     const sent: Brief = how === "pool"
       ? { ...base, route: "pool", proBonoRequested: true, source: "client", qualification: "to-check", routedTo: undefined }
-      : { ...base, route: "matched", routedTo: routeForDemo(base, nearName).to };
+      : { ...base, route: "matched", routedTo: routeForDemo(base, nearName, [], approvedLawyers(s)).to };
     routed = sent.routedTo?.length ?? 0;
     return { ...s, sent: [...s.sent, sent], draft: null, intake: null, sentNear: nearName ? { ...s.sentNear, [id]: nearName } : s.sentNear };
   });
@@ -28,7 +29,7 @@ export function sendBrief(how: "matched" | "pool", nearName?: string) {
 /** Send a matched brief to up to 3 more lawyers when everyone passed. */
 export function sendToMore(b: Brief) {
   update((s) => {
-    const more = routeForDemo(b, s.sentNear[b.id], b.routedTo ?? []).to;
+    const more = routeForDemo(b, s.sentNear[b.id], b.routedTo ?? [], approvedLawyers(s)).to;
     return { ...s, sent: s.sent.map((x) => (x.id === b.id ? { ...x, routedTo: [...(x.routedTo ?? []), ...more] } : x)) };
   });
 }

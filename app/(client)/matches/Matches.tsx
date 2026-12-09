@@ -6,7 +6,8 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useDemo } from "@/lib/store";
 import { useT } from "@/lib/i18n";
-import { fullName, lawyerById, ME_ID, officeById, placeByName } from "@/lib/data";
+import { fullName, ME_ID, officeById, placeByName } from "@/lib/data";
+import { findLawyer } from "@/lib/applicants";
 import { distanceKm, fmtKm } from "@/lib/geo";
 import { PRACTICE } from "@/lib/practice";
 import { repliesFor } from "@/lib/routing";
@@ -40,8 +41,8 @@ export default function Matches() {
   }
 
   const offers: { lawyer: Lawyer; as?: "paid" | "probono" }[] = brief.route === "pool"
-    ? (["offered", "confirmed", "accepted"].includes(state.decisions[brief.id]?.status ?? "") ? [{ lawyer: lawyerById(ME_ID)!, as: "probono" as const }] : [])
-    : repliesFor(brief, state).filter((r) => r.reply === "offered").map((r) => ({ lawyer: lawyerById(r.lawyerId)!, as: r.acceptedAs }));
+    ? (["offered", "confirmed", "accepted"].includes(state.decisions[brief.id]?.status ?? "") ? [{ lawyer: findLawyer(ME_ID, state)!, as: "probono" as const }] : [])
+    : repliesFor(brief, state).filter((r) => r.reply === "offered").map((r) => ({ lawyer: findLawyer(r.lawyerId, state)!, as: r.acceptedAs }));
 
   const near = placeByName(state.sentNear[brief.id]);
   const kmOf = (l: Lawyer) => { const o = officeById(l.officeId); return near && o ? distanceKm(near, o) : null; };
@@ -69,7 +70,7 @@ export default function Matches() {
       {sorted.length > 0 && <p className={s.order}>{near ? t("mt.orderNear", { place: near.name }) : t("mt.orderAz")}</p>}
 
       {chosen && (
-        <p className={`panel ${s.chosen}`} role="status">{t("st.chosen", { name: fullName(lawyerById(chosen)!) })}</p>
+        <p className={`panel ${s.chosen}`} role="status">{t("st.chosen", { name: fullName(findLawyer(chosen, state)!) })}</p>
       )}
 
       {sorted.length === 0 ? (

@@ -27,7 +27,7 @@ const server = createServer((req, res) => {
 }).listen(0);
 const BASE = `http://localhost:${server.address().port}`;
 
-const ROUTES = ["/", "/app/", "/describe/", "/describe/review/", "/sent/", "/matches/", "/find/", "/find/?kind=clinic&near=Cubao%20(Socorro)", "/for-lawyers/", "/qa/",
+const ROUTES = ["/", "/app/", "/describe/", "/describe/review/", "/sent/", "/matches/", "/find/", "/find/?kind=clinic&near=Cubao%20(Socorro)", "/for-lawyers/", "/for-lawyers/join/", "/qa/",
   "/app/inbox/", "/app/inbox/brief/?id=b03", "/app/inbox/brief/?id=b02", "/app/pool/", "/app/matters/", "/app/matters/m/?id=m01", "/app/clients/",
   "/app/ulas/", "/app/ulas/report/", "/app/firm/", "/app/bookings/", "/app/account/", "/admin/verification/", "/admin/qa/", "/ask/", "/app/assistant/", "/evidence/", "/admin/test/"];
 const SIZES = [[1440, 900], [390, 844], [375, 667]];
@@ -520,6 +520,73 @@ const shot = async (page, name) => { await page.waitForTimeout(900); await page.
     if (errs.length) throw new Error(errs.join(" | "));
     console.log("ok   test sessions: banner, brief test and console counts");
   } catch (e) { fail(`test sessions at ${at}: ${String(e).split("\n")[0]}`); }
+  await ctx.close();
+}
+
+// 3. Lawyer sign-up and verification (D47), client files (D48)
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+  const page = await ctx.newPage();
+  const errs = [];
+  page.on("pageerror", (e) => errs.push(String(e)));
+  const step = async (name, fn) => { try { await fn(); console.log(`ok   ${name}`); } catch (e) { fail(`${name}: ${String(e).split("\n")[0]}`); } };
+  const photo = { name: "photo.png", mimeType: "image/png", buffer: BLANK_PNG };
+  await step("sign-up validates on click, then waits for the Law List check", async () => {
+    await page.goto(BASE + "/for-lawyers/join/");
+    await page.getByRole("button", { name: "Send for verification" }).click();
+    await page.getByText("Enter your first name.").waitFor();
+    if ((await page.evaluate(() => document.activeElement?.id)) !== "j-first") throw new Error("focus did not move to the first problem");
+    await page.getByLabel("First name").fill("Ana");
+    await page.getByLabel("Surname").fill("Reyes");
+    await page.getByLabel("Roll of Attorneys number").fill("12345");
+    await page.getByLabel("Year you signed the Roll").fill("2015");
+    await page.getByLabel("IBP chapter").fill("Quezon City");
+    await page.locator("#j-id").setInputFiles(photo);
+    await page.locator("#j-area-0").check(); // Family
+    await page.locator("#j-lang-1").check(); // Filipino
+    await page.getByLabel(/Barangay of your office/).selectOption("Fairview");
+    await page.locator("#j-c1").check();
+    await page.locator("#j-c2").check();
+    await page.getByRole("button", { name: "Send for verification" }).click();
+    await page.getByText(/Use the demo format SAMPLE-/).waitFor(); // a real-looking roll number is refused
+    await page.getByLabel("Roll of Attorneys number").fill("SAMPLE-0420");
+    await page.getByRole("button", { name: "Send for verification" }).click();
+    await page.getByRole("heading", { name: /Waiting for the roll number check/ }).waitFor();
+    await shot(page, "38-join-sent");
+  });
+  await step("admin approves only after the Law List check; the lawyer sees the date", async () => {
+    await page.goto(BASE + "/admin/verification/");
+    const row = page.locator("tr", { hasText: "Signed up in this demo" });
+    await row.getByRole("button", { name: "Approve" }).click({ force: true }); // aria-disabled: validate on click
+    await row.getByText("Check the SC Law List first.").waitFor();
+    await row.getByRole("checkbox").check();
+    await row.getByRole("button", { name: "Approve" }).click();
+    await row.getByText(/Roll number checked/).waitFor();
+    await page.getByRole("heading", { name: "Re-checks", exact: true }).waitFor();
+    await shot(page, "39-verification");
+    await page.goto(BASE + "/for-lawyers/join/");
+    await page.getByRole("heading", { name: /Roll number checked on .* Next check due/ }).waitFor();
+    await shot(page, "40-join-verified");
+  });
+  await step("client attaches a photo; sharing it needs a tick; lawyers see only a label", async () => {
+    await page.goto(BASE + "/describe/");
+    for (const r of await page.getByRole("radio", { name: "Yes" }).all()) await r.check();
+    await page.getByRole("button", { name: "Continue" }).click();
+    await page.getByRole("button", { name: "Fill in an example" }).click();
+    await page.locator("#files").setInputFiles(photo);
+    await page.getByText("Photo 1").first().waitFor();
+    await page.getByRole("button", { name: "Check for personal details" }).click();
+    await page.getByText("Tick the box to share these files, or remove them.").waitFor();
+    await page.locator("#files-ok").check();
+    await shot(page, "41-describe-files");
+    await page.getByRole("button", { name: "Check for personal details" }).click();
+    await page.getByRole("button", { name: "Make my brief" }).click();
+    await page.waitForURL("**/describe/review/", { timeout: 10000 });
+    await page.getByText("Files are shown only to the lawyer the client chooses.").waitFor();
+    if (await page.getByText("photo.png").count()) throw new Error("a file name reached the brief");
+    await shot(page, "42-review-files");
+    if (errs.length) throw new Error(errs.join(" | "));
+  });
   await ctx.close();
 }
 

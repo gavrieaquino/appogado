@@ -22,6 +22,7 @@ The intake is one page (`/describe`) with three steps: consent, story, personal-
 | Route | Screen | Job |
 |---|---|---|
 | `/for-lawyers` | Lawyer landing | Matched briefs (never paid for), triage in minutes, ULAS record. The subscription pays for the tools. Pricing. |
+| `/for-lawyers/join` | Lawyer sign-up (D47) | Public facts, IBP ID photo, opt-in, two consents; then the status of the application: waiting, roll number checked (with re-check date) or not verified (with reason). |
 | `/app/` | Today (bento) | Answer line; tiles for ULAS, new briefs, next appointment, pro bono pool, firm, open matters; link to Account |
 | `/app/inbox` | Inbox: Briefs | Briefs the routing rule sent to this lawyer, plus pool matters they offered on. Tabs: new, offered, asked for more, matter open, passed or chose another |
 | `/app/pool` | Inbox: Pro bono pool (D44) | Partner-referred and client-requested pro bono matters nobody has taken; legal aid status; open one to offer |
@@ -40,7 +41,7 @@ The intake is one page (`/describe`) with three steps: consent, story, personal-
 
 | Route | Screen |
 |---|---|
-| `/admin/verification` | Lawyer verification queue: roll number, IBP ID, SC Law List check, date |
+| `/admin/verification` | Lawyer verification queue: sample applicants plus sign-ups from this browser; SC Law List check, approve, reject with a reason; re-checks due one year after the last check (D47) |
 | `/admin/qa` | Q&A moderation queue: approve, or reject with a reason the asker sees (D46) |
 | `/admin/test` | Facilitator console for test sessions: participant code, scenario card, results against pass marks, CSV of the step log (D39) |
 | `/evidence` | Assumptions map, experiment sequence, Learning Cards, counts against targets (D40). English. Not in client nav |

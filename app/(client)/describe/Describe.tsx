@@ -11,6 +11,9 @@ import { EXAMPLE } from "@/lib/example";
 import Term from "@/components/Term";
 import Notice from "@/components/Notice";
 import StatusPill from "@/components/StatusPill";
+import FileThumbs from "@/components/FileThumbs";
+import { dropFile, fileProblem, keepFile, type FileProblem } from "@/lib/files";
+import type { Attachment } from "@/lib/types";
 import s from "./describe.module.css";
 
 const CITIES = ["Quezon City", "Manila", "Pasig", "Marikina", "Caloocan", "Other"];
@@ -23,7 +26,9 @@ export default function Describe() {
   const { t, lang } = useT();
   const [step, setStep] = useState<Step>("consent");
   const [consent, setConsent] = useState<{ store: boolean | null; read: boolean | null; share: boolean | null }>({ store: null, read: null, share: null });
-  const [form, setForm] = useState({ story: "", wants: "", otherParty: "", deadline: "", city: "Quezon City", files: [] as string[] });
+  const [form, setForm] = useState({ story: "", wants: "", otherParty: "", deadline: "", city: "Quezon City", attachments: [] as Attachment[], filesOk: false });
+  const [fileErr, setFileErr] = useState<FileProblem | "consent" | "read" | null>(null);
+  const [reading, setReading] = useState(false);
   const [error, setError] = useState(false);
   const [consentTried, setConsentTried] = useState(false);
   const [making, setMaking] = useState(1);
@@ -31,7 +36,7 @@ export default function Describe() {
   // Resume where the client left off on this device.
   useEffect(() => {
     if (state.consent) { setConsent(state.consent); setStep((st) => (st === "consent" ? "story" : st)); }
-    if (state.intake) setForm({ story: state.intake.story, wants: state.intake.wants, otherParty: state.intake.otherParty, deadline: state.intake.deadline ?? "", city: state.intake.city, files: state.intake.files });
+    if (state.intake) setForm({ story: state.intake.story, wants: state.intake.wants, otherParty: state.intake.otherParty, deadline: state.intake.deadline ?? "", city: state.intake.city, attachments: state.intake.attachments ?? [], filesOk: (state.intake.attachments ?? []).length > 0 });
   }, [state.consent, state.intake]);
 
   const allYes = consent.store && consent.read && consent.share;
@@ -40,12 +45,13 @@ export default function Describe() {
   const found = segs.filter((x) => x.kind).length;
   const stepNo = step === "consent" ? 1 : step === "story" ? 2 : 3;
 
-  const intake = (): IntakeInput => ({ story: form.story, wants: form.wants, otherParty: form.otherParty, deadline: form.deadline || null, files: form.files, city: form.city, language: lang, proBono: false });
+  const intake = (): IntakeInput => ({ story: form.story, wants: form.wants, otherParty: form.otherParty, deadline: form.deadline || null, files: [], attachments: form.attachments, city: form.city, language: lang, proBono: false });
 
   const toCheck = (e: React.FormEvent) => {
     e.preventDefault();
     if (form.story.trim().length < 10) { setError(true); document.getElementById("story")?.focus(); return; }
     setError(false);
+    if (form.attachments.length && !form.filesOk) { setFileErr("consent"); document.getElementById("files-ok")?.focus(); return; }
     set((x) => ({ ...x, intake: intake() }));
     logStep("story-submitted", { chars: form.story.trim().length, wantsGiven: !!form.wants, otherPartyGiven: !!form.otherParty.trim(), deadlineGiven: !!form.deadline, fil: lang === "fil" });
     setStep("check");
@@ -149,9 +155,35 @@ export default function Describe() {
           <div className="field">
             <label htmlFor="files">{t("f.files")}</label>
             <p className="hint" id="files-hint">{t("f.filesHint")}</p>
-            <input id="files" type="file" multiple accept="image/*,application/pdf" className={s.file} aria-describedby="files-hint"
-              onChange={(e) => setForm({ ...form, files: Array.from(e.target.files ?? []).map((f) => f.name) })} />
-            {form.files.length > 0 && <ul className={s.fileList}>{form.files.map((f) => <li key={f}>{f}</li>)}</ul>}
+            <input id="files" type="file" multiple accept="image/*,application/pdf" className={s.file} aria-describedby={fileErr && fileErr !== "consent" ? "files-hint files-err" : "files-hint"}
+              onChange={async (e) => {
+                const picked = Array.from(e.target.files ?? []);
+                e.target.value = "";
+                setFileErr(null);
+                setReading(true);
+                const added: Attachment[] = [];
+                for (const f of picked) {
+                  const problem = fileProblem(form.attachments.length + added.length, f);
+                  if (problem) { setFileErr(problem); break; }
+                  try { added.push(await keepFile(f)); } catch { setFileErr("read"); break; }
+                }
+                setReading(false);
+                setForm((x) => ({ ...x, attachments: [...x.attachments, ...added] }));
+              }} />
+            {reading && <p className="hint" role="status">{t("f.filesReading")}</p>}
+            {fileErr && fileErr !== "consent" && <p className="error" role="alert" id="files-err">{t(`f.err.${fileErr}` as "f.err.read")}</p>}
+            <FileThumbs list={form.attachments} removeLabel={t("f.filesRemove")} onRemove={(id) => { void dropFile(id); setFileErr(null); setForm((x) => ({ ...x, attachments: x.attachments.filter((a) => a.id !== id) })); }} />
+            {form.attachments.length > 0 && (
+              <div className={s.filesOk}>
+                <p className={s.warnLine}>{t("f.filesWarn")}</p>
+                <label className={s.check}>
+                  <input type="checkbox" id="files-ok" checked={form.filesOk} aria-invalid={fileErr === "consent" || undefined} aria-describedby={fileErr === "consent" ? "files-ok-err" : undefined}
+                    onChange={(e) => { setForm((x) => ({ ...x, filesOk: e.target.checked })); setFileErr(null); }} />
+                  <span>{t("f.filesConsent")}</span>
+                </label>
+                {fileErr === "consent" && <p className="error" role="alert" id="files-ok-err">{t("f.filesConsentNeed")}</p>}
+              </div>
+            )}
           </div>
           <Notice />
           <div className="btn-row">

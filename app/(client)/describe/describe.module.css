@@ -17,7 +17,6 @@
 .warn { padding: var(--s-2) var(--s-3); border-radius: var(--radius-sm); background: var(--warn-bg); color: var(--warn-ink); font-weight: 600; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
 .file { font: inherit; min-height: var(--touch); }
-.fileList { margin: 0; padding-left: 1.2em; font-size: var(--fs-sm); }
 .found { font-weight: 650; }
 .preview { padding: var(--s-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); line-height: 1.8; white-space: pre-wrap; }
 .mark { background: var(--warn-bg); color: var(--warn-ink); border-radius: 4px; padding: 1px 4px; }
@@ -35,3 +34,7 @@
 }
 .chatLink { margin: 0 0 var(--s-3); }
 .chatLink a { display: inline-flex; align-items: center; min-height: var(--touch); font-weight: 600; }
+.filesOk { margin-top: var(--s-2); padding: var(--s-3); border-radius: 12px; background: var(--act-tint, var(--brand-wash)); }
+.warnLine { margin: 0 0 var(--s-2); }
+.check { display: flex; gap: var(--s-2); align-items: flex-start; min-height: var(--touch); cursor: pointer; font-weight: 600; }
+.check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--brand); flex: none; }

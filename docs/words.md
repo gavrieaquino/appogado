@@ -8,6 +8,8 @@ and needs a native speaker and a lawyer to check it (open item M9).
 | The one-page summary | brief | buod ng kaso | A one-page summary of your situation, made from what you wrote. You check it before any lawyer sees it. |
 | The chat helper | assistant | assistant | A scripted helper that asks the brief questions one at a time and gives general information. It is not a lawyer and not AI. |
 | A legal problem | matter | usapin | The legal problem a brief is about. |
+| A photo or PDF the client adds | file | file | A photo or PDF you add to your brief. Only the lawyer you choose sees it. |
+| The yearly check of a verified lawyer | re-check | muling pagsusuri | The roll number is checked against the Law List again one year after the last check. |
 | Free service | pro bono | libreng serbisyong legal (pro bono) | Legal help given free of charge. Lawyers must give some every few years under ULAS. |
 | The SC programme | ULAS | ULAS | Rules on Unified Legal Aid Service: Supreme Court rules that require most lawyers to give 60 hours of free legal aid every 36 months. |
 | Hours logged | ULAS hours | oras ng ULAS | Pro bono hours you logged for your 60-hour requirement. The ULAS Board decides which hours qualify. |

@@ -9,6 +9,8 @@ import { fmtDate, fmtNum } from "@/lib/demo";
 import { partnerById } from "@/lib/data";
 import { Answer } from "@/components/Honest";
 import SubTabs, { MATTER_TABS } from "@/components/SubTabs";
+import FileThumbs from "@/components/FileThumbs";
+import { useDemo } from "@/lib/store";
 import s from "../matters.module.css";
 
 const EVIDENCE = { "partner-confirmed": "Partner confirmed legal aid", "to-check": "Legal aid still to check", attendance: "Attendance record" } as const;
@@ -19,6 +21,9 @@ export default function Matter() {
   const client = useClients().find((c) => c.id === m?.clientId);
   const bookings = useBookings().filter((b) => m?.briefId && b.briefId === m.briefId);
   const hours = useHours().filter((h) => (m?.briefId && h.briefId === m.briefId) || h.matterId === id);
+  // A matter exists only after the client chose this lawyer, so the files they attached can be shown (D48).
+  const [state] = useDemo();
+  const files = state.sent.find((b) => b.id === m?.briefId)?.attachments ?? [];
 
   if (!m) {
     return (
@@ -66,6 +71,13 @@ export default function Matter() {
             {toSchedule > 0 && <Link className="btn btn-primary" href="/app/bookings/">Schedule the appointment</Link>}
             {m.status === "open" && <button className="btn" onClick={() => closeMatter(m.id)}>Close this matter</button>}
           </div>
+          {files.length > 0 && (
+            <section aria-labelledby="files-h">
+              <h2 id="files-h" className={s.h2}>Files from the client</h2>
+              <p className="small">The client shared these when they chose you. In this demo they stay in this browser.</p>
+              <FileThumbs list={files} />
+            </section>
+          )}
           {m.kind === "probono" && <p className="small">Keep proof that the client qualifies for legal aid. The ULAS Board decides which hours count.</p>}
         </aside>
       </div>

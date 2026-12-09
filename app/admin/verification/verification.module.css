@@ -7,3 +7,6 @@
 .dialog { max-width: min(440px, calc(100vw - 32px)); border: 0; border-radius: var(--radius); padding: var(--s-4); background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
 .dialog::backdrop { background: rgba(0, 0, 0, .4); }
 .h2 { margin: 0 0 var(--s-2); font-size: 1.15rem; }
+.h2Section { margin: var(--s-5) 0 var(--s-2); font-size: 1.25rem; }
+.reasons { border: 0; margin: 0 0 var(--s-2); padding: 0; }
+.reasons legend { font-weight: 600; margin-bottom: var(--s-1); padding: 0; }

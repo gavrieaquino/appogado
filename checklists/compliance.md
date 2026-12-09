@@ -19,4 +19,6 @@ Rule numbers refer to `docs/compliance-rules.md`. Any "no" blocks the merge.
 - [ ] **C15** Test sessions: participant codes only; the step log takes no strings (`lib/testlog.ts`, tested); clients act out scenario cards (D39)
 - [ ] **C16** Pool matters are partner-referred with consent or client-requested, redacted until confirmed, offered not assigned; legal aid status shown honestly
 - [ ] **C17** Q&A: moderated before publishing, anonymous attribution, no own-case advice, no ULAS claims
+- [ ] **C18** Verification shows what was checked and when; ID photo not stored; approval and routing never read plan; SAMPLE- roll numbers only
+- [ ] **C19** Client files: separate tick, labels not file names on the brief, files only on the chosen lawyer's matter, nothing reads them
 - [ ] No real person's data anywhere in `data/` or screenshots (no real lawyer names, no "Saul Goodman"-style test accounts)

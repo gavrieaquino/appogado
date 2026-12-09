@@ -21,7 +21,8 @@ export default function Page() {
         <h1 className={s.title}>Receive briefs that match your practice, run your matters in one place, and keep your ULAS record ready for the Supreme Court&rsquo;s portal.</h1>
         <p className={s.lead}>There is no public directory to pay for. Every verified lawyer who opts in receives matched briefs under the same rule, whether they subscribe or not. The subscription pays for the tools: matters, clients, appointments, ULAS tracking and the firm view. Clients never pay. APPogado never takes a share of your fees.</p>
         <div className="btn-row">
-          <Link className="btn btn-primary" href="/app/inbox/">Open the lawyer demo</Link>
+          <Link className="btn btn-primary" href="/for-lawyers/join/">Join as a lawyer</Link>
+          <Link className="btn" href="/app/inbox/">Open the lawyer demo</Link>
           <a className="btn" href="#pricing">See pricing</a>
         </div>
       </section>

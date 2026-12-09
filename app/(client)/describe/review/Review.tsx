@@ -9,6 +9,7 @@ import { PRACTICE, PRACTICE_KEYS } from "@/lib/practice";
 import { places } from "@/lib/data";
 import type { PracticeArea } from "@/lib/types";
 import BriefCard from "@/components/BriefCard";
+import FileThumbs from "@/components/FileThumbs";
 import Notice from "@/components/Notice";
 import Term from "@/components/Term";
 import { Honest } from "@/components/Honest";
@@ -72,6 +73,7 @@ export default function Review() {
         ) : (
           <>
             <BriefCard brief={draft} lang={lang} />
+            {draft.attachments?.length ? <FileThumbs list={draft.attachments} /> : null}
             <button className="btn btn-quiet" onClick={() => setEditing(true)}>{t("rv.edit")}</button>
           </>
         )}

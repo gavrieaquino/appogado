@@ -29,7 +29,7 @@ export default function BriefCard({ brief, lang = "en", showReceived = false, he
         <div className={s.row}><dt>{t("bc.facts")}</dt><dd><ul className={s.facts}>{brief.facts.map((f, i) => <li key={i}>{f}</li>)}</ul></dd></div>
         <div className={s.row}><dt>{t("bc.wants")}</dt><dd>{brief.wants}</dd></div>
         <div className={s.row}><dt>{t("bc.other")}</dt><dd>{brief.otherParty}</dd></div>
-        <div className={s.row}><dt>{t("bc.docs")}</dt><dd>{brief.documents.length ? <ul className={s.docs}>{brief.documents.map((d) => <li key={d}>{d}</li>)}</ul> : t("bc.none")}</dd></div>
+        <div className={s.row}><dt>{t("bc.docs")}</dt><dd>{brief.documents.length ? <ul className={s.docs}>{brief.documents.map((d) => <li key={d}>{d}</li>)}</ul> : t("bc.none")}{brief.attachments?.length ? <p className={s.filesNote}>{t("bc.filesNote")}</p> : null}</dd></div>
         {brief.partnerId && <div className={s.row}><dt>Referred by</dt><dd>{partnerById(brief.partnerId)?.name}</dd></div>}
         {showReceived && brief.qualification && <div className={s.row}><dt>Legal aid check</dt><dd>{brief.qualification === "partner-confirmed" ? "The partner checked that the client qualifies for legal aid" : "Not checked yet. Check before you count the hours"}</dd></div>}
       </dl>

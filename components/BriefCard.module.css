@@ -19,3 +19,4 @@
 .facts li + li, .docs li + li { margin-top: var(--s-1); }
 @container (max-width: 520px) { .row { grid-template-columns: 1fr; gap: 2px; } .head, .body { padding-left: var(--s-3); padding-right: var(--s-3); } }
 @media print { .card { box-shadow: none; border-color: #999; break-inside: avoid; } }
+.filesNote { margin: var(--s-1) 0 0; font-size: var(--fs-sm); color: var(--muted); }

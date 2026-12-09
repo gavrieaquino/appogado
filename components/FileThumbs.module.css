@@ -1,0 +1,5 @@
+.list { list-style: none; margin: var(--s-2) 0 0; padding: 0; display: grid; gap: var(--s-2); }
+.item { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--s-2); align-items: center; background: var(--surface); border-radius: 12px; padding: var(--s-1); box-shadow: var(--shadow-soft); }
+.img, .ph, .pdf { width: 72px; height: 72px; border-radius: 8px; object-fit: cover; display: grid; place-items: center; background: var(--brand-wash); }
+.pdf { font-family: var(--font-display); font-weight: 700; color: var(--brand-dark); }
+.cap { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }

@@ -11,9 +11,10 @@ const officeOf = (l: Lawyer) => officeById(l.officeId);
 
 export type DemoRoute = { to: string[]; meAdded: boolean; meEligible: boolean };
 
-export function routeForDemo(brief: Pick<Brief, "id" | "category" | "language" | "city">, nearName?: string, exclude: string[] = []): DemoRoute {
+/** `joined`: lawyers an admin verified in this browser (D47). The same rule applies to them as to the sample lawyers. */
+export function routeForDemo(brief: Pick<Brief, "id" | "category" | "language" | "city">, nearName?: string, exclude: string[] = [], joined: Lawyer[] = []): DemoRoute {
   const near = placeByName(nearName);
-  const ruled = route({ brief, lawyers, load: routingLoad, near, officeOf, exclude });
+  const ruled = route({ brief, lawyers: [...lawyers, ...joined], load: routingLoad, near, officeOf, exclude });
   const meEligible = eligible(me, brief) && !exclude.includes(ME_ID);
   if (!meEligible || ruled.includes(ME_ID)) return { to: ruled, meAdded: false, meEligible };
   return { to: [ME_ID, ...ruled].slice(0, ROUTE_SIZE), meAdded: true, meEligible };

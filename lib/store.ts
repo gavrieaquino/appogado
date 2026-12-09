@@ -2,7 +2,8 @@
 // Demo store (decision D14): localStorage, per browser, wrapped in try/catch so the page
 // still works when storage is blocked. It hands the client's brief to the lawyer inbox.
 import { useCallback, useSyncExternalStore } from "react";
-import type { Booking, Brief, HourEntry, Lang } from "./types";
+import type { Applicant, Booking, Brief, HourEntry, Lang } from "./types";
+import { clearFiles } from "./files";
 import type { IntakeInput } from "./brief";
 import type { Turn } from "./chat/types";
 import type { ClientState } from "./chat/client";
@@ -31,6 +32,10 @@ export type DemoState = {
   bookings: Booking[];
   bookingUpdates: Record<string, Partial<Booking>>;
   verified: Record<string, "approved" | "rejected">;
+  /** When each verification decision was made, and why a rejection was made (D47). */
+  verifyLog: Record<string, { on: string; reason?: string }>;
+  /** Lawyer sign-ups made in this browser (D47). Sample records only: SAMPLE- roll numbers. */
+  applicants: Applicant[];
   /** How the demo lawyer renders ULAS hours (H1). The sample lawyer is solo. */
   ulasMode: UlasMode;
   /** Chat transcripts on this device (decision D34). Cleared by "Reset demo". */
@@ -39,7 +44,7 @@ export type DemoState = {
 
 // v2: briefs are routed to several lawyers (D42); v1 data had a single addressedTo.
 const KEY = "appogado.demo.v2";
-const EMPTY: DemoState = { consent: null, intake: null, draft: null, sent: [], decisions: {}, confirmed: {}, contacts: {}, sentNear: {}, matterUpdates: {}, qa: [], qaModeration: {}, hours: [], bookings: [], bookingUpdates: {}, verified: {}, ulasMode: "solo", chat: {} };
+const EMPTY: DemoState = { consent: null, intake: null, draft: null, sent: [], decisions: {}, confirmed: {}, contacts: {}, sentNear: {}, matterUpdates: {}, qa: [], qaModeration: {}, hours: [], bookings: [], bookingUpdates: {}, verified: {}, verifyLog: {}, applicants: [], ulasMode: "solo", chat: {} };
 const listeners = new Set<() => void>();
 let cache: DemoState | null = null;
 
@@ -62,6 +67,7 @@ export function update(fn: (s: DemoState) => DemoState) {
 
 export function resetDemo() {
   cache = EMPTY;
+  void clearFiles(); // attached photos and PDFs (D48)
   try { window.localStorage.removeItem("appogado.demo.v1"); } catch { /* ignore */ }
   try { window.localStorage.removeItem(KEY); } catch { /* ignore */ }
   listeners.forEach((l) => l());

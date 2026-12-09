@@ -74,6 +74,8 @@ export type Brief = {
   wants: string;
   otherParty: string;
   documents: string[];
+  /** Photos or PDFs the client attached (D48). Only counts reach a lawyer until the client chooses them. */
+  attachments?: Attachment[];
   city: string;
   proBonoRequested: boolean;
   /** "matched": sent to up to 3 matching lawyers. "pool": the pro bono pool (D44). */
@@ -145,4 +147,29 @@ export type FirmMember = {
   name: string;
   serviceHours: number;
   exempt?: string; // reason, if exempt
+};
+
+/** A photo or PDF a client attached (D48). The file stays in this browser (IndexedDB); the brief carries only this. */
+export type Attachment = { id: string; kind: "photo" | "pdf"; size: number };
+
+/**
+ * A lawyer's sign-up, waiting for the manual SC Law List check (D47). Lawyer-facing facts only:
+ * there is no plan, tier or price field, so approval cannot depend on payment (C2). The IBP ID photo
+ * itself is never stored; only its file name and size are kept, to show the reviewer it was given.
+ */
+export type Applicant = {
+  id: string;
+  firstName: string;
+  surname: string;
+  rollNo: string;
+  ibpChapter: string;
+  yearAdmitted: number;
+  practiceAreas: PracticeArea[];
+  languages: LanguageCode[];
+  barangay: string;
+  city: string;
+  takesProBono: boolean;
+  acceptsMatched: boolean;
+  idFile: { name: string; size: number };
+  submittedOn: string; // ISO date
 };

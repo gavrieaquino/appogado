@@ -4,7 +4,8 @@
 import Link from "next/link";
 import { useDemo } from "@/lib/store";
 import { useT } from "@/lib/i18n";
-import { fullName, lawyerById, ME_ID } from "@/lib/data";
+import { fullName, ME_ID } from "@/lib/data";
+import { findLawyer } from "@/lib/applicants";
 import { repliesFor } from "@/lib/routing";
 import { sendToMore } from "@/lib/actions";
 import BriefCard from "@/components/BriefCard";
@@ -23,7 +24,7 @@ export default function Sent() {
     );
   }
   const chosen = state.confirmed[last.id];
-  const chosenLawyer = chosen ? lawyerById(chosen) : undefined;
+  const chosenLawyer = chosen ? findLawyer(chosen, state) : undefined;
   const pool = last.route === "pool";
   const rows = pool ? [] : repliesFor(last, state);
   const offered = pool ? (state.decisions[last.id]?.status === "offered" ? 1 : 0) : rows.filter((r) => r.reply === "offered").length;
@@ -49,7 +50,7 @@ export default function Sent() {
           <h2 id="replies" className={s.h2}>{t("st.replies")}</h2>
           <ul className={s.replies}>
             {rows.map((r) => {
-              const l = lawyerById(r.lawyerId)!;
+              const l = findLawyer(r.lawyerId, state)!;
               return (
                 <li key={r.lawyerId} className={s.reply}>
                   <span className={s.who}>{r.reply === "offered" ? fullName(l) : t("st.anon")}</span>
