@@ -24,6 +24,7 @@
       "verifiedOn": "2026-10-02",
       "availability": "open",
       "takesProBono": true,
+      "acceptsMatched": true,
       "officeId": "o-l01"
     },
     {
@@ -46,6 +47,7 @@
       "verifiedOn": "2026-09-14",
       "availability": "open",
       "takesProBono": true,
+      "acceptsMatched": true,
       "officeId": "o-l02"
     },
     {
@@ -67,6 +69,7 @@
       "verifiedOn": "2026-08-30",
       "availability": "limited",
       "takesProBono": false,
+      "acceptsMatched": true,
       "officeId": "o-l03"
     },
     {
@@ -90,6 +93,7 @@
       "verifiedOn": "2026-10-21",
       "availability": "open",
       "takesProBono": true,
+      "acceptsMatched": true,
       "officeId": "o-l04"
     },
     {
@@ -113,6 +117,7 @@
       "verifiedOn": "2026-09-01",
       "availability": "open",
       "takesProBono": true,
+      "acceptsMatched": true,
       "officeId": "o-l05"
     },
     {
@@ -136,6 +141,7 @@
       "verifiedOn": "2026-07-19",
       "availability": "open",
       "takesProBono": true,
+      "acceptsMatched": true,
       "officeId": "o-grn"
     },
     {
@@ -157,6 +163,7 @@
       "verifiedOn": "2026-11-03",
       "availability": "open",
       "takesProBono": true,
+      "acceptsMatched": true,
       "officeId": "o-l07"
     },
     {
@@ -178,6 +185,7 @@
       "verifiedOn": "2026-07-19",
       "availability": "limited",
       "takesProBono": true,
+      "acceptsMatched": true,
       "officeId": "o-grn"
     },
     {
@@ -199,6 +207,7 @@
       "verifiedOn": "2026-07-19",
       "availability": "open",
       "takesProBono": false,
+      "acceptsMatched": false,
       "officeId": "o-grn"
     },
     {
@@ -222,6 +231,7 @@
       "verifiedOn": "2026-06-11",
       "availability": "open",
       "takesProBono": true,
+      "acceptsMatched": true,
       "officeId": "o-l10"
     },
     {
@@ -244,6 +254,7 @@
       "verifiedOn": "2026-10-08",
       "availability": "open",
       "takesProBono": true,
+      "acceptsMatched": true,
       "officeId": "o-l11"
     },
     {
@@ -266,6 +277,7 @@
       "verifiedOn": "2026-07-19",
       "availability": "limited",
       "takesProBono": true,
+      "acceptsMatched": true,
       "officeId": "o-grn"
     },
     {
@@ -288,6 +300,7 @@
       "verifiedOn": "2026-09-27",
       "availability": "open",
       "takesProBono": true,
+      "acceptsMatched": true,
       "officeId": "o-l13"
     },
     {
@@ -309,6 +322,7 @@
       "verifiedOn": "2026-11-12",
       "availability": "limited",
       "takesProBono": true,
+      "acceptsMatched": true,
       "officeId": "o-l14"
     }
   ]

@@ -25,6 +25,17 @@ describe("test log stores no typed text (H17)", () => {
     expect(raw).toContain("/describe/");
     expect(toCsv(logRows(readLog(st).events))).not.toContain("Cubao");
   });
+  it("never writes a typed Q&A question or the contact details a client shares (D45, D46)", () => {
+    const question = "Can my landlord in Batasan keep the deposit? Text me on 09181112222";
+    startSession({ participant: "P03", kind: "client", scenario: "s1" }, st);
+    logStep("qa-submitted", { fil: false, question } as never, "/qa/", st);
+    logStep("lawyer-confirmed", { mine: true, name: "Maria Santos", phone: "09181112222" } as never, "/matches/", st);
+    logStep("qa-moderated", { approved: true, reason: question } as never, undefined, st);
+    endSession(st);
+    const raw = st.dump();
+    for (const bit of ["Batasan", "deposit", "0918", "Maria"]) expect(raw).not.toContain(bit);
+    expect(readLog(st).events.map((e) => e.step)).toEqual(expect.arrayContaining(["qa-submitted", "lawyer-confirmed", "qa-moderated"]));
+  });
   it("refuses names as participant codes", () => {
     expect(startSession({ participant: "Juan", kind: "client", scenario: "s1" }, st)).toBeNull();
     expect(readLog(st).active).toBeNull();

@@ -8,12 +8,25 @@ import type { Turn } from "./chat/types";
 import type { ClientState } from "./chat/client";
 import type { UlasMode } from "./ulas";
 
+export type QaPost = { id: string; area: string; question: string; askedOn: string; lang: "en" | "fil" };
+
 export type DemoState = {
   consent: { store: boolean; read: boolean; share: boolean } | null;
   intake: IntakeInput | null;
   draft: Brief | null;
   sent: Brief[];
+  /** The signed-in lawyer's decisions on briefs (D42: offer, pass, ask, then the client confirms). */
   decisions: Record<string, Pick<Brief, "status" | "acceptedAs" | "declineReason">>;
+  /** Which lawyer the client (or the referring partner) confirmed, per brief. */
+  confirmed: Record<string, string>;
+  /** Contact details the client shared when confirming (demo only, this browser only). */
+  contacts: Record<string, { name: string; phone: string }>;
+  /** The area the client chose for matching, per sent brief. Never shown to lawyers (D21). */
+  sentNear: Record<string, string>;
+  matterUpdates: Record<string, { status: "closed"; closedOn: string }>;
+  /** Q&A questions typed in this browser (D46). Never put in the test log. */
+  qa: QaPost[];
+  qaModeration: Record<string, { status: "approved" | "rejected"; reason?: string }>;
   hours: HourEntry[];
   bookings: Booking[];
   bookingUpdates: Record<string, Partial<Booking>>;
@@ -24,8 +37,9 @@ export type DemoState = {
   chat: { client?: { turns: Turn[]; state: ClientState }; lawyer?: { turns: Turn[] } };
 };
 
-const KEY = "appogado.demo.v1";
-const EMPTY: DemoState = { consent: null, intake: null, draft: null, sent: [], decisions: {}, hours: [], bookings: [], bookingUpdates: {}, verified: {}, ulasMode: "solo", chat: {} };
+// v2: briefs are routed to several lawyers (D42); v1 data had a single addressedTo.
+const KEY = "appogado.demo.v2";
+const EMPTY: DemoState = { consent: null, intake: null, draft: null, sent: [], decisions: {}, confirmed: {}, contacts: {}, sentNear: {}, matterUpdates: {}, qa: [], qaModeration: {}, hours: [], bookings: [], bookingUpdates: {}, verified: {}, ulasMode: "solo", chat: {} };
 const listeners = new Set<() => void>();
 let cache: DemoState | null = null;
 
@@ -48,6 +62,7 @@ export function update(fn: (s: DemoState) => DemoState) {
 
 export function resetDemo() {
   cache = EMPTY;
+  try { window.localStorage.removeItem("appogado.demo.v1"); } catch { /* ignore */ }
   try { window.localStorage.removeItem(KEY); } catch { /* ignore */ }
   listeners.forEach((l) => l());
 }

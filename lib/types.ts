@@ -19,6 +19,8 @@ export type Lawyer = {
   verifiedOn: string; // ISO date
   availability: Availability;
   takesProBono: boolean;
+  /** Opted in to receive matched briefs (D42). Open to every verified lawyer, paying or not (C2). */
+  acceptsMatched: boolean;
   officeId: string;
 };
 
@@ -36,8 +38,29 @@ export type Office = {
 export type LatLng = { lat: number; lng: number };
 export type Place = LatLng & { name: string };
 
+/** A place where people get free legal help in person (D43). Shown on /find; no lawyers on that map. */
+export type Partner = {
+  id: string;
+  name: string;
+  kind: "clinic" | "barangay" | "PAO" | "IBP";
+  barangay: string;
+  city: string;
+  lat: number;
+  lng: number;
+  hours: string;
+  helpsWith: string;
+  refers: boolean; // refers matters into the pro bono pool (D44)
+};
+
 export type Urgency = "urgent" | "soon" | "routine";
-export type BriefStatus = "new" | "accepted" | "declined" | "more-info";
+/**
+ * The signed-in lawyer's side of a brief (D42):
+ * new → offered (after the conflict check) → confirmed (the client or partner chose you; check the
+ * client's name) → accepted (matter open). Also more-info, declined (passed), taken (the client chose
+ * another lawyer).
+ */
+export type BriefStatus = "new" | "offered" | "confirmed" | "accepted" | "declined" | "more-info" | "taken";
+export type Qualification = "partner-confirmed" | "to-check";
 
 export type Brief = {
   id: string;
@@ -53,13 +76,42 @@ export type Brief = {
   documents: string[];
   city: string;
   proBonoRequested: boolean;
-  source: "client" | "partner-clinic";
-  partner?: string;
+  /** "matched": sent to up to 3 matching lawyers. "pool": the pro bono pool (D44). */
+  route: "matched" | "pool";
+  /** Lawyers the matching rule sent it to (route "matched"). Never chosen by payment (C2, C9). */
+  routedTo?: string[];
+  source: "client" | "partner";
+  partnerId?: string; // the clinic, barangay or legal aid office that referred it, with the client's consent
+  /** Pool items: whether the referring partner confirmed the client qualifies for legal aid. */
+  qualification?: Qualification;
   status: BriefStatus;
   acceptedAs?: "paid" | "probono";
   declineReason?: string;
-  addressedTo?: string; // lawyer id, or "probono-routing"
+  clientId?: string; // set once the client has confirmed a lawyer and shared contact details
   demo?: boolean; // created in this browser during the demo
+};
+
+/** A person the signed-in lawyer acts for. Exists only after the client confirmed that lawyer (C4). */
+export type Client = {
+  id: string;
+  name: string;
+  phone: string;
+  language: Lang;
+  sharedOn: string; // ISO date the client shared contact details
+  demo?: boolean;
+};
+
+/** Past or extra matters not built from a brief in this demo (data/matters.json). */
+export type SampleMatter = {
+  id: string;
+  title: string;
+  category: PracticeArea;
+  kind: "paid" | "probono";
+  status: "open" | "closed";
+  clientId: string;
+  openedOn: string;
+  closedOn?: string;
+  partnerId?: string;
 };
 
 export type HourEntry = {
@@ -67,8 +119,11 @@ export type HourEntry = {
   date: string; // ISO date
   matter: string;
   briefId?: string;
+  matterId?: string; // for sample matters without a brief
   hours: number;
   kind: "service";
+  /** What to keep as proof for the ULAS Board (D44). */
+  evidence?: Qualification | "attendance";
   demo?: boolean;
 };
 

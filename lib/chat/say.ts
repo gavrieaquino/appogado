@@ -9,7 +9,6 @@ const S = {
   chipTell: { en: "Tell my problem", fil: "Ikuwento ang problema ko" },
   chipAsk: { en: "Ask a question", fil: "Magtanong" },
   chipAskAnother: { en: "Ask another question", fil: "Magtanong ulit" },
-  chipFind: { en: "Find a lawyer near me", fil: "Maghanap ng abogadong malapit" },
   chipSkip: { en: "Skip", fil: "Laktawan" },
   chipYes: { en: "Yes", fil: "Oo" },
   chipNo: { en: "No", fil: "Hindi" },
@@ -53,10 +52,10 @@ const S = {
   afterAnswer: { en: "For your own situation, a lawyer needs the details. I can help you tell your problem so it becomes a brief.", fil: "Para sa sitwasyon mo mismo, kailangan ng abogado ang mga detalye. Matutulungan kitang ikuwento ang problema mo para maging buod." },
   advice: { en: "I cannot say what you should do in your own case. Only a lawyer who knows the details can. I can help you tell your problem so a lawyer gets a one-page brief.", fil: "Hindi ko masasabi kung ano ang dapat mong gawin sa kaso mo. Abogadong nakakaalam ng detalye lang ang makapagsasabi. Matutulungan kitang ikuwento ang problema mo para makatanggap ang abogado ng isang pahinang buod." },
   adviceTopic: { en: "General information: {q}", fil: "Pangkalahatang impormasyon: {q}" },
-  noMatch: { en: "I do not have general information on that yet. A lawyer can answer it. You can tell your problem, or look for a lawyer who handles your kind of matter.", fil: "Wala pa akong pangkalahatang impormasyon tungkol diyan. Masasagot iyan ng abogado. Puwede mong ikuwento ang problema mo, o maghanap ng abogadong humahawak ng ganitong usapin." },
+  noMatch: { en: "I do not have general information on that yet. You can tell your problem so lawyers who handle that kind of matter get a brief, or read general questions that volunteer lawyers answered.", fil: "Wala pa akong pangkalahatang impormasyon tungkol diyan. Puwede mong ikuwento ang problema mo para makatanggap ng buod ang mga abogadong humahawak ng ganitong usapin, o basahin ang mga pangkalahatang tanong na sinagot ng boluntaryong abogado." },
   danger: { en: "If you or someone else is in danger right now, call 911, the national emergency hotline. You can come back to this later.", fil: "Kung ikaw o ibang tao ay nasa panganib ngayon, tumawag sa 911, ang pambansang emergency hotline. Puwede kang bumalik dito mamaya." },
-  linkFind: { en: "Lawyers who handle {area}", fil: "Mga abogadong humahawak ng {area}" },
-  linkFindAll: { en: "Find a lawyer near you", fil: "Maghanap ng abogadong malapit sa iyo" },
+  linkNear: { en: "Free legal help near you", fil: "Libreng tulong legal na malapit sa iyo" },
+  linkQa: { en: "General questions answered by volunteer lawyers", fil: "Mga pangkalahatang tanong na sinagot ng boluntaryong abogado" },
   notUnderstood: { en: "Please choose one of the options, or type your answer.", fil: "Pumili sa mga opsyon, o i-type ang sagot mo." },
 } satisfies Record<string, E>;
 

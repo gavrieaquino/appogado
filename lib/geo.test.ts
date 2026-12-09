@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { byDistance, distanceKm, fmtKm, inBounds } from "./geo";
-import { search } from "./directory";
-import { lawyers, officeById, offices, pilotArea, places } from "./data";
+import { lawyers, officeById, offices, partners, pilotArea, places } from "./data";
 
 const cubao = { lat: 14.6197, lng: 121.0536 };
 const fairview = { lat: 14.7307, lng: 121.0592 };
@@ -39,17 +38,7 @@ describe("ordering with distance", () => {
   it("nearest office from Cubao is the one in Cubao", () => {
     expect(byDistance(offices, cubao)[0].barangay).toBe("Cubao");
   });
-  it("orders filter match first, then distance, and ignores distance between non-matching groups", () => {
-    const km = (l: (typeof lawyers)[number]) => distanceKm(fairview, officeById(l.officeId)!);
-    const fam = search(lawyers, { area: "family" }, km);
-    expect(fam.every((l) => l.practiceAreas.includes("family"))).toBe(true);
-    const d = fam.map(km);
-    expect(d).toEqual([...d].sort((a, b) => a - b));
-    expect(fam[0].surname).toBe("Fernandez"); // the Fairview family lawyer
-  });
-  it("falls back to surname order when two lawyers share an office", () => {
-    const km = (l: (typeof lawyers)[number]) => distanceKm(cubao, officeById(l.officeId)!);
-    const firm = search(lawyers, {}, km).filter((l) => l.officeId === "o-grn").map((l) => l.surname);
-    expect(firm).toEqual([...firm].sort((a, b) => a.localeCompare(b, "en")));
+  it("every sample place for free legal help sits inside the pilot area", () => {
+    expect(partners.every((p) => inBounds(p, pilotArea.bounds))).toBe(true);
   });
 });

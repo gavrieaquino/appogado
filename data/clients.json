@@ -1,0 +1,36 @@
+{
+  "_meta": {
+    "sampleData": true,
+    "note": "SAMPLE DATA. Fictional clients of the sample lawyer. A client record exists only after the client confirmed this lawyer and shared contact details (C4)."
+  },
+  "items": [
+    {
+      "id": "c01",
+      "name": "Rosa D. (sample)",
+      "phone": "0900 000 0101",
+      "language": "fil",
+      "sharedOn": "2026-11-09"
+    },
+    {
+      "id": "c02",
+      "name": "Carlo M. (sample)",
+      "phone": "0900 000 0102",
+      "language": "en",
+      "sharedOn": "2026-11-03"
+    },
+    {
+      "id": "c03",
+      "name": "Liza P. (sample)",
+      "phone": "0900 000 0103",
+      "language": "fil",
+      "sharedOn": "2025-09-01"
+    },
+    {
+      "id": "c04",
+      "name": "Ben R. (sample)",
+      "phone": "0900 000 0104",
+      "language": "en",
+      "sharedOn": "2026-08-10"
+    }
+  ]
+}

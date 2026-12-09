@@ -28,9 +28,10 @@ type R = Reply<ClientState>;
 
 const chip = (ctx: ClientCtx, id: string, key: Parameters<typeof say>[1]): Chip => ({ id, label: say(ctx.lang, key) });
 const menuChips = (ctx: ClientCtx) => [chip(ctx, "tell", "chipTell"), chip(ctx, "ask", "chipAsk")];
-const findLink = (ctx: ClientCtx, area: PracticeArea | null) => area
-  ? { href: `/find/?area=${area}`, label: say(ctx.lang, "linkFind", { area: PRACTICE[area][ctx.lang].toLowerCase() }) }
-  : { href: "/find/", label: say(ctx.lang, "linkFindAll") };
+// No lawyer listings (D42): the routes are the brief (the "tell" chip), free help in person, and the
+// moderated general Q&A for questions the FAQ does not cover.
+const nearLink = (ctx: ClientCtx) => ({ href: "/find/", label: say(ctx.lang, "linkNear") });
+const qaLink = (ctx: ClientCtx) => ({ href: "/qa/", label: say(ctx.lang, "linkQa") });
 
 export function intakeOf(st: ClientState, ctx: ClientCtx): IntakeInput {
   return { story: st.story.trim(), wants: st.wants.trim(), otherParty: st.otherParty.trim(), deadline: st.deadline, files: [], city: st.city, language: ctx.lang, proBono: false };
@@ -93,9 +94,9 @@ function answerQuestion(text: string, st: ClientState, ctx: ClientCtx): R {
   if (asksForAdvice(text)) {
     const chips = [chip(ctx, "tell", "chipTell")];
     if (f) chips.push({ id: `faq:${f.id}`, label: say(ctx.lang, "adviceTopic", { q: f.q[ctx.lang] }) });
-    return { state, messages: [{ text: say(ctx.lang, "advice"), chips, links: [findLink(ctx, f?.area ?? null)] }] };
+    return { state, messages: [{ text: say(ctx.lang, "advice"), chips, links: [nearLink(ctx)] }] };
   }
-  if (!f) return { state, messages: [{ text: say(ctx.lang, "noMatch"), chips: [chip(ctx, "tell", "chipTell"), chip(ctx, "ask-again", "chipAskAnother")], links: [findLink(ctx, null)] }] };
+  if (!f) return { state, messages: [{ text: say(ctx.lang, "noMatch"), chips: [chip(ctx, "tell", "chipTell"), chip(ctx, "ask-again", "chipAskAnother")], links: [qaLink(ctx), nearLink(ctx)] }] };
   return { state, messages: faqAnswer(f.id, ctx) };
 }
 
@@ -106,7 +107,7 @@ function faqAnswer(id: string, ctx: ClientCtx): BotMessage[] {
     {
       text: `${say(ctx.lang, "helpLine", { help: f.help[ctx.lang] })} ${say(ctx.lang, "afterAnswer")}`,
       chips: [chip(ctx, "tell", "chipTell"), chip(ctx, "ask-again", "chipAskAnother")],
-      links: [findLink(ctx, f.area)],
+      links: [nearLink(ctx)],
     },
   ];
 }
@@ -140,7 +141,7 @@ function route(st: ClientState, c: string | undefined, text: string, ctx: Client
     case "consent-share": {
       const yes = c === "yes" || /^(yes|oo|opo|sige|ok)\b/i.test(text);
       const no = c === "no" || /^(no|hindi|ayaw)\b/i.test(text);
-      if (no) return { state: { ...st, slot: "menu" }, messages: [{ text: say(ctx.lang, "consentNo"), chips: [chip(ctx, "ask", "chipAsk")], links: [findLink(ctx, null)] }] };
+      if (no) return { state: { ...st, slot: "menu" }, messages: [{ text: say(ctx.lang, "consentNo"), chips: [chip(ctx, "ask", "chipAsk")], links: [nearLink(ctx)] }] };
       if (!yes) return reask();
       if (st.slot === "consent-store") return go({ ...st, slot: "consent-read" });
       if (st.slot === "consent-read") return go({ ...st, slot: "consent-share" });

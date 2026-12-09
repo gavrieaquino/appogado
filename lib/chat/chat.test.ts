@@ -117,9 +117,9 @@ describe("client questions (rule C5)", () => {
     }
   });
 
-  it("routes unknown questions to a lawyer", () => {
+  it("routes unknown questions to the moderated Q&A and free help near you", () => {
     const r = step({ ...START, slot: "question" }, { text: "What is the capital of Peru?" }, en);
-    expect(r.messages[0].links?.[0].href).toBe("/find/");
+    expect(r.messages[0].links?.map((l) => l.href)).toEqual(["/qa/", "/find/"]);
   });
 });
 
@@ -133,6 +133,11 @@ describe("lawyer assistant", () => {
     expect(intentOf("who in the firm is behind")).toBe("firm");
     expect(intentOf("export the report")).toBe("report");
     expect(intentOf("hello")).toBe("help");
+    expect(intentOf("anything in the pro bono pool?")).toBe("pool");
+    expect(intentOf("what did the clinics refer?")).toBe("pool");
+    expect(intentOf("who in the firm pool is behind")).toBe("firm");
+    expect(intentOf("which matters are open")).toBe("matters");
+    expect(intentOf("show my clients")).toBe("clients");
   });
 
   it("gives the same ULAS numbers as the ULAS screen", () => {
@@ -149,6 +154,6 @@ describe("lawyer assistant", () => {
   it("counts new and urgent briefs and links each answer to its screen", () => {
     const fresh = sampleBriefs.filter((b) => b.status === "new");
     expect(answer("briefs", ctx).text).toContain(`${fresh.length} new`);
-    for (const id of ["ulas", "briefs", "next", "firm", "report"]) expect(lawyerStep({ chip: id }, ctx).links?.[0].href.startsWith("/app/")).toBe(true);
+    for (const id of ["ulas", "briefs", "pool", "matters", "next", "firm", "report"]) expect(lawyerStep({ chip: id }, ctx).links?.[0].href.startsWith("/app/")).toBe(true);
   });
 });

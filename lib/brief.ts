@@ -68,6 +68,7 @@ export function buildBrief(i: IntakeInput): Brief {
     city: i.city,
     proBonoRequested: i.proBono,
     source: "client",
+    route: "matched",
     status: "new",
     demo: true,
   };
