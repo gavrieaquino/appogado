@@ -36,3 +36,38 @@ The lawyer is the paying user. The client flow exists to put a brief in the lawy
 
 Demonstration now, real pilot (10 to 20 firms, per Proposal V6) later. The switch to
 real happens only through an explicit, dated entry in `docs/decisions.md`.
+
+## General goal and objectives (adopted 9 Dec 2026, D41)
+
+**General goal.** To build and sustain a platform that lets Philippine lawyers and firms
+manage cases, connect with the right clients, and stay compliant, and to make it the
+simplest way for lawyers to offer pro bono service and for underserved clients to reach
+quality legal support.
+
+**Objectives.**
+
+1. Establish a unified system for solo practitioners and firms to manage cases, clients,
+   and appointments.
+2. Give prospective clients a way to find and connect with verified lawyers that is
+   designed around the CPRA rules on advertising and solicitation, supported by one-page
+   case briefs (AI-assisted once the AI provider and Data Privacy position are settled,
+   M7) for paid and pro bono matters.
+3. Centralise pro bono case sourcing, individual and aggregated hour tracking, and ULAS
+   compliance reporting.
+4. Reduce reliance on informal legal channels such as social media and trial-by-publicity
+   programmes by offering a credible, moderated alternative.
+
+Two wording changes from the owner's text: "CPRA-compliant" became "designed around the
+CPRA rules on advertising and solicitation" (no lawyer has reviewed it yet, gate a), and
+"AI-generated case briefs" became "one-page case briefs, AI-assisted once M7 is settled"
+(the prototype's briefs come from a template).
+
+| Objective | Screens in the prototype | Experiment |
+|---|---|---|
+| 1. Cases, clients, appointments | `/app/matters`, `/app/matters/m`, `/app/clients`, `/app/bookings` (Appointments), `/app` Today | E1 (lawyer interviews) |
+| 2. Connect clients with verified lawyers | `/describe` → `/describe/review` → `/sent` → `/matches`; lawyer `/app/inbox` and the brief page (offer, pass, second conflict check) | E2, E3, A7 review |
+| 3. Pro bono sourcing and ULAS | `/app/pool`, `/app/ulas`, `/app/ulas/report`, `/app/firm` | E10, E9 |
+| 4. Credible, moderated alternative | `/qa`, `/admin/qa`, `/ask`, `/find` (free legal help near you) | None yet: add one before the pilot |
+
+Objective 4 is client work that does not itself put a brief in a lawyer's inbox. It is kept
+because every answer routes to `/describe/` (constraint flag recorded in D46).
