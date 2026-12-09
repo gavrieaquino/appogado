@@ -173,6 +173,14 @@ export function personalLine(s: UlasSummary): string {
 }
 
 /** Portal-ready rows (H4): one row per activity, for copying into the SC ULAS Portal once hour logging opens there. */
+/** What to keep as proof for one entry (D44). Partner-confirmed legal aid is the strongest we can show. */
+export function evidenceText(e: Pick<HourEntry, "evidence" | "briefId" | "matterId">): string {
+  if (e.evidence === "partner-confirmed") return "Partner's referral confirming the client qualifies; engagement letter, notes";
+  if (e.evidence === "attendance") return "Attendance sheet or certificate from the organizer";
+  if (e.evidence === "to-check" || e.briefId || e.matterId) return "Proof the client qualifies (still to check); brief, engagement letter, notes";
+  return "Attendance sheet or certificate from the organizer";
+}
+
 export function portalRows(entries: HourEntry[], s: UlasSummary, lawyer: { name: string; rollNo: string }): unknown[][] {
   const inPeriod = entries.filter((e) => e.date >= s.periodStart && e.date <= s.periodEnd).sort((a, b) => a.date.localeCompare(b.date));
   return [
@@ -180,6 +188,6 @@ export function portalRows(entries: HourEntry[], s: UlasSummary, lawyer: { name:
     ["Lawyer", lawyer.name, "Roll no.", lawyer.rollNo, "Period", `${s.periodStart} to ${s.periodEnd}`],
     [],
     ["Date of service", "Activity or matter", "Hours", "APPogado reference", "Evidence to keep"],
-    ...inPeriod.map((e) => [e.date, e.matter, e.hours, e.briefId ?? e.id, e.briefId ? "Proof the client qualifies; brief, engagement letter, notes" : "Attendance sheet or certificate from the organizer"]),
+    ...inPeriod.map((e) => [e.date, e.matter, e.hours, e.briefId ?? e.matterId ?? e.id, evidenceText(e)]),
   ];
 }

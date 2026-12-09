@@ -44,7 +44,7 @@ process real users.
 | TypeScript | Sample-data shapes become the pilot's types. |
 | CSS variables (`design/tokens.css`) + CSS Modules | LAMBAT token set via `gis-ui-kit` (D27), no UI library, small pages for prepaid mobile data. |
 | Space Grotesk + Public Sans, self-hosted (`app/fonts.ts`) | Display face for headings and every number; ~52 KB once (D28). |
-| Leaflet 1.9.4 + OpenStreetMap tiles | The map-first `/find` page in the QC pilot (D29). OSM public tiles are prototype-only: replace before pilot (D23, M15). |
+| Leaflet 1.9.4 + OpenStreetMap tiles | The map-first `/find` page, "Free legal help near you" (clinics, PAO, IBP, barangay; D29, D43). OSM public tiles are prototype-only: replace before pilot (D23, M15). |
 | `data/*.json` | Sample data only. |
 | **Not in this phase** | Supabase, auth, AI API, Mantine/any component library. No real data to hold. Revisit at pilot (see `docs/decisions.md`). |
 
@@ -55,7 +55,7 @@ Before calling work done: `npm run lint && npm test && npm run check:compliance 
 
 ## Where things live
 
-- `docs/brief.md` scope lock · `docs/decisions.md` dated decision log · `docs/ia.md` routes
+- `docs/brief.md` scope lock and the adopted goals (D41) · `docs/decisions.md` dated decision log · `docs/ia.md` routes
 - `docs/surfaces.md` one entry per screen · `docs/words.md` bilingual vocabulary
 - `docs/compliance-rules.md` CPRA + Data Privacy rules → screen behaviour
 - `docs/ulas-rules.md` ULAS logic and its sources
@@ -83,7 +83,7 @@ Before calling work done: `npm run lint && npm test && npm run check:compliance 
 - Grey page, white cards with one shadow, display face on every number (gis-ui-kit).
 - Never disable a button until a form is valid: `aria-disabled`, validate on click, explain inline, move focus (D26).
 - Nothing covers the thing it explains (popovers, tour cards).
-- Lawyer directory entries are identical. Order: filter match, then distance from the user (if they set a location), then name. Never touched by payment.
+- No public lawyer directory (D42). Briefs reach lawyers through the routing rule in `lib/match.ts` (opt-in, area, language, city; then load band, distance, hash rotation; 3 lawyers). The rule never reads plan, tier, account or price. Cards of lawyers who offered are identical; order is distance from the client's chosen barangay, else name. The client confirms one.
 - Map pages are full-bleed with a card column (snap sheet on phones: peek / half / full) and the answer card first (D29, D31).
 - One look, two densities: client pages spacious, lawyer pages dense (`data-density`). Lawyer home is the `/app/` bento (D30).
 - Motion uses the spring tokens in `design/tokens.css` (D31): one hero motion per screen, transforms and opacity only, nothing that only decorates.
@@ -102,5 +102,6 @@ Before calling work done: `npm run lint && npm test && npm run check:compliance 
 
 ## Out of scope for the prototype
 
-Kiosk intake, institutional tier, premium tier, forum, case library, bulletin board,
-messaging, admin moderation (beyond a lawyer-verification mock), real payments.
+Kiosk intake, institutional tier, premium tier, open forum (the moderated general Q&A mock
+is in, D46), case library, bulletin board, messaging, admin tools beyond the lawyer
+verification and Q&A moderation mocks, real payments.

@@ -16,8 +16,10 @@ of prototype scope.
 - **Job:** decide on a matter in under a minute.
 - **Answer-first line:** "3 new briefs. 1 marked urgent."
 - **Brief layout:** key facts, category, urgency, documents, client language, parties (for conflict check).
-- **Actions:** Accept as paid · Accept as pro bono · Ask for more information · Decline (reason: conflict / outside practice / capacity).
-- **Rules:** C4, C10. Pro bono acceptance creates a ULAS hour entry stub.
+- **Actions:** conflict check, then Offer to take it as a paid matter · Offer to take it pro bono · Ask for more information · Pass (reason: conflict / outside practice / capacity). Pool matters offer pro bono only.
+- **After the client or partner confirms:** second conflict check on the client's name, then "Open the matter" (creates the matter and an appointment to schedule). If the client chose another lawyer: "The client chose another lawyer", contact details never shared.
+- **Pool (`/app/pool`, D44):** "3 matters wait for a volunteer lawyer. 2 referred by partners, 1 still to check for legal aid."
+- **Rules:** C4, C10, C16.
 
 ## 3. ULAS dashboard (`/app/ulas`, then `/app/firm`)
 - **User:** same lawyer; desktop.
@@ -26,17 +28,31 @@ of prototype scope.
 - **Parts:** progress meter, personal minimum marker, hour log per matter, milestone reminders, compliance report (A4 print + CSV), firm pool view.
 - **Rules:** all constants from `docs/ulas-rules.md` config. M14 (SC Portal) decides the export format.
 
-## 4. Directory (`/find`)
+## 4. Routing, status and choosing a lawyer (`/sent`, `/matches`, D42)
 - **User:** client.
-- **Job:** find a verified lawyer who handles this kind of matter.
-- **Answer-first line:** "12 verified lawyers handle family matters in Quezon City."
-- **Card:** name, verification status + date, practice areas (separate tags), languages, location, availability. Identical for every tier.
-- **Order:** filter match, then alphabetical by surname (D9). With a location: filter match, then distance, then surname (D22). The rule in force is stated on screen.
-- **Near you (QC pilot, D20):** answer line "Nearest office for family matters: Dela Paz Law Office, Diliman, about 1.2 km away." Straight-line distance, labelled as such. Map shows one identical marker per office, the user's point, and a dashed line to their nearest matching office.
-- **Rules:** C2, C3, C6, C8.
+- **Job:** see who replied and choose one lawyer who offered.
+- **Answer-first line:** "Your brief was sent. Sent to 3 matching lawyers. They see your brief without your name or contact details."
+- **Status:** one row per lawyer: anonymous ("A matching lawyer") until they offer, then their name; Offered / Passed / No reply yet; demo rows say "Demo: simulated reply". When everyone passed: send to 3 more, or free help near you.
+- **Cards (`/matches`):** name, roll number checked on {date}, practice areas, languages, office and distance, years, availability, whether the offer is paid or pro bono. Identical for every tier. Order: distance from the chosen barangay, else name; stated on screen.
+- **Choose:** contact form (name, mobile) validated on click; only the chosen lawyer gets it; the others are told the client chose someone else.
+- **Rules:** C2, C3, C6, C8, C9.
 
-## 5. Booking (`/app/bookings`)
-- Booking carries the brief and the paid/pro bono tag. Closing a pro bono appointment asks "How long did this take?" and logs ULAS hours.
+## 4b. Free legal help near you (`/find`, D43)
+- **User:** client, often one who cannot pay or whose brief found no lawyer.
+- **Answer-first line:** "1.9 km to the nearest place for free legal help: Public Attorney's Office, Kamuning."
+- Map page from D29 with partner places (clinic, PAO, IBP, barangay), kind filter, hours and what each helps with. No lawyers on the map; a line says how to reach one.
+- **Rules:** C11.
+
+## 4c. Moderated general Q&A (`/qa`, `/admin/qa`, D46)
+- **User:** client with a general question who would otherwise ask on social media.
+- **Answer-first line:** "4 general questions answered. For your own problem, describe it and send it to matching lawyers."
+- Answers attributed to "a volunteer lawyer whose roll number we checked", no name. Each ends with "Describe my problem". Ask form: personal-details check, held for a moderator; the asker sees pending, approved or the rejection reason.
+- **Rules:** C5, C17.
+
+## 5. Matters, clients, appointments (`/app/matters`, `/app/clients`, `/app/bookings`, D45)
+- **Matters answer line:** "3 open matters, 2 pro bono. 1 appointment to schedule." Each matter: kind, client, opened, hours logged (same entries as ULAS), next appointment. Detail page: timeline with evidence per hour entry, close the matter.
+- **Clients:** only people who chose the lawyer and shared contact details; delete-record note (Data Privacy Act).
+- An appointment carries the brief and the paid/pro bono tag. Closing a pro bono appointment asks "How long did this take?" and logs ULAS hours.
 - **Rules:** C1.
 
 ## 6. Account, seats, billing (`/app/account`)

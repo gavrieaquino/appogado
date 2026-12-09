@@ -1,0 +1,80 @@
+{
+  "_meta": {
+    "sampleData": true,
+    "note": "SAMPLE DATA. Fictional places and approximate points for the demonstration prototype. Institution types (PAO, IBP legal aid, barangay, law clinic) are real kinds of help; these entries, hours and points are not real offices. Replace with confirmed details before the pilot."
+  },
+  "items": [
+    {
+      "id": "p01",
+      "name": "Sample University Legal Aid Clinic",
+      "kind": "clinic",
+      "barangay": "UP Campus (Diliman)",
+      "city": "Quezon City",
+      "lat": 14.6551,
+      "lng": 121.0668,
+      "hours": "Mon to Fri, 9:00 to 16:00 (sample)",
+      "helpsWith": "Family, labor and tenant problems for people who cannot pay a lawyer",
+      "refers": true
+    },
+    {
+      "id": "p02",
+      "name": "Public Attorney's Office, QC district (sample point)",
+      "kind": "PAO",
+      "barangay": "Kamuning",
+      "city": "Quezon City",
+      "lat": 14.6312,
+      "lng": 121.0402,
+      "hours": "Mon to Fri, 8:00 to 17:00 (sample)",
+      "helpsWith": "Free lawyer for people who pass the indigency test, including court cases",
+      "refers": false
+    },
+    {
+      "id": "p03",
+      "name": "Barangay Commonwealth legal aid desk (sample)",
+      "kind": "barangay",
+      "barangay": "Commonwealth",
+      "city": "Quezon City",
+      "lat": 14.6969,
+      "lng": 121.0871,
+      "hours": "Tue and Thu, 13:00 to 17:00 (sample)",
+      "helpsWith": "Barangay conciliation (Katarungang Pambarangay) and referral to a lawyer",
+      "refers": true
+    },
+    {
+      "id": "p04",
+      "name": "IBP Quezon City legal aid desk (sample point)",
+      "kind": "IBP",
+      "barangay": "Teachers Village",
+      "city": "Quezon City",
+      "lat": 14.6431,
+      "lng": 121.0611,
+      "hours": "Wed, 9:00 to 12:00 (sample)",
+      "helpsWith": "Free legal aid from volunteer lawyers of the Integrated Bar",
+      "refers": true
+    },
+    {
+      "id": "p05",
+      "name": "Sample Community Paralegal Center",
+      "kind": "clinic",
+      "barangay": "Novaliches Proper",
+      "city": "Quezon City",
+      "lat": 14.7215,
+      "lng": 121.0389,
+      "hours": "Sat, 9:00 to 15:00 (sample)",
+      "helpsWith": "Help filling in forms and preparing for a lawyer, in Filipino",
+      "refers": true
+    },
+    {
+      "id": "p06",
+      "name": "Barangay Batasan Hills Lupon (sample)",
+      "kind": "barangay",
+      "barangay": "Batasan Hills",
+      "city": "Quezon City",
+      "lat": 14.6818,
+      "lng": 121.0965,
+      "hours": "Mon to Fri, 8:00 to 17:00 (sample)",
+      "helpsWith": "Barangay conciliation before most court cases between neighbours",
+      "refers": false
+    }
+  ]
+}

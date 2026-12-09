@@ -26,9 +26,14 @@
       ],
       "city": "Quezon City",
       "proBonoRequested": false,
+      "route": "matched",
+      "routedTo": [
+        "l05",
+        "l08",
+        "l12"
+      ],
       "source": "client",
-      "status": "new",
-      "addressedTo": "l05"
+      "status": "new"
     },
     {
       "id": "b02",
@@ -51,10 +56,11 @@
       ],
       "city": "Quezon City",
       "proBonoRequested": true,
-      "source": "partner-clinic",
-      "partner": "Sample University Legal Aid Clinic",
-      "status": "new",
-      "addressedTo": "l05"
+      "route": "pool",
+      "source": "partner",
+      "partnerId": "p01",
+      "qualification": "partner-confirmed",
+      "status": "new"
     },
     {
       "id": "b03",
@@ -77,33 +83,43 @@
       ],
       "city": "Quezon City",
       "proBonoRequested": false,
+      "route": "matched",
+      "routedTo": [
+        "l05",
+        "l14",
+        "l04"
+      ],
       "source": "client",
-      "status": "new",
-      "addressedTo": "l05"
+      "status": "new"
     },
     {
       "id": "b04",
       "receivedAt": "2026-11-22T19:30:00+08:00",
       "language": "fil",
-      "category": "land",
+      "category": "family",
       "urgency": "urgent",
-      "urgencyReason": "Notice to vacate gives 5 days.",
-      "title": "Notice to vacate from landlord in 5 days",
+      "urgencyReason": "The children have not been returned for 5 days.",
+      "title": "Former partner keeps the children after a weekend visit",
       "facts": [
-        "Client rents a room in Commonwealth on a verbal agreement since 2023.",
-        "The landlord gave a written notice to vacate within 5 days, dated 21 November 2026.",
-        "Client is one month behind on rent because of a hospital stay."
+        "Client and the former partner separated in 2025 and agreed by text that the children live with the client.",
+        "The former partner took the children, aged 4 and 7, for a weekend visit on 17 November 2026 and has not returned them.",
+        "The former partner stopped answering calls. The children's school says they have been absent since 18 November."
       ],
-      "wants": "More time to move out or to pay the rent owed.",
-      "otherParty": "Lydia T. (landlord)",
+      "wants": "Get the children back and agree a visiting schedule.",
+      "otherParty": "Ramon S. (the children's father)",
       "documents": [
-        "Photo: notice to vacate"
+        "Screenshots of the agreement by text"
       ],
       "city": "Quezon City",
-      "proBonoRequested": true,
+      "proBonoRequested": false,
+      "route": "matched",
+      "routedTo": [
+        "l05",
+        "l07",
+        "l10"
+      ],
       "source": "client",
-      "status": "new",
-      "addressedTo": "l05"
+      "status": "new"
     },
     {
       "id": "b05",
@@ -126,11 +142,13 @@
       ],
       "city": "Quezon City",
       "proBonoRequested": true,
-      "source": "partner-clinic",
-      "partner": "Sample University Legal Aid Clinic",
+      "route": "pool",
+      "source": "partner",
+      "partnerId": "p01",
+      "qualification": "partner-confirmed",
       "status": "accepted",
       "acceptedAs": "probono",
-      "addressedTo": "l05"
+      "clientId": "c01"
     },
     {
       "id": "b06",
@@ -150,33 +168,126 @@
       "documents": [],
       "city": "Quezon City",
       "proBonoRequested": false,
+      "route": "matched",
+      "routedTo": [
+        "l05",
+        "l02",
+        "l13"
+      ],
       "source": "client",
-      "status": "more-info",
-      "addressedTo": "l05"
+      "status": "more-info"
     },
     {
       "id": "b07",
       "receivedAt": "2026-11-02T11:45:00+08:00",
       "language": "en",
-      "category": "business",
+      "category": "consumer",
       "urgency": "routine",
-      "urgencyReason": "Client wants to sign within the month.",
-      "title": "Review of a supply contract for a small food business",
+      "urgencyReason": "No deadline mentioned.",
+      "title": "Dealer refuses warranty repair on a new motorcycle",
       "facts": [
-        "Client runs a home-based food business and was offered a 12-month supply contract by a café chain.",
-        "The contract has an exclusivity clause and a penalty for late delivery."
+        "Client bought a motorcycle on instalment from a dealer in Cubao in July 2026.",
+        "The engine failed in October 2026. The dealer says the warranty does not cover it and asks for PHP 18,000 for the repair.",
+        "The warranty card lists engine defects as covered for 12 months."
       ],
-      "wants": "Know which clauses to change before signing.",
-      "otherParty": "Brew Corner Cafés Inc. (buyer)",
+      "wants": "Have the motorcycle repaired under the warranty.",
+      "otherParty": "Swiftride Motors Cubao (dealer)",
       "documents": [
-        "Draft contract (PDF, 6 pages)"
+        "Warranty card",
+        "Official receipt",
+        "Dealer's repair estimate"
       ],
       "city": "Quezon City",
       "proBonoRequested": false,
+      "route": "matched",
+      "routedTo": [
+        "l05",
+        "l14",
+        "l04"
+      ],
       "source": "client",
       "status": "accepted",
       "acceptedAs": "paid",
-      "addressedTo": "l05"
+      "clientId": "c02"
+    },
+    {
+      "id": "b08",
+      "receivedAt": "2026-11-21T16:10:00+08:00",
+      "language": "fil",
+      "category": "land",
+      "urgency": "urgent",
+      "urgencyReason": "Notice to vacate gives 5 days.",
+      "title": "Notice to vacate from landlord in 5 days",
+      "facts": [
+        "Client rents a room in Commonwealth on a verbal agreement since 2023.",
+        "The landlord gave a written notice to vacate within 5 days, dated 21 November 2026.",
+        "Client is one month behind on rent because of a hospital stay."
+      ],
+      "wants": "More time to move out or to pay the rent owed.",
+      "otherParty": "Lydia T. (landlord)",
+      "documents": [
+        "Photo: notice to vacate"
+      ],
+      "city": "Quezon City",
+      "proBonoRequested": true,
+      "route": "pool",
+      "source": "partner",
+      "partnerId": "p03",
+      "qualification": "partner-confirmed",
+      "status": "new"
+    },
+    {
+      "id": "b09",
+      "receivedAt": "2026-11-20T09:00:00+08:00",
+      "language": "fil",
+      "category": "estate",
+      "urgency": "routine",
+      "urgencyReason": "No deadline mentioned.",
+      "title": "Sharing a late parent's house among five siblings",
+      "facts": [
+        "Client's mother died in 2024 without a will.",
+        "The house in Payatas is titled in her name. One sibling lives there and refuses to discuss sharing it.",
+        "The siblings have the title and the death certificate."
+      ],
+      "wants": "Know how the house is shared and settle it without a long case.",
+      "otherParty": "Jun A. (a sibling living in the house)",
+      "documents": [
+        "Title (photocopy)",
+        "Death certificate"
+      ],
+      "city": "Quezon City",
+      "proBonoRequested": true,
+      "route": "pool",
+      "source": "client",
+      "qualification": "to-check",
+      "status": "new"
+    },
+    {
+      "id": "b10",
+      "receivedAt": "2026-11-19T14:30:00+08:00",
+      "language": "en",
+      "category": "family",
+      "urgency": "routine",
+      "urgencyReason": "No hearing or deadline mentioned.",
+      "title": "Agreeing a custody schedule after separation",
+      "facts": [
+        "Client and spouse separated in September 2026 and share two children.",
+        "They disagree on weekends and school holidays.",
+        "Both want to avoid going to court if possible."
+      ],
+      "wants": "A written schedule both parents sign.",
+      "otherParty": "Spouse (name given to lawyer only)",
+      "documents": [],
+      "city": "Quezon City",
+      "proBonoRequested": false,
+      "route": "matched",
+      "routedTo": [
+        "l05",
+        "l02",
+        "l07"
+      ],
+      "source": "client",
+      "status": "offered"
     }
   ]
 }

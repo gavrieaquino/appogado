@@ -18,8 +18,8 @@ export default function Page() {
     <div className="page-in" lang="en">
       <section className={s.hero}>
         <p className={s.kicker}>For lawyers and law firms in the Philippines</p>
-        <h1 className={s.title}>Get discovered by the right clients, triage every matter in a minute, and keep your ULAS record ready for the Supreme Court&rsquo;s portal.</h1>
-        <p className={s.lead}>One subscription covers a verified directory listing, one-page case briefs from clients, and tracking for your 60 pro bono hours. Clients never pay. APPogado never takes a share of your fees.</p>
+        <h1 className={s.title}>Receive briefs that match your practice, run your matters in one place, and keep your ULAS record ready for the Supreme Court&rsquo;s portal.</h1>
+        <p className={s.lead}>There is no public directory to pay for. Every verified lawyer who opts in receives matched briefs under the same rule, whether they subscribe or not. The subscription pays for the tools: matters, clients, appointments, ULAS tracking and the firm view. Clients never pay. APPogado never takes a share of your fees.</p>
         <div className="btn-row">
           <Link className="btn btn-primary" href="/app/inbox/">Open the lawyer demo</Link>
           <a className="btn" href="#pricing">See pricing</a>
@@ -28,18 +28,18 @@ export default function Page() {
 
       <section className={`${s.job} reveal`}>
         <div>
-          <p className={s.n}>1 · Get discovered</p>
-          <h2 className={s.h2}>A listing that is the same for everyone</h2>
-          <p className="muted">Clients filter by kind of matter, city, language and years of practice. Every card shows the same checked facts, in the same order for everyone: kind of matter, then distance, then name. Nobody can pay to be listed higher. The listing is designed to follow the CPRA rules on lawyer advertising; a lawyer has not reviewed it yet.</p>
+          <p className={s.n}>1 · Matched briefs</p>
+          <h2 className={s.h2}>Clients come to you through one neutral rule</h2>
+          <p className="muted">A client describes the problem once. The brief goes to up to 3 opted-in lawyers who handle that kind of matter and speak the client&rsquo;s language, spreading work evenly, then by distance. You offer or pass after a conflict check. The client sees the same factual card for every lawyer who offered and chooses one. Nobody can pay to receive more briefs. This is designed around the CPRA rules on advertising and solicitation; a lawyer has not reviewed it yet.</p>
         </div>
         <div className={s.preview}><LawyerCard lawyer={card} lang="en" /></div>
       </section>
 
       <section className={`${s.job} reveal`}>
         <div>
-          <p className={s.n}>2 · Triage in a minute</p>
+          <p className={s.n}>2 · Triage in minutes</p>
           <h2 className={s.h2}>Every matter arrives as a one-page brief</h2>
-          <p className="muted">Clients describe the problem in English or Filipino. You get the key facts, the kind of matter, how urgent it is, the documents, and the other party&rsquo;s name for your conflict check. Accept as paid or pro bono, ask for more, or decline.</p>
+          <p className="muted">Clients describe the problem in English or Filipino. You get the key facts, the kind of matter, how urgent it is, the documents, and the other party&rsquo;s name for your conflict check. Offer to take it as paid or pro bono, ask for more, or pass. Once the client chooses you, check their name for a conflict and the matter opens with its appointments and hours.</p>
         </div>
         <div className={s.preview}><BriefCard brief={brief} headingLevel={3} /></div>
       </section>
@@ -48,7 +48,7 @@ export default function Page() {
         <div>
           <p className={s.n}>3 · Keep your ULAS record</p>
           <h2 className={s.h2}>Your 60 hours, counted as you go</h2>
-          <p className="muted">Pro bono matters log their hours when you close each appointment. You see your personal minimum, the days left, and a report ready to print or copy into the Supreme Court&rsquo;s ULAS Portal. Firms see the pool and who is behind. Partner legal aid clinics can route vetted pro bono matters to you.</p>
+          <p className="muted">Pro bono matters log their hours when you close each appointment. You see your personal minimum, the days left, and a report ready to print or copy into the Supreme Court&rsquo;s ULAS Portal. Firms see the pool and who is behind. The pro bono pool collects matters that legal aid clinics, barangay desks and IBP desks referred with the client&rsquo;s consent: offer to take one, and the partner confirms.</p>
         </div>
         <div className={`${s.preview} ${s.ulas}`}>
           <p className={s.ulasLine}>{fmtNum(sum.logged)} of {sum.required} hours logged. {personalLine(sum)} {sum.daysLeft} days left.</p>
@@ -64,7 +64,7 @@ export default function Page() {
             <h3>Solo practitioner</h3>
             <p className={s.price}>{peso(account.foundingPrice)}<span> a month</span></p>
             <p className="small muted">Founding rate. List price {peso(account.listPrice)} a month.</p>
-            <ul className={s.incl}><li>Directory listing</li><li>Case brief inbox</li><li>Personal ULAS tracker and report</li><li>Bookings</li></ul>
+            <ul className={s.incl}><li>Matters, clients and appointments</li><li>Personal ULAS tracker and report</li><li>Pro bono pool</li><li>Assistant</li></ul>
           </div>
           <div className="panel">
             <h3>Law firm, 2 or more seats</h3>
@@ -79,7 +79,7 @@ export default function Page() {
       <section className={`panel ${s.never}`}>
         <h2 className={s.h2}>What APPogado never does</h2>
         <ul>
-          <li>Sell placement, badges or a higher spot in the directory.</li>
+          <li>Sell briefs, placement, badges or a higher spot. Matched briefs never depend on what you pay.</li>
           <li>Take a commission or any share of your legal fees.</li>
           <li>Let lawyers browse clients or contact them first.</li>
           <li>Present itself as the provider of legal services. Lawyers on APPogado are independent, not its employees.</li>

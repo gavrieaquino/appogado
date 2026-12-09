@@ -73,11 +73,11 @@
     },
     {
       "id": "A7",
-      "text": "A flat subscription and identical directory entries pass a lawyer's CPRA review.",
+      "text": "Routed matching (a neutral rule, no public directory, identical cards for the lawyers who offered, the client confirms one) and a flat subscription pass a lawyer's CPRA review.",
       "type": "feasibility",
       "importance": "high",
       "evidence": "indirect",
-      "evidenceNote": "CPRA Secs. 17, 43 and 44 text; US ethics opinions on Avvo.",
+      "evidenceNote": "CPRA Secs. 17, 43 and 44 text (Canon II Sec. 17: no direct or indirect solicitation); US ethics opinions on Avvo. Changed from the directory on 2026-12-09 (D42); no review yet.",
       "order": 2
     },
     {
@@ -106,6 +106,15 @@
       "evidence": "indirect",
       "evidenceNote": "Precedents: DOJ and law school agreements; DLSU and IBP Makati referral agreement.",
       "order": 3
+    },
+    {
+      "id": "A11",
+      "text": "QC lawyers will offer to take pro bono pool matters that a partner referred and checked for legal aid, as a source of ULAS hours.",
+      "type": "desirability",
+      "importance": "high",
+      "evidence": "none",
+      "evidenceNote": "No data. The pool is built in the prototype (D44); partner referral is A10.",
+      "order": 2
     }
   ],
   "experiments": [
@@ -150,7 +159,8 @@
       "tool": "/admin/test/ (client session)",
       "status": "planned",
       "testCardFiled": "2026-12-09",
-      "result": null
+      "result": null,
+      "note": "2026-12-09 (D42): 'brief sent' now means sent to matching lawyers or to the pro bono pool. Choosing one lawyer is logged separately (lawyer-confirmed) and is not part of this pass mark, which is unchanged."
     },
     {
       "id": "E4",
@@ -233,6 +243,20 @@
       "ifFail": "Rework the export within the 60-working-day window.",
       "tool": "/app/ulas/ (Download for the Portal)",
       "status": "waiting",
+      "testCardFiled": "2026-12-09",
+      "result": null
+    },
+    {
+      "id": "E10",
+      "tests": [
+        "A11"
+      ],
+      "method": "In lawyer test sessions (L codes) and LOI conversations: show the pro bono pool with partner-referred sample matters and ask the lawyer to act as they would.",
+      "measure": "Share of lawyers who offer on at least one pool matter in the session (pool-taken step); share of LOI lawyers who say they would take one a quarter.",
+      "pass": "At least 40% offer on a pool matter in the session, and at least 5 of 8 LOI lawyers say they would take one a quarter.",
+      "ifFail": "Keep the pool as a partner referral channel only, and stop pitching it as a source of ULAS hours.",
+      "tool": "/app/pool/ and /admin/test/ (lawyer session)",
+      "status": "planned",
       "testCardFiled": "2026-12-09",
       "result": null
     }

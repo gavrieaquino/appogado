@@ -25,7 +25,7 @@ const BANNED = [
   [/\bstays? within the CPRA\b|\bCPRA[- ]compliant\b/i, "C14 legal conclusion before lawyer review (gate a)"],
 ];
 // Surfaces that show AI output, a brief preview, or forum-like content must render <Notice />.
-const NEEDS_NOTICE = ["app/(client)/Home.tsx", "app/(client)/describe/Describe.tsx", "app/(client)/describe/review/Review.tsx", "app/(client)/ask/Ask.tsx"];
+const NEEDS_NOTICE = ["app/(client)/Home.tsx", "app/(client)/describe/Describe.tsx", "app/(client)/describe/review/Review.tsx", "app/(client)/ask/Ask.tsx", "app/(client)/qa/Qa.tsx"];
 
 const files = [];
 const walk = (d) => {
@@ -48,9 +48,23 @@ for (const f of NEEDS_NOTICE) {
   const src = readFileSync(f, "utf8");
   if (!/<Notice\s*\/>/.test(src)) problems.push(`${f}  C5 missing <Notice />`);
 }
-// Lawyer data must carry no plan or tier field (C2, C8).
+// Lawyer data carries public facts and the opt-in only (C2, C8): no plan, tier, rating or anything new
+// that a card or the routing rule could vary on without this list being changed on purpose.
+const LAWYER_FIELDS = new Set(["id", "firstName", "surname", "rollNo", "rollStatus", "verifiedOn", "practiceAreas", "languages", "officeId", "barangay", "city", "yearsOfPractice", "availability", "takesProBono", "acceptsMatched"]);
 const lawyers = JSON.parse(readFileSync("data/lawyers.json", "utf8")).items;
-if (lawyers.some((l) => "plan" in l || "tier" in l || "rating" in l)) problems.push("data/lawyers.json  C2/C8 public lawyer data has a plan, tier or rating field");
+for (const l of lawyers) {
+  const extra = Object.keys(l).filter((k) => !LAWYER_FIELDS.has(k));
+  if (extra.length) problems.push(`data/lawyers.json  C2/C8 lawyer ${l.id} has fields outside the allowed set: ${extra.join(", ")}`);
+}
+// Routing must never depend on payment (C2, C9, D42): the rule and its imports cannot name plan or price.
+for (const f of ["lib/match.ts", "lib/geo.ts"]) {
+  readFileSync(f, "utf8").split("\n").forEach((line, i) => {
+    if (/^\s*\/\//.test(line)) return; // comments may explain the rule
+    if (/\b(plan|tier|account|price|subscri\w*|paid|peso)\b/i.test(line)) problems.push(`${f}:${i + 1}  C9 routing reads payment: ${line.trim().slice(0, 120)}`);
+  });
+  const imports = [...readFileSync(f, "utf8").matchAll(/from\s+"([^"]+)"/g)].map((m) => m[1]);
+  for (const m of imports) if (!["./types", "./geo"].includes(m)) problems.push(`${f}  C9 routing imports ${m}; only ./types and ./geo are allowed`);
+}
 
 if (problems.length) {
   console.error(`Compliance check failed (${problems.length}):\n` + problems.map((p) => `  ${p}`).join("\n"));

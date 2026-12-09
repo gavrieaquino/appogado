@@ -9,9 +9,11 @@ import { useSyncExternalStore } from "react";
 export const STEPS = [
   "session-start", "session-end", "view",
   // client
-  "consent-given", "story-submitted", "brief-made", "brief-sent", "chat-handoff",
+  "consent-given", "story-submitted", "brief-made", "brief-sent", "chat-handoff", "lawyer-confirmed", "qa-submitted",
   // lawyer
-  "brief-opened", "conflict-answered", "brief-judged", "brief-decided",
+  "brief-opened", "conflict-answered", "brief-judged", "brief-decided", "pool-taken",
+  // admin
+  "qa-moderated",
 ] as const;
 export type StepName = (typeof STEPS)[number];
 export type Meta = Record<string, number | boolean>;

@@ -10,42 +10,50 @@
       "date": "2025-03-14",
       "matter": "Labor complaint drafting, partner clinic",
       "hours": 4,
-      "kind": "service"
+      "kind": "service",
+      "evidence": "attendance"
     },
     {
       "id": "h02",
       "date": "2025-06-02",
       "matter": "Barangay legal aid day, Project 4",
       "hours": 3,
-      "kind": "service"
+      "kind": "service",
+      "evidence": "attendance"
     },
     {
       "id": "h03",
       "date": "2025-09-20",
       "matter": "Child support demand letter",
       "hours": 5,
-      "kind": "service"
+      "kind": "service",
+      "evidence": "partner-confirmed",
+      "matterId": "m01"
     },
     {
       "id": "h04",
       "date": "2026-01-17",
       "matter": "Tenant counselling, partner clinic",
       "hours": 3,
-      "kind": "service"
+      "kind": "service",
+      "evidence": "attendance"
     },
     {
       "id": "h05",
       "date": "2026-06-05",
       "matter": "Legal aid clinic, walk-in advice",
       "hours": 3,
-      "kind": "service"
+      "kind": "service",
+      "evidence": "attendance"
     },
     {
       "id": "h06",
       "date": "2026-08-22",
       "matter": "Small claims assistance",
       "hours": 2.5,
-      "kind": "service"
+      "kind": "service",
+      "evidence": "to-check",
+      "matterId": "m02"
     },
     {
       "id": "h07",
@@ -53,7 +61,8 @@
       "matter": "Hearing preparation: dismissal without notice",
       "hours": 1.5,
       "kind": "service",
-      "briefId": "b05"
+      "briefId": "b05",
+      "evidence": "partner-confirmed"
     }
   ]
 }

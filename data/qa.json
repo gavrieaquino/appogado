@@ -1,0 +1,36 @@
+{
+  "_meta": {
+    "sampleData": true,
+    "note": "SAMPLE DATA. Questions and answers written by the APPogado team for the demonstration, adapted from data/faq.json (unreviewed, M18). No lawyer wrote or reviewed them. In the pilot, answers come from volunteer lawyers whose roll number was checked, shown without name, contact or profile (rule C17)."
+  },
+  "items": [
+    {
+      "id": "q01",
+      "area": "labor",
+      "askedOn": "2026-11-12",
+      "q": { "en": "How long can an employer take to release final pay?", "fil": "Gaano katagal bago dapat ibigay ng employer ang final pay?" },
+      "a": { "en": "In general, DOLE Labor Advisory No. 06, Series of 2020 says final pay should be released within 30 days from the date the employee left, unless a contract or company policy gives a shorter time. A certificate of employment should be issued within 3 days of the request. What applies to a specific job depends on its facts.", "fil": "Sa pangkalahatan, ayon sa DOLE Labor Advisory No. 06, Series of 2020, dapat ibigay ang final pay sa loob ng 30 araw mula nang umalis ang empleyado, maliban kung mas maikli ang nakasaad sa kontrata o patakaran ng kompanya. Dapat ibigay ang certificate of employment sa loob ng 3 araw mula nang hingin ito. Nakadepende sa detalye ng bawat trabaho kung ano ang angkop." }
+    },
+    {
+      "id": "q02",
+      "area": "land",
+      "askedOn": "2026-11-08",
+      "q": { "en": "Can a landlord lock a tenant out without going to court?", "fil": "Puwede bang i-lock out ng landlord ang umuupa nang hindi dumadaan sa korte?" },
+      "a": { "en": "In general, a landlord who wants a tenant out needs a legal reason, such as unpaid rent or an ended lease, and must give a written demand. If the tenant does not leave, the landlord has to file an ejectment case. Only a court order, carried out by a court sheriff, can force a tenant out.", "fil": "Sa pangkalahatan, kailangan ng landlord ng legal na dahilan, gaya ng hindi nabayarang upa o tapos na kontrata, at dapat magbigay ng nakasulat na demand. Kung hindi umalis ang umuupa, kailangang magsampa ang landlord ng kasong ejectment. Utos lang ng korte, na ipatutupad ng sheriff, ang makapagpapaalis sa umuupa." }
+    },
+    {
+      "id": "q03",
+      "area": "consumer",
+      "askedOn": "2026-11-03",
+      "q": { "en": "Are lending apps allowed to message the people in a borrower's contacts?", "fil": "Puwede bang i-message ng lending app ang mga nasa contacts ng nangutang?" },
+      "a": { "en": "SEC Memorandum Circular No. 18, Series of 2019 bans unfair debt collection by lending and financing companies, including threats, insults and contacting people in the borrower's phone list who are not co-borrowers or guarantors. A valid debt is still owed, but collection must follow the rules. Complaints can be filed with the SEC.", "fil": "Ipinagbabawal ng SEC Memorandum Circular No. 18, Series of 2019 ang hindi patas na paniningil ng mga lending at financing company, kasama ang pagbabanta, pang-iinsulto, at pagkontak sa mga nasa phone list na hindi co-borrower o guarantor. Utang pa rin ang wastong utang, pero dapat sumunod sa patakaran ang paniningil. Puwedeng magreklamo sa SEC." }
+    },
+    {
+      "id": "q04",
+      "area": "family",
+      "askedOn": "2026-10-28",
+      "q": { "en": "Does a parent have to support a child if the parents never married?", "fil": "Kailangan bang sustentuhan ng magulang ang anak kahit hindi kasal ang mga magulang?" },
+      "a": { "en": "Under the Family Code, parents must support their children whether or not the parents are married. Support covers food, shelter, clothing, medical needs, education and transport, and the amount depends on the child's needs and the parent's means. It can be asked for in writing first, and through the courts if refused.", "fil": "Ayon sa Family Code, dapat sustentuhan ng magulang ang anak kasal man o hindi ang mga magulang. Kasama sa sustento ang pagkain, tirahan, damit, gamot, pag-aaral at pamasahe, at nakadepende ang halaga sa pangangailangan ng bata at kakayahan ng magulang. Puwede muna itong hingin nang nakasulat, at sa korte kung tumanggi." }
+    }
+  ]
+}

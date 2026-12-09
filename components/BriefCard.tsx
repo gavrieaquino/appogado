@@ -1,4 +1,5 @@
 import type { Brief, Lang } from "@/lib/types";
+import { partnerById } from "@/lib/data";
 import { PRACTICE } from "@/lib/practice";
 import { translate } from "@/lib/copy";
 import { fmtDate } from "@/lib/demo";
@@ -29,7 +30,8 @@ export default function BriefCard({ brief, lang = "en", showReceived = false, he
         <div className={s.row}><dt>{t("bc.wants")}</dt><dd>{brief.wants}</dd></div>
         <div className={s.row}><dt>{t("bc.other")}</dt><dd>{brief.otherParty}</dd></div>
         <div className={s.row}><dt>{t("bc.docs")}</dt><dd>{brief.documents.length ? <ul className={s.docs}>{brief.documents.map((d) => <li key={d}>{d}</li>)}</ul> : t("bc.none")}</dd></div>
-        {brief.partner && <div className={s.row}><dt>Routed by</dt><dd>{brief.partner}</dd></div>}
+        {brief.partnerId && <div className={s.row}><dt>Referred by</dt><dd>{partnerById(brief.partnerId)?.name}</dd></div>}
+        {showReceived && brief.qualification && <div className={s.row}><dt>Legal aid check</dt><dd>{brief.qualification === "partner-confirmed" ? "The partner checked that the client qualifies for legal aid" : "Not checked yet. Check before you count the hours"}</dd></div>}
       </dl>
     </article>
   );

@@ -1,30 +1,37 @@
 // Scripted lawyer assistant (decision D34): answers questions about the lawyer's own demo data
-// (ULAS hours, briefs, bookings, firm) with the same numbers the screens show. English only (D18).
+// (ULAS hours, briefs, pro bono pool, matters, clients, appointments, firm) with the same numbers the screens show. English only (D18).
 import { fmtDate, fmtNum } from "../demo";
 import { firm } from "../data";
 import { PRACTICE } from "../practice";
 import { firmSummary, personalLine, summarize, type UlasMode } from "../ulas";
-import type { Booking, Brief, HourEntry } from "../types";
+import type { Booking, Brief, Client, HourEntry } from "../types";
+import type { Matter } from "../matters";
 import type { BotMessage, ChatEngine, ChatInput, Chip, Reply } from "./types";
 
-export type LawyerCtx = { briefs: Brief[]; hours: HourEntry[]; bookings: Booking[]; today: Date; ulasMode?: UlasMode };
+export type LawyerCtx = { briefs: Brief[]; hours: HourEntry[]; bookings: Booking[]; today: Date; ulasMode?: UlasMode; pool?: Brief[]; matters?: Matter[]; clients?: Client[] };
 export type LawyerState = Record<string, never>;
-type Intent = "ulas" | "briefs" | "next" | "firm" | "report" | "help";
+type Intent = "ulas" | "briefs" | "pool" | "matters" | "clients" | "next" | "firm" | "report" | "help";
 
 const CHIPS: Chip[] = [
   { id: "ulas", label: "Where am I on ULAS?" },
   { id: "briefs", label: "What is new in my inbox?" },
   { id: "next", label: "When is my next appointment?" },
+  { id: "pool", label: "Anything in the pro bono pool?" },
+  { id: "matters", label: "Which matters are open?" },
   { id: "firm", label: "Who in the firm is behind?" },
   { id: "report", label: "Export my compliance report" },
 ];
 
 const RULES: [Intent, RegExp][] = [
   ["report", /\b(report|export|csv|print|pdf|certif)/i],
+  // Before firm and ULAS: "pro bono pool" would otherwise match their words.
+  ["pool", /\b(pro bono pool|the pool|pool matters?|referr(?:ed|als?)|clinics?|barangay|legal aid)\b/i],
   ["firm", /\b(firm|team|partners?|associates?|behind|pool(ed)?|colleagues?)\b/i],
   ["ulas", /\b(ulas|hours?|pro bono|probono|compliant|compliance|minimum|deadline|days left|on track)\b/i],
   ["next", /\b(appointments?|bookings?|meetings?|schedule[d]?|calendar|next|today|tomorrow)\b/i],
-  ["briefs", /\b(briefs?|inbox|new|urgent|matters?|clients?|cases?|leads?)\b/i],
+  ["clients", /\b(clients?|contacts?|phone numbers?)\b/i],
+  ["matters", /\b(matters?|cases?|open work|close[d]?)\b/i],
+  ["briefs", /\b(briefs?|inbox|new|urgent|offers?|offered|leads?)\b/i],
 ];
 
 export function intentOf(text: string): Intent {
@@ -54,15 +61,42 @@ export function answer(intent: Intent, ctx: LawyerCtx): BotMessage {
         ],
       };
     }
+    case "pool": {
+      const pool = ctx.pool ?? [];
+      const checked = pool.filter((b) => b.qualification === "partner-confirmed").length;
+      if (!pool.length) return { text: "Nothing in the pro bono pool right now.", links: [{ href: "/app/pool/", label: "Open the pro bono pool" }] };
+      return {
+        text: `${pool.length} ${pool.length === 1 ? "matter waits" : "matters wait"} in the pro bono pool, ${checked} with legal aid checked by the referring partner. Open one to check for a conflict and offer to take it; the partner or client confirms.`,
+        card: { kind: "rows", rows: pool.slice(0, 4).map((b) => [b.title, `${PRACTICE[b.category].en}${b.urgency === "urgent" ? " · urgent" : ""}`]) },
+        links: [{ href: "/app/pool/", label: "Open the pro bono pool" }],
+      };
+    }
+    case "matters": {
+      const open = (ctx.matters ?? []).filter((m) => m.status === "open");
+      if (!open.length) return { text: "No open matters.", links: [{ href: "/app/matters/", label: "Open matters" }] };
+      const pb = open.filter((m) => m.kind === "probono").length;
+      return {
+        text: `${open.length} open ${open.length === 1 ? "matter" : "matters"}, ${pb} pro bono.`,
+        card: { kind: "rows", rows: open.slice(0, 4).map((m) => [m.title, `${m.kind === "probono" ? "Pro bono" : "Paid"} · ${fmtNum(m.hours)} h${m.next ? ` · next ${fmtDate(m.next.date!)}` : m.toSchedule ? " · to schedule" : ""}`]) },
+        links: [{ href: "/app/matters/", label: "Open matters" }],
+      };
+    }
+    case "clients": {
+      const cs = ctx.clients ?? [];
+      return {
+        text: `${cs.length} ${cs.length === 1 ? "client has" : "clients have"} chosen you and shared contact details. You only see people who chose you; there is no list of prospective clients.`,
+        links: [{ href: "/app/clients/", label: "Open clients" }],
+      };
+    }
     case "next": {
       const up = ctx.bookings.filter((b) => b.status === "upcoming").sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`));
       const toSchedule = ctx.bookings.filter((b) => b.status === "to-schedule").length;
-      const later = toSchedule ? ` ${toSchedule} ${toSchedule === 1 ? "booking needs" : "bookings need"} a date.` : "";
-      if (!up[0]) return { text: `Nothing scheduled.${later}`, links: [{ href: "/app/bookings/", label: "Open bookings" }] };
+      const later = toSchedule ? ` ${toSchedule} ${toSchedule === 1 ? "appointment needs" : "appointments need"} a date.` : "";
+      if (!up[0]) return { text: `Nothing scheduled.${later}`, links: [{ href: "/app/bookings/", label: "Open appointments" }] };
       const n = up[0];
       return {
         text: `${fmtDate(n.date!)} at ${n.time}, ${n.mode.toLowerCase()}: ${n.matter} (${n.tag === "probono" ? "pro bono" : "paid"}).${later}`,
-        links: [{ href: "/app/bookings/", label: "Open bookings" }],
+        links: [{ href: "/app/bookings/", label: "Open appointments" }],
       };
     }
     case "firm": {
@@ -76,7 +110,7 @@ export function answer(intent: Intent, ctx: LawyerCtx): BotMessage {
     case "report":
       return { text: "Your compliance report is an A4 sheet you can print or save as PDF, with a CSV of every logged hour.", links: [{ href: "/app/ulas/report/", label: "Open the compliance report" }] };
     case "help":
-      return { text: "I can answer from your APPogado data: ULAS hours, new briefs, bookings and the firm pool. Choose a question or type one.", chips: CHIPS };
+      return { text: "I can answer from your APPogado data: ULAS hours, new briefs, the pro bono pool, matters, clients, appointments and the firm pool. Choose a question or type one.", chips: CHIPS };
   }
 }
 
@@ -87,6 +121,6 @@ export function lawyerStep(input: ChatInput, ctx: LawyerCtx): BotMessage {
 }
 
 export const lawyerEngine: ChatEngine<LawyerState, LawyerCtx> = {
-  start: () => ({ state: {}, messages: [{ text: "Ask about your ULAS hours, briefs, bookings or firm. Answers come from your APPogado data, worked out by the same rules as the screens. Scripted, not AI.", chips: CHIPS }] }),
+  start: () => ({ state: {}, messages: [{ text: "Ask about your ULAS hours, briefs, the pro bono pool, matters, appointments or firm. Answers come from your APPogado data, worked out by the same rules as the screens. Scripted, not AI.", chips: CHIPS }] }),
   reply: async (state, input, ctx): Promise<Reply<LawyerState>> => ({ state, messages: [lawyerStep(input, ctx)] }),
 };

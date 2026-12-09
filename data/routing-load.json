@@ -1,0 +1,22 @@
+{
+  "_meta": {
+    "sampleData": true,
+    "note": "SAMPLE DATA. Matched briefs each lawyer received in the last 7 days. The matching rule shares briefs out by this count (load bands), never by plan or payment (C2, D42)."
+  },
+  "items": {
+    "l01": 3,
+    "l02": 1,
+    "l03": 0,
+    "l04": 2,
+    "l05": 4,
+    "l06": 1,
+    "l07": 0,
+    "l08": 2,
+    "l09": 1,
+    "l10": 3,
+    "l11": 0,
+    "l12": 1,
+    "l13": 2,
+    "l14": 1
+  }
+}

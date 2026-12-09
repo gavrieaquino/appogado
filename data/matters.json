@@ -1,0 +1,39 @@
+{
+  "_meta": {
+    "sampleData": true,
+    "note": "SAMPLE DATA. Past matters of the sample lawyer that were not made from a brief in this demo. Hours for m01 and m02 are in ulas-logs.json (matterId)."
+  },
+  "items": [
+    {
+      "id": "m01",
+      "title": "Child support demand letter",
+      "category": "family",
+      "kind": "probono",
+      "status": "closed",
+      "clientId": "c03",
+      "openedOn": "2025-09-01",
+      "closedOn": "2025-10-02",
+      "partnerId": "p01"
+    },
+    {
+      "id": "m02",
+      "title": "Small claims assistance",
+      "category": "consumer",
+      "kind": "probono",
+      "status": "closed",
+      "clientId": "c04",
+      "openedOn": "2026-08-10",
+      "closedOn": "2026-08-30"
+    },
+    {
+      "id": "m03",
+      "title": "Settlement of a personal loan at the barangay",
+      "category": "consumer",
+      "kind": "paid",
+      "status": "closed",
+      "clientId": "c04",
+      "openedOn": "2026-05-04",
+      "closedOn": "2026-06-15"
+    }
+  ]
+}

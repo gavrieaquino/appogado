@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useT } from "@/lib/i18n";
-import { lawyers, offices, sampleBriefs } from "@/lib/data";
+import { lawyers, partners, sampleBriefs } from "@/lib/data";
 import { PRACTICE_KEYS } from "@/lib/practice";
 import BriefCard from "@/components/BriefCard";
 import Notice from "@/components/Notice";
@@ -23,7 +23,7 @@ export default function Home() {
       <div className={s.inner}>
         <p className="eyebrow">{t("h.tagline")}</p>
         <h1 className={s.h1}>
-          {t("h.answer1", { n: lawyers.length, o: offices.length })}
+          {t("h.answer1", { n: lawyers.filter((l) => l.acceptsMatched).length })}
           <span className={s.h1b}>{t("h.answer2")}</span>
         </h1>
         <p className={s.def}>{t("h.def")}</p>
@@ -34,8 +34,8 @@ export default function Home() {
         </div>
 
         <dl className={`${s.strip} reveal`}>
-          <div><dt>{t("h.stLawyers")}</dt><dd><RollNumber value={lawyers.length} /></dd></div>
-          <div><dt>{t("h.stOffices")}</dt><dd><RollNumber value={offices.length} /></dd></div>
+          <div><dt>{t("h.stLawyers")}</dt><dd><RollNumber value={lawyers.filter((l) => l.acceptsMatched).length} /></dd></div>
+          <div><dt>{t("h.stOffices")}</dt><dd><RollNumber value={partners.length} /></dd></div>
           <div><dt>{t("h.stAreas")}</dt><dd><RollNumber value={PRACTICE_KEYS.length} /></dd></div>
         </dl>
 
