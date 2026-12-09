@@ -2,6 +2,56 @@
 
 Research date: 9 Dec 2026. Method note: in this session, page fetches failed for most hosts (hultprize.org, the Hult Notion site, opengovasia.com, bworldonline.com, depedmarinduque.com did not resolve). Every finding below comes from search-result snippets of the cited pages. Snippets can lose context, so check any weight against the primary document before quoting it in a pitch deck. Those hosts must be allowed in the session's network settings before a full-text pass can be done.
 
+## Q0 (PRIORITY). UPSIA 2026: the target competition. What it is, the rubric, past cohorts, prizes, timeline, and what the "hypothesis / experiment sequence" criteria expect
+
+### Takeaway
+No public web source for "UPSIA" was found: not the expansion, the guidelines, Annex B, past winners, prize amounts, or the timeline. The rubric the team has from the UPSIA slides is the authoritative source. It puts **55 of 100 points on hypothesis testing (25) and executing the experiments (30)**, and only 10 on the problem and 15 on the solution. That matches the Strategyzer / David Bland *Testing Business Ideas* method (assumptions mapping, Test Cards, Learning Cards). For APPogado, the judges will score the documented experiment trail and the market-validation evidence (LOIs, field-test agreements) far above the prototype itself.
+
+### Cited Findings
+**What the user supplied (from UPSIA slides; not independently verified online)**
+- Organisers: University of the Philippines with UP TTBDO, UP SikLab and UPSCALE Innovation Hub. Application: bit.ly/UPSIA-apply2026. Detailed rubric: "Annex B of UPSIA Guidelines". (user-provided)
+- Criteria (100 pts): Problem Identification 10; Solution Design 15; Business Model Design 20; Hypothesis identification and prioritization, experiment sequence creation 25; Executing the experiment sequence 30. (user-provided)
+- Requirements: 5–7 slide deck (problem, solution/low-fidelity MVP, market, customer feedback, team). Market Validation via LOIs or agreements from potential customers/distributors/partners for field testing or deployment, proof of concept or early traction. Proof of UP enrollment or alumni status. IP filing copy, if any. University Mentor LOI. Endorsement from the constituent university's TTBDO director. 6-month Work and Financial Plan (WFP). Signed Conditional IP Assignment Agreement with confidentiality/NDA clauses. (user-provided)
+
+**Organiser context found online**
+- UP TTBDO is the UP System Technology Transfer and Business Development Office under the Office of the VP for Research and Innovation. UP Manila's TTBDO director: "We protect those intellectual properties and transfer them, meaning we either license them out or we do start-ups." — [UP Manila, TTBDO expands industry partnerships](https://www.upm.edu.ph/cpt_news/ttbdo-expands-industry-partnerships-promotes-innovation-commercialization/); [UP TTBDO site](https://ttbdo.up.edu.ph/)
+- UP SikLab = "Saliksik Lab". — [UP SikLab on LinkedIn](https://www.linkedin.com/posts/upsiklab_upsiklab-inspiringinnovation4abetternation-activity-7077164322103201792-fRvt)
+- UPSCALE is UP Diliman's innovation hub, started in 2018 to accelerate technologies through industry-academe collaboration and startups. It was grand champion of the first PH Startup Incubator Awards (April 2021). — [TTBDO: UP Diliman tops PH Startup Incubator Awards](https://ttbdo.up.edu.ph/news/diliman-tops-ph-startup-incubator-awards/); [UPD](https://upd.edu.ph/upd-tops-ph-startup-incubator-awards/)
+- UP system totals reported at "Inoblasyon: The UP Innovation Summit 2026" (5 May 2026): 113 ventures and initiatives, 24 spinoff companies, 23 technology licensees, 152 innovation partners, 1,428 IP registrations. — [Newsbytes.PH, 5 May 2026](https://newsbytes.ph/2026/05/05/up-logs-113-innovation-ventures-1428-ip-registrations-as-of-2025/)
+- UP says its innovation is strongest in "health, agri-aqua and food, climate and environment". Legal-tech is outside UP's stated strengths. — [UP](https://up.edu.ph/up-innovation-is-strongest-in-health-agri-aqua-and-food-climate-and-environment/)
+- Closest analogous UP event: TTBDO "Grand Demo Day: Milestone in Innovation, Gateways to Impact", 14–15 Oct 2025, Richmonde Hotel, Quezon City. Teams pitched for the **UP System Bridge Fund Academic Award** or **DOST-PCIEERD (FASTRAC Lite)** funding. The technology list was credited to UP SikLab. Amounts were not found. — [UP: TTBDO holds Grand Demo Day](https://up.edu.ph/ttbdo-holds-grand-demo-day) (snippet only; fetch blocked)
+- A different UP award, the Gawad Pangulo para sa Natatanging Inobasyon, reportedly gave PhP 1,000,000 to each winning academic team. This is not UPSIA; do not use it as the UPSIA prize. — [UP: 8 teams win Gawad Pangulo](https://up.edu.ph/8-teams-win-gawad-pangulo-for-natatanging-inobasyon/) (snippet only)
+
+**What the "hypothesis / experiment sequence" criteria likely expect (Testing Business Ideas method)**
+- Assumptions Mapping: a team exercise where "desirability, viability, and feasibility hypotheses are made explicit and prioritized in terms of importance and evidence". Assumptions go on a 2×2 grid (importance × evidence); the high-importance, low-evidence quadrant is tested first. — [Strategyzer: How assumptions mapping can focus your teams](https://strategyzer.com/library/how-assumptions-mapping-can-focus-your-teams-on-running-experiments-that-matter); [Mural](https://mural.co/blog/intro-assumptions-mapping)
+- Recommended order: "start with your desirability hypotheses, then move on to your feasibility, viability hypotheses." Bland's framing: Desirability "Do they?", Feasibility "Can we?", Viability "Should we?" — [Strategyzer](https://strategyzer.com/library/how-assumptions-mapping-can-focus-your-teams-on-running-experiments-that-matter); [Mural](https://mural.co/blog/intro-assumptions-mapping)
+- Test Card: states what must be true for the idea to work, how you will test it, what you will measure, and the success criterion. Learning Card: records what was observed, what was learned, and the decision taken. — [Strategyzer: The Test Card](https://www.strategyzer.com/library/validate-your-ideas-with-the-test-card); [Strategyzer: The Learning Card](https://www.strategyzer.com/library/capture-customer-insights-and-actions-with-the-learning-card)
+- Strategyzer's iterative loop: extract hypotheses, design tests on Test Cards, measure and learn, capture on Learning Cards; uncertain results mean more tests, validated results mean move to the next element. — [Strategyzer: Testing process (SlideShare)](https://www.slideshare.net/Strategyzer/testing-process-45726017); [Progress Board](https://www.slideshare.net/Strategyzer/progress-board)
+- The book *Testing Business Ideas* (Bland & Osterwalder) ties assumptions mapping and an experiment library to the Business Model Canvas and Value Proposition Canvas. — [Strategyzer: Testing Business Ideas](https://strategyzer.com/test)
+
+### Inferences
+- **Score math (from the user-supplied rubric):** 55% of points depend on experiments having been designed and *run*. A team with a beautiful prototype but no executed experiments could lose up to 30 points outright and most of the 25. The APPogado demo mainly supports "Solution Design" (15) and serves as the artefact used *in* experiments (for example, usability tests of intake, lawyer reactions to a sample brief).
+- **The "experiment sequence" is probably judged on order and logic, not volume** (inferred from Bland's method): desirability first, then feasibility, then viability, each step gated by a pass/fail criterion. A suggested APPogado sequence:
+  1. *Desirability, lawyer:* "QC solo practitioners struggle to log and prove ULAS hours." Test with problem interviews of N lawyers. Pass criterion example: at least 60% describe it as a current pain (thresholds are the team's choice).
+  2. *Desirability, lawyer:* "Lawyers will take new matters from a one-page brief." Test by showing sample briefs and asking for a decision plus reasoning.
+  3. *Desirability, client:* "First-time clients can describe their problem once in Filipino or English." Run a usability test of `/intake` on sample scenarios and measure completion.
+  4. *Viability:* "Lawyers will pay ₱X/month." Use a pricing interview, pre-order, or LOI ask. LOIs feed the Market Validation requirement directly.
+  5. *Feasibility:* "Lawyers can be verified against the SC Law List." Do a manual verification run (this is also open item (c) in CLAUDE.md).
+  6. *Feasibility/regulatory:* "Matching complies with CPRA (no solicitation or ranking)." Get a lawyer review of `docs/compliance-rules.md` (open item (a)).
+  Each step should have a Test Card filed before it runs and a Learning Card after.
+- **Market Validation requirement → LOIs:** the most natural signatories are QC solo practitioners (LOI to field-test the ULAS tracker), a law-school legal aid clinic (for example, UP Law's Office of Legal Aid; inferred, not contacted), an IBP Quezon City chapter, or a QC barangay / LGU office for client-side field testing. LOIs must avoid any real client data, consistent with the CLAUDE.md constraint that no real data enters before (a)–(d).
+- **Fit risks:** (i) UP's stated innovation strengths are health, agri-aqua and climate, and legal-tech is an outlier, so the deck should lead with the access-to-justice and SC-mandate angle. (ii) The Conditional IP Assignment Agreement means UP may claim IP in the venture. The team should read it before signing, since APPogado also builds on vendored kits (gis-ui-kit / LAMBAT). (iii) A 6-month WFP implies a funded post-award period; the WFP should budget interviews, pilot, compliance review, and replacing OSM tiles before pilot (D23).
+- **Deck mapping (5–7 slides):** Problem (10) → Solution / low-fi MVP (15) → Market and Business Model (20) → Customer feedback slide = assumptions map + experiment sequence + results (25 + 30) → Team. The rubric's biggest-weight content has to fit on the "customer feedback" slide, so a compact Learning-Card summary table is likely the highest-value slide.
+
+### Gaps
+- What UPSIA stands for. Plausibly "UP Startup Innovation Award(s)" or similar, but **unconfirmed**; no indexed page uses the acronym.
+- Full UPSIA Guidelines and Annex B rubric (sub-criteria, scoring scale), past cohorts and winners, prize or grant amount, and the 2026 timeline. None were found online. The team should get these from the application link or from TTBDO / SikLab directly.
+- UP System Bridge Fund Academic Award amount and the Grand Demo Day team list (the up.edu.ph page could not be fetched; up.edu.ph, hultprize.org and others need to be allowed in network settings for a full-text pass).
+
+---
+
+The sections below are broader PH/SEA background, lower priority now that UPSIA is the target.
+
 ## Q1. Published criteria and weights by competition
 
 ### Takeaway
