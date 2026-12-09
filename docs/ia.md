@@ -12,6 +12,7 @@ Two front doors (client, lawyer), one login later. Static routes only in the pro
 | `/find` | Directory, Quezon City pilot | Filter by practice area, language, years. "Near you": use GPS or choose a QC barangay; list orders filter → distance → A to Z; map of offices (Leaflet) beside the list on desktop, List/Map toggle on phones. `?near=<barangay>` keeps a chosen area; GPS never enters the URL. |
 | `/find/[id]` | Lawyer profile | Verifiable facts only |
 | `/sent` | Confirmation | What happens next, how long it may take |
+| `/ask` | Chat assistant (D34) | Tell the problem as a chat (same questions as the form, ends in `/describe/review`), or ask a general question. Scripted, not AI. |
 
 The intake is one page (`/describe`) with three steps: consent, story, personal-details check.
 
@@ -27,6 +28,7 @@ The intake is one page (`/describe`) with three steps: consent, story, personal-
 | `/app/ulas/report` | Compliance report | A4 print sheet and CSV |
 | `/app/firm` | Firm view | Pool, each lawyer's personal minimum, who is behind |
 | `/app/bookings` | Bookings | Booking carries the brief and the paid/pro bono tag; closing logs hours |
+| `/app/assistant` | Assistant (D34) | Questions about the lawyer's ULAS hours, briefs, bookings and firm, answered from the same data as the screens |
 | `/app/account` | Account, seats, billing | Tier, founding-rate expiry, seats; never public |
 
 ## Admin (mock only)

@@ -30,6 +30,7 @@ export default function Home() {
         <div className={s.cta}>
           <Link className="btn btn-primary" href="/describe/">{t("home.cta")}<Icon name="arrow" size={18} /></Link>
           <Link className={s.nearLink} href="/find/">{t("h.near")}</Link>
+          <Link className={s.nearLink} href="/ask/">{t("home.chat")}</Link>
         </div>
 
         <dl className={`${s.strip} reveal`}>

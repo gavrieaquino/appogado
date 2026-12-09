@@ -19,6 +19,8 @@ Try it end to end in one browser:
 3. **Bookings** (`/app/bookings`): schedule it, close the appointment, enter the hours.
 4. **ULAS** (`/app/ulas`): the hours count toward 60, with the personal minimum, days left, and a printable report.
 
+**Chat assistant (`/ask`, `/app/assistant`):** tell your problem as a chat instead of the form; it asks the same questions one at a time, shows what will be hidden, and opens the same brief review. Or ask a general question (final pay, eviction, lending apps, free legal help and more); questions about what to do in your own case are sent to a lawyer instead of answered. Lawyers can ask about their ULAS hours, new briefs, next appointment and firm. The replies are scripted keyword rules, labelled as such, and nothing leaves the browser. The general answers are drafts a lawyer has not reviewed (M18). How a Claude engine would replace the script is in `docs/chat.md`.
+
 **Near you (Quezon City pilot):** `/find` is a map page. Tap "Use my location" or choose a QC barangay; the answer card gives the distance to the nearest office with a lawyer for your kind of matter, the office list and the gold numbers on the map run in distance order, and each office opens to its lawyers. On phones the answer card is the peek of a bottom sheet. Your location stays on the device.
 
 The UI follows `.claude/skills/gis-ui-kit`, distilled from LAMBAT.
@@ -29,11 +31,11 @@ How the interface enforces the CPRA rules on advertising and fee-sharing is list
 
 ## Screens
 
-Screenshots from the smoke test are in `docs/screens/`: client home (`01`), consent (`02`), redaction check (`03`), brief review (`04`), directory (`05`), lawyer inbox (`06`), brief decision (`07`), bookings (`08`), ULAS (`09`), report (`10`), lawyer landing (`11`), firm (`12`), phone views (`13` to `16`), Near you on desktop and phone with the sheet at peek, half and full (`17` to `20`), and the lawyer Today page (`21`).
+Screenshots from the smoke test are in `docs/screens/`: client home (`01`), consent (`02`), redaction check (`03`), brief review (`04`), directory (`05`), lawyer inbox (`06`), brief decision (`07`), bookings (`08`), ULAS (`09`), report (`10`), lawyer landing (`11`), firm (`12`), phone views (`13` to `16`), Near you on desktop and phone with the sheet at peek, half and full (`17` to `20`), the lawyer Today page (`21`), and the chat assistants (`30` to `33`).
 
 ## What it does not demonstrate
 
-- Real lawyer verification, real AI brief generation, payments, accounts or storage.
+- Real lawyer verification, real AI brief generation or AI chat, payments, accounts or storage.
 - Confirmed ULAS rules. The tracker math follows `docs/ulas-rules.md`, which a lawyer has not reviewed yet.
 - Legal review. The CPRA rules in `docs/compliance-rules.md` have not been reviewed by a lawyer.
 

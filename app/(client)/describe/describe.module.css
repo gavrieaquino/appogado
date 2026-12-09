@@ -33,3 +33,5 @@
   .yn > * { flex: 1; }
   .two { grid-template-columns: 1fr; gap: 0; }
 }
+.chatLink { margin: 0 0 var(--s-3); }
+.chatLink a { display: inline-flex; align-items: center; min-height: var(--touch); font-weight: 600; }

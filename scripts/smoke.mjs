@@ -26,7 +26,7 @@ const server = createServer((req, res) => {
 const BASE = `http://localhost:${server.address().port}`;
 
 const ROUTES = ["/", "/app/", "/describe/", "/describe/review/", "/sent/", "/find/", "/find/?area=family&near=Cubao%20(Socorro)", "/find/l05/", "/for-lawyers/",
-  "/app/inbox/", "/app/inbox/brief/?id=b03", "/app/ulas/", "/app/ulas/report/", "/app/firm/", "/app/bookings/", "/app/account/", "/admin/verification/"];
+  "/app/inbox/", "/app/inbox/brief/?id=b03", "/app/ulas/", "/app/ulas/report/", "/app/firm/", "/app/bookings/", "/app/account/", "/admin/verification/", "/ask/", "/app/assistant/"];
 const SIZES = [[1440, 900], [390, 844], [375, 667]];
 const failures = [];
 const fail = (m) => { failures.push(m); console.log("  FAIL", m); };
@@ -272,6 +272,110 @@ const shot = async (page, name) => { await page.waitForTimeout(900); await page.
     console.log("ok   phone: bottom sheet and tab bar");
   } catch (e) { fail(`phone: ${String(e).split("\n")[0]}`); }
   await ctx.close();
+}
+
+// 6. Chat assistants (decision D34): intake by chat ends in the brief review; lawyer answers match the screens
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+  const page = await ctx.newPage();
+  const errs = [];
+  let at = "";
+  page.on("pageerror", (e) => errs.push(String(e)));
+  const say = async (wait, chip) => { await page.getByText(wait).last().waitFor(); await page.getByRole("button", { name: chip, exact: true }).click(); };
+  try {
+    at = 'await page.goto(BASE + "/ask/");';
+    await page.goto(BASE + "/ask/");
+    if (!(await page.locator("[data-notice]").count())) throw new Error("no info-not-advice notice");
+    at = 'await say("I follow a script", "Tell my problem");';
+    await say("I follow a script", "Tell my problem");
+    at = 'await say("Keep what you write", "Yes");';
+    await say("Keep what you write", "Yes");
+    at = 'await say("Let the brief tool read it", "Yes");';
+    await say("Let the brief tool read it", "Yes");
+    at = 'await say("Send the brief only", "Yes");';
+    await say("Send the brief only", "Yes");
+    at = 'await say("What happened?", "Use an example story");';
+    await say("What happened?", "Use an example story");
+    at = 'await say("When did you stop working there", "Skip");';
+    await say("When did you stop working there", "Skip");
+    at = 'await say("What do you want to happen?", "Use an example sto';
+    await say("What do you want to happen?", "Use an example story");
+    at = 'await say("Who is on the other side?", "Use an example story';
+    await say("Who is on the other side?", "Use an example story");
+    at = 'await say("Is there a date", "No date");';
+    await say("Is there a date", "No date");
+    at = 'await say("Choose your city", "Quezon City");';
+    await say("Choose your city", "Quezon City");
+    at = 'await page.getByText("details will be hidden").last().waitFo';
+    await page.getByText("details will be hidden").last().waitFor();
+    at = 'await shot(page, "30-chat-summary");';
+    await shot(page, "30-chat-summary");
+    at = 'await page.getByRole("button", { name: "Make my brief", exac';
+    await page.getByRole("button", { name: "Make my brief", exact: true }).click();
+    at = 'await page.waitForURL("**/describe/review/", { timeout: 1000';
+    await page.waitForURL("**/describe/review/", { timeout: 10000 });
+    at = 'await page.getByRole("heading", { name: "This is what a lawy';
+    await page.getByRole("heading", { name: "This is what a lawyer will see" }).waitFor();
+    if (await page.getByText("0917").count()) throw new Error("phone number not redacted in brief");
+    console.log("ok   chat: intake by chat reaches the brief review");
+
+    at = 'await page.goto(BASE + "/ask/");';
+    await page.goto(BASE + "/ask/");
+    at = 'await page.getByRole("button", { name: "Start over" }).click';
+    await page.getByRole("button", { name: "Start over" }).click();
+    at = 'await say("I follow a script", "Ask a question");';
+    await say("I follow a script", "Ask a question");
+    at = 'await page.getByText("What would you like to know?").waitFor';
+    await page.getByText("What would you like to know?").waitFor();
+    at = 'await page.getByLabel("Your message").fill("Should I sue the';
+    await page.getByLabel("Your message").fill("Should I sue the lending app?");
+    at = 'await page.keyboard.press("Enter");';
+    await page.keyboard.press("Enter");
+    at = 'await page.getByText("I cannot say what you should do in you';
+    await page.getByText("I cannot say what you should do in your own case").waitFor();
+    at = 'await page.getByRole("button", { name: "Tell my problem", ex';
+    await page.getByRole("button", { name: "Tell my problem", exact: true }).waitFor();
+    at = 'await page.getByLabel("Your message").fill("When should I ge';
+    await page.getByLabel("Your message").fill("When should I get my final pay?");
+    at = 'await page.getByRole("button", { name: "Send" }).click();';
+    await page.getByRole("button", { name: "Send" }).click();
+    at = 'await page.getByText("Labor Advisory No. 06").waitFor();';
+    await page.getByText("Labor Advisory No. 06").waitFor();
+    at = 'await shot(page, "31-chat-question");';
+    await shot(page, "31-chat-question");
+    console.log("ok   chat: advice question refused, general question answered");
+
+    at = 'await page.goto(BASE + "/app/assistant/");';
+    await page.goto(BASE + "/app/assistant/");
+    at = 'await page.getByRole("button", { name: "Where am I on ULAS?"';
+    await page.getByRole("button", { name: "Where am I on ULAS?" }).click();
+    at = 'await page.getByText(/^22 of 60 ULAS hours/).waitFor();';
+    await page.getByText(/^22 of 60 ULAS hours/).waitFor();
+    at = 'await page.getByLabel("Your question").fill("anything urgent';
+    await page.getByLabel("Your question").fill("anything urgent in my inbox?");
+    at = 'await page.keyboard.press("Enter");';
+    await page.keyboard.press("Enter");
+    at = 'await page.getByText(/new briefs?, \\d+ urgent/).last().waitF';
+    await page.getByText(/new briefs?, \d+ urgent/).last().waitFor();
+    at = 'await shot(page, "32-lawyer-assistant");';
+    await shot(page, "32-lawyer-assistant");
+    if (errs.length) throw new Error(errs.join(" | "));
+    console.log("ok   chat: lawyer assistant answers from the demo data");
+  } catch (e) { fail(`chat at ${at}: ${String(e).split("\n")[0]}`); }
+  await ctx.close();
+  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true });
+  const p3 = await phone.newPage();
+  try {
+    await p3.goto(BASE + "/ask/");
+    await p3.getByText("I follow a script").waitFor();
+    await p3.getByRole("button", { name: "Ask a question", exact: true }).click();
+    await p3.getByText("What would you like to know?").waitFor();
+    const box = await p3.getByLabel("Your message").boundingBox();
+    if (!box || box.y + box.height > 844 - 64) throw new Error("chat input hidden behind the tab bar");
+    await shot(p3, "33-phone-chat");
+    console.log("ok   chat: phone layout keeps the input above the tab bar");
+  } catch (e) { fail(`chat phone: ${String(e).split("\n")[0]}`); }
+  await phone.close();
 }
 
 await browser.close();

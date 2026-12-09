@@ -46,3 +46,10 @@ of prototype scope.
 ## 7. Landing pages (`/`, `/for-lawyers`)
 - Two front doors. The brief is the hero on both.
 - Client: plain language, FIL/EN toggle visible. Lawyer: three jobs, pricing, the ULAS answer line as proof.
+
+## 8. Chat assistant (`/ask`, `/app/assistant`)
+- **User:** client (intake and general questions); lawyer (their own data).
+- **Job:** client: tell the problem one question at a time and reach the same brief review as the form, or get general information that ends with a route to a brief or a lawyer. Lawyer: the answer line for any screen, in one question.
+- **Answer-first:** lawyer replies open with the number ("22 of 60 ULAS hours, 412 days left.") and link to the screen with the detail.
+- **Parts:** transcript (live log), suggested-reply chips (only the latest set is active), text box (Enter sends), "Scripted, not AI" label, "Start over", short bilingual notice above the box plus the full notice under the panel, summary and redaction cards before the brief is made.
+- **Rules:** C5 (notice, no case advice), C7 (consent asked in the chat before the story; reuses the form's consent), D15/D34 (scripted, nothing leaves the browser), M18 (answers unreviewed).

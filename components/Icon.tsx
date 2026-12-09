@@ -17,6 +17,8 @@ const P: Record<string, React.ReactNode> = {
   more: <><circle cx="5" cy="12" r="1.5" /><circle cx="12" cy="12" r="1.5" /><circle cx="19" cy="12" r="1.5" /></>,
   locate: <><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /><circle cx="12" cy="12" r="7" /></>,
   close: <path d="M6 6l12 12M18 6 6 18" />,
+  chat: <><path d="M4 5h16v11H9l-5 4V5Z" /><path d="M8 9h8M8 12h5" /></>,
+  send: <><path d="M4 12 20 4l-6 16-3-7-7-1Z" /><path d="m11 13 9-9" /></>,
 };
 export type IconName = keyof typeof P;
 export default function Icon({ name, size = 24, className }: { name: IconName; size?: number; className?: string }) {
