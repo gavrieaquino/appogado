@@ -138,10 +138,14 @@ const shot = async (page, name) => { await page.waitForTimeout(900); await page.
     await row.getByText(/2 hours logged to ULAS/).waitFor();
     await shot(page, "08-bookings");
   });
-  await step("ULAS shows 24 of 60 hours", async () => {
+  await step("ULAS shows 24 of 60 hours and the solo minimum", async () => {
     await page.goto(BASE + "/app/ulas/");
-    await page.getByRole("heading", { name: /^24 of 60 hours\./ }).waitFor();
+    await page.getByRole("heading", { name: /^24 of 60 hours logged\. 6 more hours must be your own service \(30-hour minimum/ }).waitFor();
     await shot(page, "09-ulas");
+    await page.getByLabel(/Through a registered organization/).check();
+    await page.getByRole("heading", { name: /Your 15-hour personal minimum is met\./ }).waitFor();
+    await page.getByLabel(/On my own/).check();
+    await page.getByRole("heading", { name: /30-hour minimum/ }).waitFor();
     await page.goto(BASE + "/app/ulas/report/");
     await shot(page, "10-ulas-report");
   });

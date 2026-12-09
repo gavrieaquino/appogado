@@ -17,7 +17,7 @@ Try it end to end in one browser:
 1. **Client** (`/`, English or Filipino): give consent item by item, describe the problem, see which personal details will be hidden, check the one-page brief, then choose a lawyer from the directory or ask for pro bono help.
 2. **Lawyer** (`/app/inbox`): the brief arrives in the inbox. Accept unlocks only after the conflict check. Accept it as pro bono.
 3. **Bookings** (`/app/bookings`): schedule it, close the appointment, enter the hours.
-4. **ULAS** (`/app/ulas`): the hours count toward 60, with the personal minimum, days left, and a printable report.
+4. **ULAS** (`/app/ulas`): hours logged toward 60, the personal minimum (30 h solo, 15 h in a registered organization), the early-completion incentive, report due date, the fine at stake, a printable report and a CSV laid out for the SC ULAS Portal.
 
 **Chat assistant (`/ask`, `/app/assistant`):** tell your problem as a chat instead of the form; it asks the same questions one at a time, shows what will be hidden, and opens the same brief review. Or ask a general question (final pay, eviction, lending apps, free legal help and more); questions about what to do in your own case are sent to a lawyer instead of answered. Lawyers can ask about their ULAS hours, new briefs, next appointment and firm. The replies are scripted keyword rules, labelled as such, and nothing leaves the browser. The general answers are drafts a lawyer has not reviewed (M18). How a Claude engine would replace the script is in `docs/chat.md`.
 

@@ -12,7 +12,7 @@ and needs a native speaker and a lawyer to check it (open item M9).
 | The SC programme | ULAS | ULAS | Rules on Unified Legal Aid Service: Supreme Court rules that require most lawyers to give 60 hours of free legal aid every 36 months. |
 | Hours counted | ULAS hours | oras ng ULAS | Pro bono hours that count toward your 60-hour requirement. |
 | Personal floor | personal minimum | personal na minimum | The 15 hours you must give yourself. Your firm's hours cannot replace them. |
-| Lawyer status | verified lawyer | beripikadong abogado | A lawyer whose name and roll number we checked against the Supreme Court's list, on the date shown. |
+| Lawyer status | verified lawyer | beripikadong abogado | A lawyer whose name and roll number we checked against the Supreme Court's Law List, on the date shown. Confirms admission to the Bar only, not good standing (H6). Cards say "Roll number checked on {date}". |
 | Clash | conflict of interest | salungatan ng interes | When a lawyer already acts for someone on the other side, or has a personal stake. The lawyer must decline. |
 | Permission | consent | pahintulot | Your yes to a specific use of your information. You can say no to each item. |
 | Hiding details | redaction | pagtatakip ng detalye | Hiding names, addresses and case numbers before the AI reads your text. |

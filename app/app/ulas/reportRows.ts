@@ -14,7 +14,9 @@ export function reportRows(hours: HourEntry[], sum: UlasSummary): unknown[][] {
     ...[...hours].sort((a, b) => a.date.localeCompare(b.date)).map((h) => [h.date, h.matter, h.hours, h.demo ? "Demo" : "Sample"]),
     [],
     ["Total service hours", "", sum.rendered],
-    ["Credited toward requirement", "", sum.credited, `of ${sum.required}`],
+    ["Logged toward requirement (the ULAS Board decides what counts)", "", sum.logged, `of ${sum.required}`],
+    ["Personal minimum", "", sum.personalMinimum, sum.mode === "org" ? "registered organization" : "outside a registered organization"],
     ["Personal minimum met", "", sum.personalMet ? "Yes" : "No"],
+    ["Report due", "", sum.reportDue],
   ];
 }

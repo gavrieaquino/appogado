@@ -21,7 +21,7 @@ of prototype scope.
 
 ## 3. ULAS dashboard (`/app/ulas`, then `/app/firm`)
 - **User:** same lawyer; desktop.
-- **Answer-first line:** "22 of 60 hours. 15-hour personal minimum met. 412 days left."
+- **Answer-first line:** "22 of 60 hours logged. 8 more hours must be your own service (30-hour minimum for a lawyer outside a registered organization). 401 days left." (H1; was the 15-hour figure, which applies only inside a registered organization)
 - **Honest box:** "Based on rules not yet confirmed by a lawyer. See how we count." (until M5 closes)
 - **Parts:** progress meter, personal minimum marker, hour log per matter, milestone reminders, compliance report (A4 print + CSV), firm pool view.
 - **Rules:** all constants from `docs/ulas-rules.md` config. M14 (SC Portal) decides the export format.

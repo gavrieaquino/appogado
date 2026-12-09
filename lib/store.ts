@@ -6,6 +6,7 @@ import type { Booking, Brief, HourEntry, Lang } from "./types";
 import type { IntakeInput } from "./brief";
 import type { Turn } from "./chat/types";
 import type { ClientState } from "./chat/client";
+import type { UlasMode } from "./ulas";
 
 export type DemoState = {
   consent: { store: boolean; read: boolean; share: boolean } | null;
@@ -17,12 +18,14 @@ export type DemoState = {
   bookings: Booking[];
   bookingUpdates: Record<string, Partial<Booking>>;
   verified: Record<string, "approved" | "rejected">;
+  /** How the demo lawyer renders ULAS hours (H1). The sample lawyer is solo. */
+  ulasMode: UlasMode;
   /** Chat transcripts on this device (decision D34). Cleared by "Reset demo". */
   chat: { client?: { turns: Turn[]; state: ClientState }; lawyer?: { turns: Turn[] } };
 };
 
 const KEY = "appogado.demo.v1";
-const EMPTY: DemoState = { consent: null, intake: null, draft: null, sent: [], decisions: {}, hours: [], bookings: [], bookingUpdates: {}, verified: {}, chat: {} };
+const EMPTY: DemoState = { consent: null, intake: null, draft: null, sent: [], decisions: {}, hours: [], bookings: [], bookingUpdates: {}, verified: {}, ulasMode: "solo", chat: {} };
 const listeners = new Set<() => void>();
 let cache: DemoState | null = null;
 

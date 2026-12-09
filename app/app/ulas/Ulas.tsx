@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import { useBriefs, useHours } from "@/lib/useLawyer";
-import { summarize, ULAS_CONFIG } from "@/lib/ulas";
-import { DEMO_TODAY, demoToday, fmtDate, fmtHours, fmtNum, peso } from "@/lib/demo";
+import { useState } from "react";
+import { useBriefs, useUlas } from "@/lib/useLawyer";
+import { minimumBasis, personalLine, portalRows, ULAS_CONFIG, type UlasMode } from "@/lib/ulas";
+import { DEMO_TODAY, fmtDate, fmtHours, fmtNum, peso } from "@/lib/demo";
 import { logHours } from "@/lib/actions";
 import { downloadCsv } from "@/lib/csv";
 import { fullName, me } from "@/lib/data";
@@ -14,15 +14,14 @@ import { reportRows } from "./reportRows";
 import s from "./ulas.module.css";
 
 export default function Ulas() {
-  const hours = useHours();
+  const { hours, sum, setMode } = useUlas();
   const briefs = useBriefs();
-  const sum = useMemo(() => summarize(hours, demoToday()), [hours]);
   const proBonoMatters = briefs.filter((b) => b.status === "accepted" && b.acceptedAs === "probono");
   const [form, setForm] = useState({ date: DEMO_TODAY, matter: proBonoMatters[0]?.id ?? "other", other: "", hours: "1" });
   const [pesos, setPesos] = useState("");
   const [logged, setLogged] = useState<string | null>(null);
 
-  const cap = ULAS_CONFIG.minimumHours.value * ULAS_CONFIG.contributionCapShare.value;
+  const cap = sum.fundCapHours;
   const offset = Math.min(cap, (Number(pesos) || 0) / ULAS_CONFIG.contributionPerHour.value);
   const matterTitle = (id: string) => briefs.find((b) => b.id === id)?.title;
 
@@ -38,18 +37,31 @@ export default function Ulas() {
   return (
     <div className="page-in">
       <Answer kicker={`Compliance period ${fmtDate(sum.periodStart)} to ${fmtDate(sum.periodEnd)} · ${fullName(me)}`}>
-        {fmtNum(sum.credited)} of {sum.required} hours. {sum.personalMet ? `${sum.personalMinimum}-hour personal minimum met.` : `${fmtNum(sum.personalMinimum - sum.rendered)} hours to your ${sum.personalMinimum}-hour personal minimum.`} {sum.daysLeft} days left.
+        {fmtNum(sum.logged)} of {sum.required} hours logged. {personalLine(sum)} {sum.daysLeft} days left.
       </Answer>
       <Honest>
-        <p>Based on <Term def="Rules on Unified Legal Aid Service: Supreme Court rules that require most lawyers to give 60 hours of free legal aid every 36 months.">ULAS</Term> rules that a lawyer has not yet confirmed. Two of them conflict between sources. <a href="#how">See how we count</a>.</p>
+        <p>Based on <Term def="Rules on Unified Legal Aid Service: Supreme Court rules that require most lawyers to give 60 hours of free legal aid every 36 months.">ULAS</Term> rules read from the Supreme Court FAQ and news reports through search summaries. A lawyer has not confirmed them. These are hours you logged; the ULAS Board decides which ones count. <a href="#how">See how we count</a>.</p>
       </Honest>
 
-      <UlasMeter value={sum.credited} max={sum.required || 60} marker={sum.personalMinimum} markerLabel={`${sum.personalMinimum}-hour personal minimum`} label="ULAS hours credited this period" />
+      <fieldset className={s.mode}>
+        <legend>How you give ULAS hours</legend>
+        {([["solo", "On my own", `You must give ${ULAS_CONFIG.soloPersonalMinimum.value} hours yourself (${ULAS_CONFIG.incentiveHours.value} with the early-completion incentive). The rest may be paid to the ULAS Fund.`],
+           ["org", "Through a registered organization", `A firm or legal aid group registered with the ULAS Board. You give ${ULAS_CONFIG.orgPersonalMinimum.value} hours yourself; the organization may pool the rest.`]] as [UlasMode, string, string][]).map(([v, label, help]) => (
+          <label key={v} className={s.modeOpt}>
+            <input type="radio" name="ulasMode" value={v} checked={sum.mode === v} onChange={() => setMode(v)} />
+            <span><strong>{label}</strong><span className={s.modeHelp}>{help}</span></span>
+          </label>
+        ))}
+      </fieldset>
+
+      <UlasMeter value={sum.logged} max={sum.required || 60} marker={sum.personalMinimum || undefined} markerLabel={`${sum.personalMinimum}-hour personal minimum`} label="ULAS hours logged this period" />
 
       <div className={s.stats}>
         <div className={s.stat}><p className={s.statNum}>{fmtNum(sum.remaining)}</p><p className={s.statLbl}>hours still needed</p></div>
         <div className={s.stat}><p className={s.statNum}>{fmtNum(sum.hoursPerMonthNeeded)}</p><p className={s.statLbl}>hours a month to finish by {fmtDate(sum.periodEnd)}</p></div>
-        <div className={s.stat}><p className={s.statNum}>{sum.personalMetOn ? fmtDate(sum.personalMetOn) : "Not yet"}</p><p className={s.statLbl}>personal minimum reached</p></div>
+        <div className={s.stat}><p className={s.statNum}>{fmtNum(sum.personalRemaining)}</p><p className={s.statLbl}>of them must be your own service</p></div>
+        <div className={s.stat}><p className={s.statNum}>{fmtDate(sum.reportDue)}</p><p className={s.statLbl}>compliance report due</p></div>
+        <div className={s.stat}><p className={s.statNum}>{sum.remaining > 0 ? `${peso(sum.fineIfShort.min)} to ${peso(sum.fineIfShort.max)}` : peso(0)}</p><p className={s.statLbl}>fine if the period ended today, at the reported <Term def={`${peso(ULAS_CONFIG.fineMin.value)} to ${peso(ULAS_CONFIG.fineMax.value)} for each hour short (two to three times the fund payment), per news reports of Sec. 25 of the Rules. Unconfirmed.`}>rate</Term></p></div>
       </div>
 
       <div className={s.cols}>
@@ -81,10 +93,16 @@ export default function Ulas() {
         <section className="panel">
           <h2 className={s.h2}>Milestones</h2>
           <ul className={s.miles}>
-            <li data-done={sum.personalMet || undefined}><strong>{sum.personalMinimum}-hour personal minimum</strong><span>{sum.personalMet ? `Met on ${fmtDate(sum.personalMetOn!)}` : "Not met. These hours cannot come from your firm or a fund payment."}</span></li>
-            <li data-done={sum.credited >= 30 || undefined}><strong>Halfway: 30 hours</strong><span>{sum.credited >= 30 ? "Reached" : `${fmtNum(30 - sum.credited)} hours to go`}</span></li>
+            {sum.incentive && (
+              <li data-done={sum.incentive.earned || undefined}><strong>Early-completion incentive: {sum.incentive.hours} hours by {fmtDate(sum.incentive.by)}</strong><span>{sum.incentive.earned
+                ? `Earned. Your personal minimum is ${sum.incentive.hours} hours and up to ${sum.fundCapHours} hours may be paid.`
+                : sum.incentive.open
+                  ? `${fmtNum(sum.incentive.hours - sum.incentive.renderedBy)} hours to go. Earning it lowers your personal minimum to ${sum.incentive.hours} hours.`
+                  : `Missed: ${fmtNum(sum.incentive.renderedBy)} hours by then. Your personal minimum stays ${sum.personalMinimum} hours.`}</span></li>
+            )}
+            <li data-done={(sum.personalMet && sum.personalMinimum > 0) || undefined}><strong>{sum.personalMinimum}-hour personal minimum</strong><span>{sum.personalMet ? `Met on ${fmtDate(sum.personalMetOn ?? sum.periodStart)}` : `Not met. These hours cannot come from ${sum.mode === "org" ? "your organization's pool" : "anyone else"} or a fund payment (minimum ${minimumBasis(sum)}).`}</span></li>
             <li data-done={sum.remaining === 0 || undefined}><strong>All 60 hours</strong><span>{sum.remaining === 0 ? "Complete" : `${fmtNum(sum.remaining)} hours to go`}</span></li>
-            <li><strong>Period ends</strong><span>{fmtDate(sum.periodEnd)}, in {sum.daysLeft} days</span></li>
+            <li><strong>Period ends</strong><span>{fmtDate(sum.periodEnd)}, in {sum.daysLeft} days. Report due {fmtDate(sum.reportDue)}.</span></li>
           </ul>
           <div className="btn-row">
             <Link className="btn" href="/app/ulas/report/">Compliance report</Link>
@@ -109,17 +127,28 @@ export default function Ulas() {
 
       <section className={`panel ${s.section}`}>
         <h2 className={s.h2}>Paying into the ULAS Fund instead</h2>
-        <p className="small">Some hours may be covered by a payment to the ULAS Fund. Sources found so far say {peso(ULAS_CONFIG.contributionPerHour.value)} per hour, for up to {cap} hours. The cap is one of the conflicting rules.</p>
+        <p className="small">Some hours may be covered by a payment to the ULAS Fund. Sources found so far say {peso(ULAS_CONFIG.contributionPerHour.value)} per hour, for up to {cap} hours ({Math.round((cap / ULAS_CONFIG.minimumHours.value) * 100)}% of 60{sum.incentive?.earned ? ", raised by the early-completion incentive" : ""}).</p>
         <div className="field" style={{ maxWidth: 280 }}>
           <label htmlFor="pesos">Amount in pesos</label>
           <input id="pesos" type="number" min="0" step="500" className="input" value={pesos} onChange={(e) => setPesos(e.target.value)} />
         </div>
-        <p className="small" aria-live="polite">{pesos ? `This would cover ${fmtNum(offset)} hours${offset === cap ? " (the cap)" : ""}. Your personal minimum still has to be your own service.` : "Enter an amount to see how many hours it would cover. Nothing is paid here."}</p>
+        <p className="small" aria-live="polite">{pesos ? `This would cover ${fmtNum(offset)} hours${offset === cap ? " (the cap)" : ""}. Your ${sum.personalMinimum} personal hours still have to be your own service.` : "Enter an amount to see how many hours it would cover. Nothing is paid here."}</p>
+      </section>
+
+      <section id="portal" className={`panel ${s.section}`} aria-labelledby="portal-h">
+        <h2 id="portal-h" className={s.h2}>The Supreme Court&rsquo;s ULAS Portal</h2>
+        <p className="small">The Supreme Court runs the official ULAS Portal. That is where compliance is reported; APPogado files nothing with the Court. What has been reported so far, not yet checked at the source:</p>
+        <ul className={`small ${s.portal}`}>
+          <li><strong>Phase 1, registration:</strong> reported live since 3 March 2026.</li>
+          <li><strong>Phase 2, hour logging and reports:</strong> not seen live as of {fmtDate(DEMO_TODAY)}. ULAS Advisory 5 (reported) gives 60 working days after it opens to enter the first period&rsquo;s hours.</li>
+        </ul>
+        <p className="small">What APPogado does meanwhile: keeps your log and evidence notes as you go, so the Portal entry is a copy job, not a search through old files. The download below has one row per activity, ready to copy.</p>
+        <button className="btn" onClick={() => downloadCsv(`ulas-portal-${DEMO_TODAY}.csv`, portalRows(hours, sum, { name: fullName(me), rollNo: me.rollNo }))}>Download for the Portal (CSV)</button>
       </section>
 
       <section id="how" className={s.section}>
         <h2 className={s.h2}>How we count</h2>
-        <p className="small">Every rule below comes from secondary sources (law-firm summaries and news reports). A lawyer must check each one against A.M. No. 22-11-01-SC and the ULAS Manual before this tracker is used for real. The Supreme Court is also reported to be launching its own ULAS Portal in 2026; how this tracker will work with it is not decided yet.</p>
+        <p className="small">Every rule below comes from secondary sources (law-firm summaries and news reports). Most come from the Supreme Court&rsquo;s ULAS FAQ, which this team could only read through search summaries. A lawyer must check each one against A.M. No. 22-11-01-SC and the ULAS Manual before this tracker is used for real.</p>
         <div className="table-wrap">
           <table className="table">
             <thead><tr><th scope="col">Rule</th><th scope="col">Value used</th><th scope="col">Status</th><th scope="col">Where it comes from</th></tr></thead>

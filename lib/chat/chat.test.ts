@@ -138,7 +138,7 @@ describe("lawyer assistant", () => {
   it("gives the same ULAS numbers as the ULAS screen", () => {
     const s = summarize(sampleHours, demoToday());
     const m = answer("ulas", ctx);
-    expect(m.text.startsWith(`${fmtNum(s.credited)} of ${s.required} ULAS hours, ${s.daysLeft} days left.`)).toBe(true);
+    expect(m.text.startsWith(`${fmtNum(s.logged)} of ${s.required} ULAS hours logged, ${s.daysLeft} days left. 8 more hours must be your own service`)).toBe(true);
   });
 
   it("gives the same firm numbers as the firm screen", () => {

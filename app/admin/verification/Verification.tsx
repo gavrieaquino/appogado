@@ -44,7 +44,7 @@ export default function Verification() {
                   </td>
                   <td>
                     {done ? (
-                      <span className={done === "approved" ? s.ok : s.no}>{done === "approved" ? `Verified ${fmtDate(DEMO_TODAY)}` : "Rejected"}</span>
+                      <span className={done === "approved" ? s.ok : s.no}>{done === "approved" ? `Roll number checked ${fmtDate(DEMO_TODAY)}` : "Rejected"}</span>
                     ) : (
                       <div className={s.actions}>
                         <button className="btn btn-primary" aria-disabled={!checked[v.id] || undefined} aria-describedby={needCheck === v.id ? `need-${v.id}` : undefined}

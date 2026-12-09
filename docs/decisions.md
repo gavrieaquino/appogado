@@ -39,6 +39,9 @@ Newest last. Each entry: date, decision, reason, what would reverse it.
 | D33 | 2026-11-26 | The prototype is locked to light mode (`data-theme="light"` on `<html>`, `color-scheme: light`); dark tokens stay in `design/tokens.css` for later. | User request: the demo should look the same on every device. | – |
 | D34 | 2026-12-09 | Chat assistant in three modes: client intake by chat (`/ask`, ends in the same brief review as the form), client general legal information (`data/faq.json`), and a lawyer assistant over the lawyer's own data (`/app/assistant`). Replies are **scripted** (keyword rules in the browser, `lib/chat/`), labelled "Scripted, not AI", and nothing typed leaves the browser. The engine sits behind a `ChatEngine` interface so a server-side Claude engine can replace it (docs/chat.md). Questions asking what to do in the person's own case get no answer, only a route to a lawyer (C5). Text that suggests danger now shows the 911 hotline first. | User asked for a chatbot (all three modes, scripted and Claude-ready). Static export, no AI provider yet (M7), and no client data may go to one before the Data Privacy position is settled (D15). | M7 resolved: build the Claude engine per docs/chat.md |
 | D35 | 2026-12-09 | Chat lives on its own pages with nav items ("Ask", "Assistant"), not a floating launcher. Entry links on Home and on the Describe story step. | A floating button would sit on the map page controls and cover what it explains (house rule). Phones get the chat as the whole view. | Pilot feedback |
+| D36 | 2026-12-09 | **ULAS model corrected (grill H1–H3).** Personal minimum depends on how the lawyer renders hours: 30 h outside a registered organization (the 50% fund cap leaves 30 h that must be service), 24 h if they gave 24 h in the first 12 months (early-completion incentive, fund cap 60%), 15 h inside a registered organization. The lawyer picks the mode on `/app/ulas`; the sample lawyer is solo. The tracker shows the report due date (31 Jan 2028) and the fine at stake (PHP 1,000–1,500 per hour short). Hours are "logged", never "credited"; every surface says the ULAS Board decides. Supersedes D19's "conflict" framing: the SC FAQ (via summary) gives 50% for individuals. | The old tracker told the solo sample lawyer "minimum met" at 22 h, which the SC FAQ contradicts. Advisory 7 warns about representations on accreditable activities. | M5 resolved at source |
+| D37 | 2026-12-09 | **PROPOSED, owner to confirm: the tracker exports to the SC ULAS Portal; it does not replace it** (CLAUDE.md constraint (d)). `/app/ulas` shows the Portal's reported status (Phase 1 registration live 3 Mar 2026; Phase 2 hour logging not seen live) and a CSV with one row per activity for copying into the Portal. APPogado files nothing with the Court. The CLAUDE.md checkbox (d) stays unticked until the owner confirms. | Judges will ask "why not just use the SC portal?". The answer: the Portal is where you report; APPogado is where the hours come from (briefs, bookings) and where evidence is kept during the year. | Owner confirms, or the Portal publishes an import format (then match it) |
+| D38 | 2026-12-09 | Verification wording says what was checked: "Roll number checked on {date}"; the `?` definition says the Law List confirms admission, not good standing. `/for-lawyers` says the listing is "designed to follow" the CPRA rules and that a lawyer has not reviewed it. | The SC Law List proves admission only; a legal conclusion before gate (a) is a claim the team cannot back. | Gate (a) and (c) resolved |
 
 ## Open items
 
@@ -47,7 +50,7 @@ Newest last. Each entry: date, decision, reason, what would reverse it.
 | M2 | Upload Proposal V6 (.docx) | Project owner | Open |
 | M3 | Upload current UI screenshots (`APPogado_UI_current`) | Project owner | Open |
 | M4 | Lawyer review of `compliance-rules.md` | Team | Not started |
-| M5 | ULAS rules confirmed against A.M. No. 22-11-01-SC | Team + lawyer | Secondary sources only, conflicts open |
+| M5 | ULAS rules confirmed against A.M. No. 22-11-01-SC | Team + lawyer | SC FAQ figures found via search summaries (D36); not read at source |
 | M6 | Lawyer verification source | Team | SC Law List exists (public, manual); no bulk/API access found |
 | M7 | AI provider + Data Privacy Act position on sending client data | Team | Open |
 | M8 | Jurisprudence corpus source and terms | Team | Out of prototype scope |
@@ -56,7 +59,7 @@ Newest last. Each entry: date, decision, reason, what would reverse it.
 | M11 | Neutral ordering rule (final) | Team + lawyer | Default in D9 |
 | M12 | Payment model for paid consultations | Team + lawyer | Default in D10 |
 | M13 | Interview a real QC solo practitioner and a first-time client | Team | Open |
-| M14 | SC ULAS Portal: launch date, whether it accepts imports | Team | Open, blocking (D8) |
+| M14 | SC ULAS Portal: launch date, whether it accepts imports | Team | Phase 1 reported live 3 Mar 2026; Phase 2 and import format unknown. Proposed answer in D37 |
 | M15 | Production map tiles to replace OSM public tiles (D23) | Team | Open, needed before pilot |
 | M16 | Real office locations: lawyer-pinned at sign-up, checked in verification (D24) | Team | Open, needed before pilot |
 | M17 | QC boundary and barangay list source and licence (D24) | Team | Open, needed before pilot |

@@ -3,11 +3,11 @@
 import { fmtDate, fmtNum } from "../demo";
 import { firm } from "../data";
 import { PRACTICE } from "../practice";
-import { firmSummary, summarize } from "../ulas";
+import { firmSummary, personalLine, summarize, type UlasMode } from "../ulas";
 import type { Booking, Brief, HourEntry } from "../types";
 import type { BotMessage, ChatEngine, ChatInput, Chip, Reply } from "./types";
 
-export type LawyerCtx = { briefs: Brief[]; hours: HourEntry[]; bookings: Booking[]; today: Date };
+export type LawyerCtx = { briefs: Brief[]; hours: HourEntry[]; bookings: Booking[]; today: Date; ulasMode?: UlasMode };
 export type LawyerState = Record<string, never>;
 type Intent = "ulas" | "briefs" | "next" | "firm" | "report" | "help";
 
@@ -34,11 +34,10 @@ export function intentOf(text: string): Intent {
 export function answer(intent: Intent, ctx: LawyerCtx): BotMessage {
   switch (intent) {
     case "ulas": {
-      const s = summarize(ctx.hours, ctx.today);
-      const personal = s.personalMet ? `Your ${s.personalMinimum}-hour personal minimum is met.` : `Your ${s.personalMinimum}-hour personal minimum is not met yet.`;
+      const s = summarize(ctx.hours, ctx.today, { mode: ctx.ulasMode });
       return {
-        text: `${fmtNum(s.credited)} of ${s.required} ULAS hours, ${s.daysLeft} days left. ${personal} ${s.remaining > 0 ? `At ${fmtNum(s.hoursPerMonthNeeded)} hours a month you finish by ${fmtDate(s.periodEnd)}.` : "You have met the period requirement."}`,
-        card: { kind: "rows", rows: [["Rendered", `${fmtNum(s.rendered)} h`], ["Still needed", `${fmtNum(s.remaining)} h`], ["Period", `${fmtDate(s.periodStart)} to ${fmtDate(s.periodEnd)}`]] },
+        text: `${fmtNum(s.logged)} of ${s.required} ULAS hours logged, ${s.daysLeft} days left. ${personalLine(s)} ${s.remaining > 0 ? `At ${fmtNum(s.hoursPerMonthNeeded)} hours a month you finish by ${fmtDate(s.periodEnd)}.` : "You have logged the full requirement."} The ULAS Board decides which hours count.`,
+        card: { kind: "rows", rows: [["Service logged", `${fmtNum(s.rendered)} h`], ["Still needed", `${fmtNum(s.remaining)} h`], ["Your own service still needed", `${fmtNum(s.personalRemaining)} h`], ["Report due", fmtDate(s.reportDue)]] },
         links: [{ href: "/app/ulas/", label: "Open ULAS hours" }],
       };
     }
@@ -70,7 +69,7 @@ export function answer(intent: Intent, ctx: LawyerCtx): BotMessage {
       const f = firmSummary(firm.members);
       const names = f.behind.map((m) => `${m.name} (${m.serviceHours} h)`).join(", ");
       return {
-        text: `${f.rendered} of ${f.required} pooled hours. ${f.behind.length} of ${f.covered} lawyers are behind on the personal minimum${names ? `: ${names}` : ""}.`,
+        text: `${f.rendered} of ${f.required} pooled hours. ${f.behind.length} of ${f.covered} lawyers are behind on the 15-hour personal minimum${names ? `: ${names}` : ""}.`,
         links: [{ href: "/app/firm/", label: "Open firm view" }],
       };
     }

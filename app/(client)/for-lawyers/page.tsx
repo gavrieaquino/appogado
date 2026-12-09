@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { lawyers, sampleBriefs, sampleHours } from "@/lib/data";
-import { summarize } from "@/lib/ulas";
+import { personalLine, summarize } from "@/lib/ulas";
 import { demoToday, fmtNum, peso } from "@/lib/demo";
 import { account } from "@/lib/data";
 import BriefCard from "@/components/BriefCard";
@@ -30,7 +30,7 @@ export default function Page() {
         <div>
           <p className={s.n}>1 · Get discovered</p>
           <h2 className={s.h2}>A listing that is the same for everyone</h2>
-          <p className="muted">Clients filter by kind of matter, city, language and years of practice. Every card shows the same verified facts, in alphabetical order. Nobody can pay to be listed higher, so your listing stays within the CPRA rules on advertising.</p>
+          <p className="muted">Clients filter by kind of matter, city, language and years of practice. Every card shows the same checked facts, in the same order for everyone: kind of matter, then distance, then name. Nobody can pay to be listed higher. The listing is designed to follow the CPRA rules on lawyer advertising; a lawyer has not reviewed it yet.</p>
         </div>
         <div className={s.preview}><LawyerCard lawyer={card} lang="en" /></div>
       </section>
@@ -48,11 +48,11 @@ export default function Page() {
         <div>
           <p className={s.n}>3 · Stay ULAS-compliant</p>
           <h2 className={s.h2}>Your 60 hours, counted as you go</h2>
-          <p className="muted">Pro bono matters log their hours when you close each appointment. You see your personal minimum, the days left, and a report ready to print. Firms see the pool and who is behind. Partner legal aid clinics can route vetted pro bono matters to you.</p>
+          <p className="muted">Pro bono matters log their hours when you close each appointment. You see your personal minimum, the days left, and a report ready to print or copy into the Supreme Court&rsquo;s ULAS Portal. Firms see the pool and who is behind. Partner legal aid clinics can route vetted pro bono matters to you.</p>
         </div>
         <div className={`${s.preview} ${s.ulas}`}>
-          <p className={s.ulasLine}>{fmtNum(sum.credited)} of {sum.required} hours. {sum.personalMinimum}-hour personal minimum met. {sum.daysLeft} days left.</p>
-          <div className={s.bar}><span style={{ width: `${(sum.credited / sum.required) * 100}%` }} /></div>
+          <p className={s.ulasLine}>{fmtNum(sum.logged)} of {sum.required} hours logged. {personalLine(sum)} {sum.daysLeft} days left.</p>
+          <div className={s.bar}><span style={{ width: `${(sum.logged / sum.required) * 100}%` }} /></div>
           <p className="hint">Sample lawyer. ULAS rules in this prototype are not yet confirmed by a lawyer.</p>
         </div>
       </section>
