@@ -9,36 +9,243 @@
     "testSessions": 0,
     "lawyerLOIs": 0,
     "partnerLetters": 0,
-    "targets": { "lawyerInterviews": 20, "clientInterviews": 20, "lawyerLOIs": 8, "partnerLetters": 2 }
+    "targets": {
+      "lawyerInterviews": 20,
+      "clientInterviews": 20,
+      "lawyerLOIs": 8,
+      "partnerLetters": 2
+    }
   },
   "assumptions": [
-    { "id": "A1", "text": "Quezon City solo lawyers find logging and proving ULAS hours a current pain.", "type": "desirability", "importance": "high", "evidence": "indirect", "evidenceNote": "The obligation and the fines exist (SC FAQ). No interviews yet.", "order": 1 },
-    { "id": "A2", "text": "Lawyers will keep their own log now rather than wait for Portal Phase 2.", "type": "desirability", "importance": "high", "evidence": "indirect", "evidenceNote": "ULAS Advisory 1 s. 2025 tells lawyers to record hours from 1 Jan 2025.", "order": 1 },
-    { "id": "A3", "text": "A lawyer can decide on a matter from a one-page brief.", "type": "desirability", "importance": "high", "evidence": "none", "evidenceNote": "No test yet.", "order": 1 },
-    { "id": "A4", "text": "First-time clients can finish the describe-once intake in Filipino or English and understand the consent screen.", "type": "desirability", "importance": "high", "evidence": "indirect", "evidenceNote": "Illinois Get Legal Help loses about half its users before screening (ABA).", "order": 1 },
-    { "id": "A5", "text": "Clients reach APPogado through partners: clinics, barangays, social media.", "type": "desirability", "importance": "high", "evidence": "indirect", "evidenceNote": "GOJUST: most people did not seek guidance; social media is an emerging source.", "order": 2 },
-    { "id": "A6", "text": "Lawyers can be checked by hand against the SC Law List in minutes.", "type": "feasibility", "importance": "medium", "evidence": "indirect", "evidenceNote": "The Law List shows name, admission date and roll number only.", "order": 2 },
-    { "id": "A7", "text": "A flat subscription and identical directory entries pass a lawyer's CPRA review.", "type": "feasibility", "importance": "high", "evidence": "indirect", "evidenceNote": "CPRA Secs. 17, 43 and 44 text; US ethics opinions on Avvo.", "order": 2 },
-    { "id": "A8", "text": "The export fields match what Portal Phase 2 will ask for.", "type": "feasibility", "importance": "medium", "evidence": "none", "evidenceNote": "No import format or API has been published.", "order": 4 },
-    { "id": "A9", "text": "Lawyers will pay PHP 750 to 1,099 a month, flat.", "type": "viability", "importance": "high", "evidence": "none", "evidenceNote": "No Philippine price evidence yet.", "order": 3 },
-    { "id": "A10", "text": "A QC law clinic or the IBP QC chapter will act as a design or referral partner.", "type": "viability", "importance": "medium", "evidence": "indirect", "evidenceNote": "Precedents: DOJ and law school agreements; DLSU and IBP Makati referral agreement.", "order": 3 }
+    {
+      "id": "A1",
+      "text": "Quezon City solo lawyers find logging and proving ULAS hours a current pain.",
+      "type": "desirability",
+      "importance": "high",
+      "evidence": "indirect",
+      "evidenceNote": "The obligation and the fines exist (SC FAQ). No interviews yet.",
+      "order": 1
+    },
+    {
+      "id": "A2",
+      "text": "Lawyers will keep their own log now rather than wait for Portal Phase 2.",
+      "type": "desirability",
+      "importance": "high",
+      "evidence": "indirect",
+      "evidenceNote": "ULAS Advisory 1 s. 2025 tells lawyers to record hours from 1 Jan 2025.",
+      "order": 1
+    },
+    {
+      "id": "A3",
+      "text": "A lawyer can decide on a matter from a one-page brief.",
+      "type": "desirability",
+      "importance": "high",
+      "evidence": "none",
+      "evidenceNote": "No test yet.",
+      "order": 1
+    },
+    {
+      "id": "A4",
+      "text": "First-time clients can finish the describe-once intake in Filipino or English and understand the consent screen.",
+      "type": "desirability",
+      "importance": "high",
+      "evidence": "indirect",
+      "evidenceNote": "Illinois Get Legal Help loses about half its users before screening (ABA).",
+      "order": 1
+    },
+    {
+      "id": "A5",
+      "text": "Clients reach APPogado through partners: clinics, barangays, social media.",
+      "type": "desirability",
+      "importance": "high",
+      "evidence": "indirect",
+      "evidenceNote": "GOJUST: most people did not seek guidance; social media is an emerging source.",
+      "order": 2
+    },
+    {
+      "id": "A6",
+      "text": "Lawyers can be checked by hand against the SC Law List in minutes.",
+      "type": "feasibility",
+      "importance": "medium",
+      "evidence": "indirect",
+      "evidenceNote": "The Law List shows name, admission date and roll number only.",
+      "order": 2
+    },
+    {
+      "id": "A7",
+      "text": "A flat subscription and identical directory entries pass a lawyer's CPRA review.",
+      "type": "feasibility",
+      "importance": "high",
+      "evidence": "indirect",
+      "evidenceNote": "CPRA Secs. 17, 43 and 44 text; US ethics opinions on Avvo.",
+      "order": 2
+    },
+    {
+      "id": "A8",
+      "text": "The export fields match what Portal Phase 2 will ask for.",
+      "type": "feasibility",
+      "importance": "medium",
+      "evidence": "none",
+      "evidenceNote": "No import format or API has been published.",
+      "order": 4
+    },
+    {
+      "id": "A9",
+      "text": "Lawyers will pay PHP 750 to 1,099 a month, flat.",
+      "type": "viability",
+      "importance": "high",
+      "evidence": "none",
+      "evidenceNote": "No Philippine price evidence yet.",
+      "order": 3
+    },
+    {
+      "id": "A10",
+      "text": "A QC law clinic or the IBP QC chapter will act as a design or referral partner.",
+      "type": "viability",
+      "importance": "medium",
+      "evidence": "indirect",
+      "evidenceNote": "Precedents: DOJ and law school agreements; DLSU and IBP Makati referral agreement.",
+      "order": 3
+    }
   ],
   "experiments": [
-    { "id": "E1", "tests": ["A1", "A2"], "method": "Problem interviews about past behaviour with 15 to 20 QC solo or small-firm lawyers (\"How did you record your last pro bono matter?\").", "measure": "Share who describe a specific, current tracking or proof problem; share with no complete record since 1 Jan 2025.", "pass": "At least 60% describe a specific pain, and at least half lack a complete record.", "ifFail": "Below 30%: shift the lawyer value to the brief inbox and drop the tracker (also settles decision D37).", "tool": "docs/validation/interview-lawyer.md", "status": "planned", "testCardFiled": "2026-12-09", "result": null },
-    { "id": "E2", "tests": ["A3"], "method": "Brief-decision test: 8 to 10 lawyers, 5 sample briefs each, one with a planted conflict. Run in test-session mode.", "measure": "Briefs judged decidable from the page; median time; what is missing; planted conflict caught.", "pass": "At least 70% decidable; median 3 minutes or less; conflict caught by at least 8 of 10.", "ifFail": "Redesign the brief fields from the 'what is missing' answers, then re-test.", "tool": "/admin/test/ (lawyer session)", "status": "planned", "testCardFiled": "2026-12-09", "result": null },
-    { "id": "E3", "tests": ["A4"], "method": "Intake usability: 15 to 20 QC residents who have never hired a lawyer, half in Filipino, acting out scenario cards in test-session mode.", "measure": "Completion from start to brief sent; time; whether they can explain the consent screen in their own words.", "pass": "At least 80% complete; at least 80% explain consent correctly.", "ifFail": "Shorten the flow, add save-progress, rewrite the consent copy.", "tool": "/admin/test/ (client session)", "status": "planned", "testCardFiled": "2026-12-09", "result": null },
-    { "id": "E4", "tests": ["A5"], "method": "Same participants as E3: \"Last time you had a problem, where did you go first?\"", "measure": "Most-named channels.", "pass": "One channel named by at least 40%.", "ifFail": "Choose partners from what people actually do.", "tool": "docs/validation/interview-client.md", "status": "planned", "testCardFiled": "2026-12-09", "result": null },
-    { "id": "E5", "tests": ["A6"], "method": "Hand-check 20 roll numbers of consenting lawyers against the SC Law List, records kept outside the prototype.", "measure": "Found rate; minutes per lawyer.", "pass": "At least 90% found; 5 minutes each or less.", "ifFail": "Require an OBC Certificate of Good Standing at sign-up during the pilot.", "tool": "Paper log", "status": "planned", "testCardFiled": "2026-12-09", "result": null },
-    { "id": "E6", "tests": ["A7"], "method": "Review of docs/compliance-rules.md and the revenue model by a Philippine lawyer.", "measure": "Blocking findings.", "pass": "None.", "ifFail": "Change the model before the pitch. This is gate (a).", "tool": "docs/compliance-rules.md", "status": "planned", "testCardFiled": "2026-12-09", "result": null },
-    { "id": "E7", "tests": ["A9"], "method": "Letter of intent at a stated price (PHP 750 and PHP 1,099), asked only of lawyers who showed the pain in E1.", "measure": "Signed LOIs; price named.", "pass": "At least 8 signed, or at least 40% of those asked.", "ifFail": "Fewer than 3: test a lower price, firm-paid seats, or a fund-offset calculator as the paid hook.", "tool": "docs/validation/loi-lawyer.md", "status": "planned", "testCardFiled": "2026-12-09", "result": null },
-    { "id": "E8", "tests": ["A10"], "method": "Ask four partners (a QC law school clinic, IBP QC, a barangay, a legal aid NGO) for a non-binding letter of support.", "measure": "Letters signed.", "pass": "At least 1, ideally 2.", "ifFail": "Fall back to individual law faculty or alumni lawyers as advisers.", "tool": "docs/validation/letter-partner.md", "status": "planned", "testCardFiled": "2026-12-09", "result": null },
-    { "id": "E9", "tests": ["A8"], "method": "Once Portal Phase 2 opens: map the export to its fields.", "measure": "Required fields that match.", "pass": "100% of required fields.", "ifFail": "Rework the export within the 60-working-day window.", "tool": "/app/ulas/ (Download for the Portal)", "status": "waiting", "testCardFiled": "2026-12-09", "result": null }
+    {
+      "id": "E1",
+      "tests": [
+        "A1",
+        "A2"
+      ],
+      "method": "Problem interviews about past behaviour with 15 to 20 QC solo or small-firm lawyers (\"How did you record your last pro bono matter?\").",
+      "measure": "Share who describe a specific, current tracking or proof problem; share with no complete record since 1 Jan 2025.",
+      "pass": "At least 60% describe a specific pain, and at least half lack a complete record.",
+      "ifFail": "Below 30%: shift the lawyer value to the brief inbox and drop the tracker (also settles decision D37).",
+      "tool": "docs/validation/interview-lawyer.md",
+      "status": "planned",
+      "testCardFiled": "2026-12-09",
+      "result": null
+    },
+    {
+      "id": "E2",
+      "tests": [
+        "A3"
+      ],
+      "method": "Brief-decision test: 8 to 10 lawyers, the 4 new sample briefs each (b01 to b04), one with a planted conflict (b03). Run in test-session mode.",
+      "measure": "Briefs judged decidable from the page; median time; what is missing; planted conflict caught.",
+      "pass": "At least 70% decidable; median 3 minutes or less; conflict caught by at least 8 of 10.",
+      "ifFail": "Redesign the brief fields from the 'what is missing' answers, then re-test.",
+      "tool": "/admin/test/ (lawyer session)",
+      "status": "planned",
+      "testCardFiled": "2026-12-09",
+      "result": null
+    },
+    {
+      "id": "E3",
+      "tests": [
+        "A4"
+      ],
+      "method": "Intake usability: 15 to 20 QC residents who have never hired a lawyer, half in Filipino, acting out scenario cards in test-session mode.",
+      "measure": "Completion from start to brief sent; time; whether they can explain the consent screen in their own words.",
+      "pass": "At least 80% complete; at least 80% explain consent correctly.",
+      "ifFail": "Shorten the flow, add save-progress, rewrite the consent copy.",
+      "tool": "/admin/test/ (client session)",
+      "status": "planned",
+      "testCardFiled": "2026-12-09",
+      "result": null
+    },
+    {
+      "id": "E4",
+      "tests": [
+        "A5"
+      ],
+      "method": "Same participants as E3: \"Last time you had a problem, where did you go first?\"",
+      "measure": "Most-named channels.",
+      "pass": "One channel named by at least 40%.",
+      "ifFail": "Choose partners from what people actually do.",
+      "tool": "docs/validation/interview-client.md",
+      "status": "planned",
+      "testCardFiled": "2026-12-09",
+      "result": null
+    },
+    {
+      "id": "E5",
+      "tests": [
+        "A6"
+      ],
+      "method": "Hand-check 20 roll numbers of consenting lawyers against the SC Law List, records kept outside the prototype.",
+      "measure": "Found rate; minutes per lawyer.",
+      "pass": "At least 90% found; 5 minutes each or less.",
+      "ifFail": "Require an OBC Certificate of Good Standing at sign-up during the pilot.",
+      "tool": "Paper log",
+      "status": "planned",
+      "testCardFiled": "2026-12-09",
+      "result": null
+    },
+    {
+      "id": "E6",
+      "tests": [
+        "A7"
+      ],
+      "method": "Review of docs/compliance-rules.md and the revenue model by a Philippine lawyer.",
+      "measure": "Blocking findings.",
+      "pass": "None.",
+      "ifFail": "Change the model before the pitch. This is gate (a).",
+      "tool": "docs/compliance-rules.md",
+      "status": "planned",
+      "testCardFiled": "2026-12-09",
+      "result": null
+    },
+    {
+      "id": "E7",
+      "tests": [
+        "A9"
+      ],
+      "method": "Letter of intent at a stated price (PHP 750 and PHP 1,099), asked only of lawyers who showed the pain in E1.",
+      "measure": "Signed LOIs; price named.",
+      "pass": "At least 8 signed, or at least 40% of those asked.",
+      "ifFail": "Fewer than 3: test a lower price, firm-paid seats, or a fund-offset calculator as the paid hook.",
+      "tool": "docs/validation/loi-lawyer.md",
+      "status": "planned",
+      "testCardFiled": "2026-12-09",
+      "result": null
+    },
+    {
+      "id": "E8",
+      "tests": [
+        "A10"
+      ],
+      "method": "Ask four partners (a QC law school clinic, IBP QC, a barangay, a legal aid NGO) for a non-binding letter of support.",
+      "measure": "Letters signed.",
+      "pass": "At least 1, ideally 2.",
+      "ifFail": "Fall back to individual law faculty or alumni lawyers as advisers.",
+      "tool": "docs/validation/letter-partner.md",
+      "status": "planned",
+      "testCardFiled": "2026-12-09",
+      "result": null
+    },
+    {
+      "id": "E9",
+      "tests": [
+        "A8"
+      ],
+      "method": "Once Portal Phase 2 opens: map the export to its fields.",
+      "measure": "Required fields that match.",
+      "pass": "100% of required fields.",
+      "ifFail": "Rework the export within the 60-working-day window.",
+      "tool": "/app/ulas/ (Download for the Portal)",
+      "status": "waiting",
+      "testCardFiled": "2026-12-09",
+      "result": null
+    }
   ],
   "learningCards": [
     {
       "id": "L1",
       "date": "2026-12-09",
-      "tests": ["A1", "A2", "A8"],
+      "tests": [
+        "A1",
+        "A2",
+        "A8"
+      ],
       "kind": "Desk research (no participants)",
       "observed": "The SC ULAS FAQ and Advisories (read through search summaries) say: a solo lawyer must give 30 hours personally, not 15; 24 hours in the first year earns a 60% fund cap; the report is due 31 Jan 2028; fines are PHP 1,000 to 1,500 per hour short; Portal Phase 1 is live, Phase 2 (hour logging) is not; only actual pro bono service counts.",
       "learned": "The tracker told the sample solo lawyer the minimum was met when it was not. The official Portal will be where hours are reported, so APPogado's job is to collect hours and evidence during the year and export them.",

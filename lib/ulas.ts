@@ -180,6 +180,6 @@ export function portalRows(entries: HourEntry[], s: UlasSummary, lawyer: { name:
     ["Lawyer", lawyer.name, "Roll no.", lawyer.rollNo, "Period", `${s.periodStart} to ${s.periodEnd}`],
     [],
     ["Date of service", "Activity or matter", "Hours", "APPogado reference", "Evidence to keep"],
-    ...inPeriod.map((e) => [e.date, e.matter, e.hours, e.briefId ?? e.id, e.briefId ? "Brief, engagement letter, notes" : "Attendance sheet or certificate from the organizer"]),
+    ...inPeriod.map((e) => [e.date, e.matter, e.hours, e.briefId ?? e.id, e.briefId ? "Proof the client qualifies; brief, engagement letter, notes" : "Attendance sheet or certificate from the organizer"]),
   ];
 }

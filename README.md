@@ -8,7 +8,7 @@ covers three things behind one login:
 
 1. **Get discovered.** A directory of verified lawyers with identical cards and neutral ordering.
 2. **Triage fast.** A client's account of their problem becomes a one-page brief.
-3. **Stay ULAS-compliant.** Pro bono hours under the Rules on Unified Legal Aid Service are tracked and reported.
+3. **Keep the ULAS record.** Pro bono hours under the Rules on Unified Legal Aid Service are logged during the period and exported for the Supreme Court's ULAS Portal, which is where compliance is reported.
 
 ## What this prototype demonstrates
 
@@ -24,6 +24,8 @@ Try it end to end in one browser:
 **Near you (Quezon City pilot):** `/find` is a map page. Tap "Use my location" or choose a QC barangay; the answer card gives the distance to the nearest office with a lawyer for your kind of matter, the office list and the gold numbers on the map run in distance order, and each office opens to its lawyers. On phones the answer card is the peek of a bottom sheet. Your location stays on the device.
 
 The UI follows `.claude/skills/gis-ui-kit`, distilled from LAMBAT.
+
+**Evidence and test sessions (for the UPSIA application):** `/evidence` shows the assumptions map, the experiment sequence with pass marks fixed in advance, and the Learning Cards, with honest zero counts until tests run. `/admin/test` runs moderated test sessions: a participant code and a fictional scenario card, a bar with the card on every page, a brief-decision test for lawyers, and a CSV of steps and times. The log never stores typed text. The application pack is in `docs/` (`pitch.md`, `market.md`, `judge-qa.md`, `wfp.md`, `ip.md`, `validation/`), and `docs/grill.md` lists every hole found and how it was closed.
 
 Also: the firm view (`/app/firm`), account and seats (`/app/account`), the lawyer landing page (`/for-lawyers`) and a lawyer verification mock (`/admin/verification`). "Reset demo" in the footer clears everything.
 

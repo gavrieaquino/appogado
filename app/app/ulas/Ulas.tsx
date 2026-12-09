@@ -40,7 +40,7 @@ export default function Ulas() {
         {fmtNum(sum.logged)} of {sum.required} hours logged. {personalLine(sum)} {sum.daysLeft} days left.
       </Answer>
       <Honest>
-        <p>Based on <Term def="Rules on Unified Legal Aid Service: Supreme Court rules that require most lawyers to give 60 hours of free legal aid every 36 months.">ULAS</Term> rules read from the Supreme Court FAQ and news reports through search summaries. A lawyer has not confirmed them. These are hours you logged; the ULAS Board decides which ones count. <a href="#how">See how we count</a>.</p>
+        <p>Based on <Term def="Rules on Unified Legal Aid Service: Supreme Court rules that require most lawyers to give 60 hours of free legal aid every 36 months.">ULAS</Term> rules read from the Supreme Court FAQ and news reports through search summaries. A lawyer has not confirmed them. These are hours you logged; the ULAS Board decides which ones count. Hours qualify only for actual legal aid to a qualified beneficiary (Advisory 7); keep the proof. <a href="#how">See how we count</a>.</p>
       </Honest>
 
       <fieldset className={s.mode}>
@@ -98,7 +98,7 @@ export default function Ulas() {
                 ? `Earned. Your personal minimum is ${sum.incentive.hours} hours and up to ${sum.fundCapHours} hours may be paid.`
                 : sum.incentive.open
                   ? `${fmtNum(sum.incentive.hours - sum.incentive.renderedBy)} hours to go. Earning it lowers your personal minimum to ${sum.incentive.hours} hours.`
-                  : `Missed: ${fmtNum(sum.incentive.renderedBy)} hours by then. Your personal minimum stays ${sum.personalMinimum} hours.`}</span></li>
+                  : `Probably missed: ${fmtNum(sum.incentive.renderedBy)} hours by then, so we use the ${sum.personalMinimum}-hour minimum. ULAS Advisory 5 (2026) extends the deadline to claim the incentive in the first period; whether later hours count toward it is unconfirmed.`}</span></li>
             )}
             <li data-done={(sum.personalMet && sum.personalMinimum > 0) || undefined}><strong>{sum.personalMinimum}-hour personal minimum</strong><span>{sum.personalMet ? `Met on ${fmtDate(sum.personalMetOn ?? sum.periodStart)}` : `Not met. These hours cannot come from ${sum.mode === "org" ? "your organization's pool" : "anyone else"} or a fund payment (minimum ${minimumBasis(sum)}).`}</span></li>
             <li data-done={sum.remaining === 0 || undefined}><strong>All 60 hours</strong><span>{sum.remaining === 0 ? "Complete" : `${fmtNum(sum.remaining)} hours to go`}</span></li>
@@ -140,7 +140,7 @@ export default function Ulas() {
         <p className="small">The Supreme Court runs the official ULAS Portal. That is where compliance is reported; APPogado files nothing with the Court. What has been reported so far, not yet checked at the source:</p>
         <ul className={`small ${s.portal}`}>
           <li><strong>Phase 1, registration:</strong> reported live since 3 March 2026.</li>
-          <li><strong>Phase 2, hour logging and reports:</strong> not seen live as of {fmtDate(DEMO_TODAY)}. ULAS Advisory 5 (reported) gives 60 working days after it opens to enter the first period&rsquo;s hours.</li>
+          <li><strong>Phase 2, hour logging and reports:</strong> not seen live when this was last checked (9 Dec 2026, a real date, not the demo date). ULAS Advisory 5 (reported) gives 60 working days after it opens to enter the first period&rsquo;s hours.</li>
         </ul>
         <p className="small">What APPogado does meanwhile: keeps your log and evidence notes as you go, so the Portal entry is a copy job, not a search through old files. The download below has one row per activity, ready to copy.</p>
         <button className="btn" onClick={() => downloadCsv(`ulas-portal-${DEMO_TODAY}.csv`, portalRows(hours, sum, { name: fullName(me), rollNo: me.rollNo }))}>Download for the Portal (CSV)</button>

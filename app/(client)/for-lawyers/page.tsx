@@ -18,7 +18,7 @@ export default function Page() {
     <div className="page-in" lang="en">
       <section className={s.hero}>
         <p className={s.kicker}>For lawyers and law firms in the Philippines</p>
-        <h1 className={s.title}>Get discovered by the right clients, triage every matter in a minute, and stay ULAS-compliant.</h1>
+        <h1 className={s.title}>Get discovered by the right clients, triage every matter in a minute, and keep your ULAS record ready for the Supreme Court&rsquo;s portal.</h1>
         <p className={s.lead}>One subscription covers a verified directory listing, one-page case briefs from clients, and tracking for your 60 pro bono hours. Clients never pay. APPogado never takes a share of your fees.</p>
         <div className="btn-row">
           <Link className="btn btn-primary" href="/app/inbox/">Open the lawyer demo</Link>
@@ -46,7 +46,7 @@ export default function Page() {
 
       <section className={`${s.job} reveal`}>
         <div>
-          <p className={s.n}>3 · Stay ULAS-compliant</p>
+          <p className={s.n}>3 · Keep your ULAS record</p>
           <h2 className={s.h2}>Your 60 hours, counted as you go</h2>
           <p className="muted">Pro bono matters log their hours when you close each appointment. You see your personal minimum, the days left, and a report ready to print or copy into the Supreme Court&rsquo;s ULAS Portal. Firms see the pool and who is behind. Partner legal aid clinics can route vetted pro bono matters to you.</p>
         </div>

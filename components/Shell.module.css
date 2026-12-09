@@ -62,7 +62,8 @@
 .phoneLang { display: none; }
 .main { flex: 1; width: 100%; max-width: 1120px; padding: var(--s-5) var(--s-6) var(--s-6); }
 .main:focus { outline: none; }
-.mainFull { position: relative; flex: 1; min-height: 0; height: 100dvh; }
+.mainFull { position: relative; flex: 1; min-height: 0; }
+.app[data-full] .view { height: 100dvh; box-sizing: border-box; }
 .pageFoot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); padding: var(--s-3) var(--s-6) var(--s-5); font-size: var(--fs-sm); color: var(--muted); border-top: 1px solid var(--line); }
 
 @media (max-width: 767px) {
@@ -84,7 +85,7 @@
   .topline { padding: var(--s-3) var(--s-3) 0; }
   .phoneLang { display: block; }
   .main { padding: var(--s-4) var(--s-3) var(--s-5); }
-  .mainFull { height: calc(100dvh - var(--tab-h)); }
+  .mainFull { height: auto; }
   .pageFoot { padding: var(--s-3) var(--s-3) var(--s-4); }
 }
 @media (prefers-reduced-motion: reduce) { .ltr { animation: none; } .ind { transition: none; } }

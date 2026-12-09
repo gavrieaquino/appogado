@@ -32,7 +32,7 @@ export default function Page() {
         {run} of {experiments.length} experiments run. {assumptions.length} assumptions mapped, {learningCards.length} Learning {learningCards.length === 1 ? "Card" : "Cards"} so far.
       </Answer>
       <Honest>
-        <p>We have not tested APPogado with lawyers or clients yet. This page shows what we believe, which beliefs could sink the business, and the tests we will run, with pass marks written down before each test. It fills in as results arrive. Results are counted and anonymised; no participant data is shown or stored here.</p>
+        <p>We have not tested APPogado with lawyers or clients yet. This page shows what we believe, which beliefs could sink the business, and the tests we will run, with pass marks written down before each test. The pass marks were committed to the project&rsquo;s version history on {fmtDate(data.experiments[0].testCardFiled)}, so any later change to them is visible. It fills in as results arrive. Results are counted and anonymised; no participant data is shown or stored here.</p>
       </Honest>
 
       <div className={s.tallies}>

@@ -13,28 +13,62 @@ Sources for the findings: `reports/APPogado competition feature priorities.md` o
 
 ## Round 1 (2026-12-09)
 
-| # | Seat | Hole | Tag | Fix |
+| # | Seat | Hole | Tag | Status |
 |---|---|---|---|---|
-| H1 | Lawyer | The tracker tells every lawyer the personal minimum is 15 hours. Per the SC FAQ (31 May 2025, via summary), 15 h applies only to lawyers who pool hours in a registered organization; a solo must personally render 30 h (24 h with the early-completion incentive). The sample solo lawyer is told "minimum met" at 22 h, which is wrong. | repo | Lawyer setting `inRegisteredOrg`; solo minimum 30 h; fix answer lines on ULAS, Today, report, for-lawyers, chat; update tests |
-| H2 | Lawyer | Fund cap shown as a "conflict" with a 75% firm figure nobody could trace; the 60% early-completion incentive is not modelled; the compliance report due date (31 Jan 2028) and the fines (PHP 1,000–1,500 per hour short) are not shown. | repo | Update `ULAS_CONFIG` statuses and sources, model the incentive, show due date and stakes; rewrite `docs/ulas-rules.md` |
-| H3 | Lawyer | "Hours credited" sounds like an official ruling. ULAS Advisory 7 (2026) warns about representations on accreditable activities. | repo | "Logged" everywhere; "may qualify; the ULAS Board decides" |
-| H4 | Judge | "Why not just use the SC ULAS Portal?" has no answer in the product. Portal Phase 1 is live (3 Mar 2026); Phase 2 (hour logging, reports) is not seen live. Constraint (d) is still open. | repo + owner decision | Portal status panel and a portal-ready CSV export on `/app/ulas`; record the recommended decision (export to the portal) as **proposed**, for the owner to confirm |
-| H5 | Lawyer | `/for-lawyers` says the listing "stays within the CPRA rules", a legal conclusion before any lawyer review (gate a). | repo | "Designed to follow the CPRA rules on advertising. A lawyer has not reviewed this yet." |
-| H6 | Lawyer | "Verified on {date}" implies good standing. The SC Law List shows admission only (name, date, roll number). | repo | Say what was checked: "Roll number checked on {date}"; update the `?` definition |
-| H7 | Judge | 55 of 100 points need hypotheses and run experiments. The repo has no assumptions map, no Test Cards, no Learning Cards. | repo (plan) + field (running them) | `data/experiments.json` with A1–A10 and E1–E9, pass marks fixed in advance; the ULAS desk research as Learning Card L1 |
-| H8 | Judge | Nothing in the demo shows evidence. Judges click through screens built on personas (M13 open). | repo | `/evidence` page rendering the assumptions grid, the experiment sequence and the Learning Cards, with honest zero counts |
-| H9 | Judge | Client tests would need real people to type real problems, which the data gate forbids. | repo | Test-session mode: facilitator picks a scenario card; the intake and chat prefill from it; reset between participants |
-| H10 | Judge | No way to measure completion, time or drop-off in a test session. | repo | Step events (no typed text) stored on the test device, exportable as CSV |
-| H11 | Judge | The one-page brief (assumption A3) has no test instrument. | repo | In test mode, the lawyer brief screen asks "Could you decide from this? What is missing?" and times the decision |
-| H12 | Judge | Business model slide has no worked market sizing or unit economics; the 30% solo share is unsourced. | repo (doc) + field (replace the 30%) | `docs/market.md` with every input labelled as sourced, estimated or assumed |
-| H13 | Judge | No prepared answers to the predictable questions (LexMeet, SC portal, CPRA, Data Privacy Act, AI, PAO overlap, UP priority fit). | repo | `docs/judge-qa.md` |
-| H14 | Judge | Market Validation requires LOIs and partner agreements; the team has none and no templates. | field (signatures) + repo (templates) | `docs/validation/` with interview guides, consent note, lawyer LOI and partner letter templates, Test and Learning Card templates |
-| H15 | Judge | 6-month Work and Financial Plan is required and missing. | repo (draft) + field (amounts) | `docs/wfp.md` draft with activities, milestones and budget lines; peso amounts marked for the team |
-| H16 | Judge | Conditional IP Assignment needs a clear list of what the team owns and what is third-party. | repo | `docs/ip.md`: own code, vendored MIT skill, Leaflet (BSD-2), OSM tiles (ODbL, usage policy), fonts (OFL) |
-| H17 | Privacy | Test-session logging could become personal data if it captures typed text or identifiers. | repo | Log step names and timings only; no text, no IP, no names; say so on screen; a test proves no typed text is stored |
-| H18 | Lawyer | The chat's general answers, the advice refusal and the danger wording are unreviewed (M18). | field | Lawyer review. Repo already labels them on screen |
-| H19 | Judge | Every number in the research came from search summaries (sc.judiciary.gov.ph returned 403 here). | field | Verify at source before slides; table in the report |
-| H20 | Judge | Gates (a) CPRA review, (b) ULAS rules, (c) verification source, M13 interviews, mentor LOI, TTBDO endorsement. | field | Owner and team |
+| H1 | Lawyer | The tracker gave every lawyer a 15-hour personal minimum and told the solo sample lawyer "minimum met" at 22 h. 15 h applies only in a registered organization; a solo owes 30 h (24 h with the incentive). | repo | **Closed.** Solo / registered organization setting on `/app/ulas`; answer lines on ULAS, Today, report, for-lawyers and chat use `personalLine()`; tests. D36 |
+| H2 | Lawyer | Fund cap shown as a conflict; incentive, report due date and fines missing. | repo | **Closed.** `ULAS_CONFIG` traced to the SC FAQ and Advisories; incentive modelled; due date 31 Jan 2028 and fine range on screen; `docs/ulas-rules.md` rewritten |
+| H3 | Lawyer | "Hours credited" sounds like an official ruling (Advisory 7). | repo | **Closed.** "Logged" everywhere; "the ULAS Board decides"; banned by script (C12) |
+| H4 | Judge | No answer to "why not just use the SC ULAS Portal?"; constraint (d) open. | repo + owner | **Closed in repo.** Portal panel and portal CSV on `/app/ulas`. Decision D37 is **proposed**; CLAUDE.md (d) stays unticked until the owner confirms |
+| H5 | Lawyer | `/for-lawyers` stated a CPRA conclusion before any lawyer review. | repo | **Closed.** "Designed to follow ... a lawyer has not reviewed it yet"; banned by script (C14). D38 |
+| H6 | Lawyer | "Verified on {date}" implies good standing; the Law List shows admission only. | repo | **Closed.** "Roll number checked on {date}"; `?` definition says what it does not prove; banned by script (C13). D38 |
+| H7 | Judge | No assumptions map, Test Cards or Learning Cards. | repo + field | **Closed in repo.** `data/experiments.json` (A1–A10, E1–E9, L1). Running the tests is field work (F1) |
+| H8 | Judge | Nothing in the demo shows evidence. | repo | **Closed.** `/evidence`. D40 |
+| H9 | Judge | Client tests would need people to type real problems. | repo | **Closed.** Test sessions with fictional scenario cards (`/admin/test`, `data/scenarios.json`). Participants type the card in their own words, which also tests the intake. D39 |
+| H10 | Judge | No measure of completion, time or drop-off. | repo | **Closed.** Step log with CSV export and results against pass marks |
+| H11 | Judge | The one-page brief (A3) has no test instrument. | repo | **Closed.** Brief-decision test on the brief page in lawyer sessions; planted conflict on b03 |
+| H12 | Judge | No market sizing or unit economics; the 30% solo share is unsourced. | repo + field | **Closed in repo.** `docs/market.md`, every input labelled. Replacing the 30% is field work (F1) |
+| H13 | Judge | No prepared answers to predictable questions. | repo | **Closed.** `docs/judge-qa.md` |
+| H14 | Judge | No LOIs, partner letters or templates. | repo + field | **Closed in repo.** `docs/validation/`. Signatures are field work (F2) |
+| H15 | Judge | Work and Financial Plan missing. | repo + field | **Closed in repo.** `docs/wfp.md`. Peso amounts are the team's (F5) |
+| H16 | Judge | No list of what the team owns for the IP assignment. | repo + field | **Closed in repo.** `docs/ip.md`. LAMBAT ownership needs confirming (F6) |
+| H17 | Privacy | Test logging could capture typed text or identifiers. | repo | **Closed.** Log takes no strings; participant codes only; tests prove a typed story never reaches storage or the CSV |
+| H18 | Lawyer | Chat answers, advice refusal and danger wording unreviewed (M18). | field | Open: F3 |
+| H19 | Judge | Every number came from search summaries. | field | Open: F4 |
+| H20 | Judge | Gates (a)–(c), interviews, mentor LOI, TTBDO endorsement. | field | Open: F1–F5 |
 
-Order of work: H1–H6 (correctness, judges who know ULAS will catch them), then H7–H11 (the
-55 points), then H12–H17 (application pack), then grill again.
+## Round 2 (2026-12-09, after round 1 fixes)
+
+| # | Seat | Hole | Tag | Status |
+|---|---|---|---|---|
+| R2-1 | Judge | "Pass marks fixed in advance" had nothing to show it. | repo | **Closed.** `/evidence` says the pass marks are in the version history from 9 Dec 2026, so any change is visible |
+| R2-2 | Lawyer | The tracker said the incentive was "Missed", but Advisory 5 (2026) extends the first-period deadline to claim it. | repo | **Closed.** "Probably missed", with the Advisory 5 caveat |
+| R2-3 | Privacy | Ending a session left the participant's fictional story in the demo store for the next person. | repo | **Closed.** End session also resets the demo |
+| R2-4 | Judge | E2 said "5 sample briefs"; the inbox has 4 new ones. | repo | **Closed.** E2 names b01–b04 |
+| R2-5 | Lawyer | `/for-lawyers` promised to keep lawyers "ULAS-compliant". | repo | **Closed.** "Keep your ULAS record ready for the Supreme Court's portal"; banned by script (C12) |
+| R2-6 | Lawyer | Bookings and brief pages said pro bono hours "count toward your ULAS hours". | repo | **Closed.** "Go into your ULAS log ... the ULAS Board decides"; banned by script (C12) |
+| R2-7 | Lawyer | Any pro bono matter was treated as ULAS service; ULAS service must be for a qualified beneficiary. | repo + field | **Closed in repo.** `?` definition of qualified beneficiary on the brief page; ULAS page note; the Portal CSV lists "proof the client qualifies" as evidence to keep. The indigency test itself is unconfirmed (F4) |
+| R2-8 | Judge | The pitch deck is a required document and nothing prepared it. | repo | **Closed.** `docs/pitch.md`: 7 slides, assets, 90-second demo path |
+| R2-9 | Engineer | The test bar was hidden on the full-bleed map page, where clients choose a lawyer. | repo | **Closed.** Strip above the map; no page scroll at 1440 and 390 px (checked) |
+
+## Round 3 (2026-12-09, after round 2 fixes)
+
+| # | Seat | Hole | Tag | Status |
+|---|---|---|---|---|
+| R3-1 | Engineer | Nothing stopped the removed wording from coming back. | repo | **Closed.** Five new compliance-script rules (C12–C14), checked against old and new wording |
+| R3-2 | Engineer | README, checklist and lessons did not record the changes. | repo | **Closed.** README section; checklist C12–C15; three lessons |
+| R3-3 | Judge | The Portal status line used the demo date (25 Nov 2026) for a fact checked on 9 Dec 2026. | repo | **Closed.** States the real check date |
+
+Round 3 found no further repo holes from the four seats. **What remains is field work**:
+
+## Remaining holes: field only
+
+| # | What | Who | Blocks |
+|---|---|---|---|
+| F1 | Run E1–E5 (about 20 lawyer and 20 client sessions) and replace the assumed 30% solo share | Team | Execution (30) and hypotheses (25) scores; M13 |
+| F2 | Collect lawyer LOIs (target 8) and partner letters (target 1–2) | Team | Market Validation requirement |
+| F3 | Lawyer review of `docs/compliance-rules.md`, the revenue model (E6, gate a) and the chat wording (M18) | Team + lawyer | Real users; CPRA answers in the pitch |
+| F4 | Read the SC FAQ, Manual, Advisories 1/5/7 and the Rules at source; confirm the indigency test and the incentive deadline (gate b) | Team + lawyer | Every ULAS number on slides |
+| F5 | Proof of UP enrolment, mentor LOI, TTBDO endorsement, WFP peso amounts, signed Conditional IP Assignment | Team | Application completeness |
+| F6 | Confirm LAMBAT ownership or permission for the reused design patterns | Owner | IP assignment |
+| F7 | Owner confirms decision D37 (export to the Portal) and ticks constraint (d) in CLAUDE.md, or chooses otherwise | Owner | Constraint (d) |
+| F8 | Verification source (gate c): the hand-check timing (E5) and the Certificate of Good Standing step | Team | Real lawyer listings |

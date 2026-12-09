@@ -55,7 +55,7 @@ export default function BriefView() {
     <div className="stack">
       {brief.status === "accepted" && (
         <p className="small">{brief.acceptedAs === "probono"
-          ? "This matter now appears in Bookings to schedule. Hours you log when you close each appointment count toward your ULAS hours."
+          ? "This matter now appears in Bookings to schedule. Hours you log when you close each appointment go into your ULAS log. Keep proof that the client qualifies for legal aid; the ULAS Board decides which hours count."
           : "You agree the fee with the client, and they pay you directly. APPogado takes no share."}</p>
       )}
       <div className="btn-row">
@@ -81,7 +81,7 @@ export default function BriefView() {
       <div className={s.accept}>
         <button className="btn btn-primary" aria-disabled={conflict !== "none" || undefined} aria-describedby={conflict !== "none" ? "accept-lock" : undefined} onClick={() => tryAccept("paid")}>Accept as a paid matter</button>
         <button className="btn btn-primary" aria-disabled={conflict !== "none" || undefined} aria-describedby={conflict !== "none" ? "accept-lock" : undefined} onClick={() => tryAccept("probono")}>Accept as pro bono</button>
-        <p className="hint">Pro bono matters count toward your ULAS hours. For paid matters the client pays you directly.</p>
+        <p className="hint">Pro bono hours go into your ULAS log; they may qualify if the client is a <Term def="Under the ULAS Rules, a person who meets the legal aid eligibility test (indigency or another listed ground). APPogado does not check this; the lawyer does, and keeps the proof. The exact test is not yet confirmed here.">qualified beneficiary</Term>. For paid matters the client pays you directly.</p>
       </div>
 
       <div className="btn-row">

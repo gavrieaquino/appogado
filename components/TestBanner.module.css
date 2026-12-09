@@ -5,3 +5,6 @@
 .card p { margin: var(--s-1) 0 0; }
 .small { color: var(--muted); }
 .end { margin-left: auto; min-height: 44px; display: inline-flex; align-items: center; font-weight: 650; }
+/* Full-bleed map pages: a strip above the map, so it covers nothing. */
+.bar[data-edge] { margin: 0; border-radius: 0; border-width: 0 0 1px; padding-block: 2px; }
+.bar[data-edge] .card[open] { flex-basis: 100%; }

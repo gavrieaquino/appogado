@@ -16,6 +16,13 @@ const BANNED = [
   [/\bour (lawyers?|attorneys?)\b/i, "C6 lawyers are not employees"],
   [/\bpocket lawyer\b/i, "C6 implies the app practices law"],
   [/\b(stars?|rating)\b.*\blawyer/i, "C3 ratings framed as superiority"],
+  // ULAS Advisory 7 (2026): no representations that hours are accredited. "Logged"; the Board decides (D36).
+  [/\b(hours?|ULAS)\b[^"`]*\bcredited\b|\bcredited (toward|hours)\b/i, "C12 ULAS: say logged, not credited"],
+  [/\bcounts? toward (your )?ULAS\b/i, "C12 ULAS: hours may qualify; the ULAS Board decides"],
+  [/\bULAS[- ]compliant\b/i, "C12 ULAS: the product cannot make a lawyer compliant"],
+  // The Law List proves admission only (D38).
+  [/\bVerified (on )?\{/, "C13 say what was checked: roll number checked on {date}"],
+  [/\bstays? within the CPRA\b|\bCPRA[- ]compliant\b/i, "C14 legal conclusion before lawyer review (gate a)"],
 ];
 // Surfaces that show AI output, a brief preview, or forum-like content must render <Notice />.
 const NEEDS_NOTICE = ["app/(client)/Home.tsx", "app/(client)/describe/Describe.tsx", "app/(client)/describe/review/Review.tsx", "app/(client)/ask/Ask.tsx"];

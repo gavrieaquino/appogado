@@ -24,7 +24,7 @@ function Row({ b }: { b: Booking }) {
         <p className={s.meta}>
           {b.date ? `${fmtDate(b.date)}, ${b.time} · ${b.mode} · ${b.place}` : "Not scheduled yet"}
         </p>
-        <p className={s.meta}>{pb ? "Hours you log when you close this count toward your ULAS hours." : "Paid directly to you. APPogado takes no share of your fee."}</p>
+        <p className={s.meta}>{pb ? "Hours you log when you close this go into your ULAS log. They may qualify if the client is a qualified beneficiary; the ULAS Board decides." : "Paid directly to you. APPogado takes no share of your fee."}</p>
         {b.status === "done" && <p className={s.done}>Closed{b.hoursLogged ? ` · ${fmtHours(b.hoursLogged)} logged to ULAS` : ""}</p>}
       </div>
       <div className={s.actions}>

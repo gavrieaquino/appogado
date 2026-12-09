@@ -110,6 +110,7 @@ export default function Shell({ audience, items, children }: Props) {
         </div>
       </nav>
       <div className={s.view}>
+        {full && <TestBanner edge />}
         {!full && (
           <div className={`${s.topline} no-print`}>
             <p className={s.sample} role="note">{t("sample.banner")}</p>

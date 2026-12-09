@@ -6,10 +6,10 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { endSession, logStep, useTestLog } from "@/lib/testlog";
 import { scenarioById } from "@/lib/scenarios";
-import { useLang } from "@/lib/store";
+import { resetDemo, useLang } from "@/lib/store";
 import s from "./TestBanner.module.css";
 
-export default function TestBanner() {
+export default function TestBanner({ edge = false }: { edge?: boolean }) {
   const { active } = useTestLog();
   const path = usePathname() || "/";
   const lang = useLang();
@@ -18,7 +18,7 @@ export default function TestBanner() {
   const sc = scenarioById(active.scenario);
   const l = active.kind === "lawyer" ? "en" : lang;
   return (
-    <div className={`${s.bar} no-print`} role="region" aria-label="Test session">
+    <div className={`${s.bar} no-print`} data-edge={edge || undefined} role="region" aria-label="Test session">
       <p className={s.line}>
         <strong>Test session {active.participant}</strong>
         <span>{sc?.title[l]}</span>
@@ -30,7 +30,7 @@ export default function TestBanner() {
           ? "Kathang-isip ang kuwentong ito. Itinatala lang ng test kung aling hakbang ang naabot mo at kailan, hindi ang tina-type mo."
           : "This story is fictional. The test records only which steps you reached and when, never what you type."}</p>
       </details>
-      <Link className={s.end} href="/admin/test/" onClick={() => endSession()}>End session</Link>
+      <Link className={s.end} href="/admin/test/" onClick={() => { endSession(); resetDemo(); }}>End session</Link>
     </div>
   );
 }
