@@ -20,6 +20,18 @@ and needs a native speaker and a lawyer to check it (open item M9).
 | Distance | straight-line distance | tuwid na layo | The distance as the crow flies, not travel time by road. |
 | Paid work | paid matter | may bayad na usapin | A matter you pay your lawyer for directly. APPogado takes no share. |
 
+## Navigation labels (D36)
+
+The phone tab bar uses the short label; the desktop rail uses the full label. Both name the same place.
+
+| Place | Rail (EN) | Tab bar (EN) | Rail (FIL draft) | Tab bar (FIL draft) |
+|---|---|---|---|---|
+| `/find` | Find a lawyer | Find | Maghanap ng abogado | Hanap |
+| `/ask` | Ask the assistant | Ask | Magtanong sa assistant | Magtanong |
+| `/for-lawyers` | For lawyers | For lawyers | Para sa abogado | Abogado ka? |
+| `/app/assistant` | Assistant | Assistant | – | – |
+| `/app/account` | Account | (rail only; "Plan and account" tile on Today) | – | – |
+
 ## Words to avoid
 
 | Avoid | Use instead | Why |

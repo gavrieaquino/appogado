@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "check:compliance": "node scripts/compliance-check.mjs",
+    "check:design": "node scripts/design-check.mjs",
     "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {

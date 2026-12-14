@@ -34,6 +34,10 @@ The smoke test covers viewports, horizontal scroll, console errors, control heig
 ## ui-ux-pro-max
 - [ ] For a new or changed screen, query the skill for the relevant concern (`--domain ux`) and record what was applied or rejected in `docs/ui-ux-review.md`
 
+## AI-look score (g2k-design-stack, D37)
+- [ ] `npm run check:design` passes (no gradients, glass, uppercase labels, removed motion tokens, em dashes)
+- [ ] Render the changed screens, count the tells in `design-system/MASTER.md`, target 2 or lower; a fresh reviewer scores, not the author
+
 ## Critic personas (run each as a separate review pass)
 1. **Strict judge** — is the answer above the fold? would a pitch judge get it in 10 seconds?
 2. **Domain expert (practising lawyer)** — does this match how a solo practice actually triages and logs pro bono?

@@ -49,9 +49,10 @@ process real users.
 | **Not in this phase** | Supabase, auth, AI API, Mantine/any component library. No real data to hold. Revisit at pilot (see `docs/decisions.md`). |
 
 Commands: `npm run dev`, `npm run build` (writes static `out/`), `npm run lint`, `npm test` (Vitest),
-`npm run check:compliance` (banned wording, notice present, no tier field), `npm run smoke` (after a build:
+`npm run check:compliance` (banned wording, notice present, no tier field), `npm run check:design` (no gradients,
+glass, uppercase labels, removed motion tokens or em dashes; D37), `npm run smoke` (after a build:
 every route at 1440/390/375 px plus the end-to-end demo; writes `docs/screens/`).
-Before calling work done: `npm run lint && npm test && npm run check:compliance && npm run build && npm run smoke`.
+Before calling work done: `npm run lint && npm test && npm run check:compliance && npm run check:design && npm run build && npm run smoke`.
 
 ## Where things live
 
@@ -62,6 +63,7 @@ Before calling work done: `npm run lint && npm test && npm run check:compliance 
 - `design/tokens.css`, `design/components.md`
 - `checklists/qa.md`, `checklists/compliance.md`, `lessons.md`
 - `lib/chat/` scripted chat engines, `data/faq.json` general answers (unreviewed, M18), `docs/chat.md` the Claude swap plan
+- `design-system/MASTER.md` references, token decisions and page overrides (g2k-design-stack, D37). Read it first; it wins over gis-ui-kit where they differ.
 - `.claude/skills/gis-ui-kit` **the UI system** (from LAMBAT): rules, components, map recipes, tokens, templates, QA. Read it before any UI work.
 - `.claude/skills/ui-ux-pro-max` UI/UX guidance (vendored; project rules win). Last review: `docs/ui-ux-review.md`
 
@@ -78,13 +80,14 @@ Before calling work done: `npm run lint && npm test && npm run check:compliance 
 - Answer first: every lawyer screen opens with the one line that answers its question
   ("22 of 60 hours. 15-hour minimum met. 412 days left.").
 - Purple `--brand` carries structure (rail, links, primary pill buttons, markers). Soft gold `--act` (#E9B949) is the third colour: "act here" and highlights (nearest-office numbers, the nav tick, the 4 px accent bar on answer cards, pills on `--act-tint`). Solid only, never stripes, never small text (D32).
-- Grey page, white cards with one shadow, display face on every number (gis-ui-kit).
+- Grey page, white cards with one neutral shadow, display face on every number (gis-ui-kit).
+- No gradients, no glass or backdrop blur, no uppercase or tracked-out labels, no tinted shadows (D37). `npm run check:design` enforces it.
 - Never disable a button until a form is valid: `aria-disabled`, validate on click, explain inline, move focus (D26).
 - Nothing covers the thing it explains (popovers, tour cards).
 - Lawyer directory entries are identical. Order: filter match, then distance from the user (if they set a location), then name. Never touched by payment.
 - Map pages are full-bleed with a card column (snap sheet on phones: peek / half / full) and the answer card first (D29, D31).
 - One look, two densities: client pages spacious, lawyer pages dense (`data-density`). Lawyer home is the `/app/` bento (D30).
-- Motion uses the spring tokens in `design/tokens.css` (D31): one hero motion per screen, transforms and opacity only, nothing that only decorates.
+- Motion (D37, amends D31): one ease (`--ease`, `--dur`) for every state change; the spring (`--spring-spatial`) only for gesture-driven phone sheets. No entrance animation on screens seen often (no load weave, no tile stagger). One hero motion per screen, transforms and opacity only.
 
 **Accessibility**
 - 44 px touch targets, 4.5:1 text contrast, labelled navigation (no icon-only nav).

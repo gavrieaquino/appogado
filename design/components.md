@@ -18,5 +18,5 @@ pattern is adapted from the LAMBAT UI breakdown.
 | **Segmented control** | EN/FIL, paid/pro bono, period | LAMBAT sliding thumb | Real radio inputs under a sliding thumb. | Lose keyboard access |
 | **Bottom sheet** | Client mobile flows, lawyer mobile inbox | LAMBAT phone sheet | Peek = height of the answer line; velocity drag; `inert` when closed. | Hide the answer line |
 | **App shell** | All | LAMBAT shell | Labelled nav; rail on desktop ↔ labelled tab bar under 768 px; sliding active indicator. | Icon-only navigation |
-| **Skeletons** | All async views | LAMBAT | `aria-busy` on container; stuck-state copy with a way forward. | Spin forever |
+| **Skeletons** | All async views | LAMBAT, D37 | Solid tint block with an opacity pulse (no gradient shimmer); `aria-busy` on container; stuck-state copy with a way forward. | Spin forever |
 | **Consent list** | Intake | C7 | One row per use (store, AI read, share with chosen lawyer), each with its own yes/no. | Bundle consents into one checkbox |
