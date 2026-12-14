@@ -14,16 +14,11 @@
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; color: #fff; text-decoration: none; white-space: nowrap; }
 .brand:hover .word { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .mark {
-  flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px;
+  flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--radius-sm);
   background: #fff; color: var(--brand); font: 700 18px/1 var(--font-display);
   box-shadow: inset 0 -4px 0 var(--act);
 }
 .word { display: flex; font: 700 1.125rem/1 var(--font-display); letter-spacing: .01em; }
-/* Opening: letters slide in alternately from above and below (LAMBAT's weave), left to right. */
-.ltr { display: inline-block; animation: ltr-up .28s cubic-bezier(.2, .9, .25, 1) backwards; animation-delay: calc(30ms + var(--i) * 32ms); }
-.ltr:nth-child(odd) { animation-name: ltr-down; }
-@keyframes ltr-up { from { opacity: 0; transform: translateY(90%); } }
-@keyframes ltr-down { from { opacity: 0; transform: translateY(-90%); } }
 .words { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .sub { display: block; font: 500 var(--fs-xs)/1 var(--font-text); opacity: .85; }
 .toggle { margin-left: auto; flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: var(--radius-sm); background: transparent; color: #fff; cursor: pointer; }
@@ -39,13 +34,13 @@
 
 .list { position: relative; list-style: none; margin: var(--s-2) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-1); }
 .ind {
-  position: absolute; left: 0; top: 0; border-radius: 12px; background: rgba(255, 255, 255, .18); pointer-events: none; opacity: 0;
+  position: absolute; left: 0; top: 0; border-radius: var(--radius-md); background: rgba(255, 255, 255, .18); pointer-events: none; opacity: 0;
   transition: transform .35s var(--ease), width .35s var(--ease), height .35s var(--ease), opacity .2s;
 }
-.ind::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 0 4px 4px 0; background: var(--act); }
+.ind::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 0 var(--radius-xs) var(--radius-xs) 0; background: var(--act); }
 .item {
   position: relative; z-index: 1; display: flex; align-items: center; gap: var(--s-3); width: 100%; height: 48px; padding: 0 12px;
-  border: 0; border-radius: 12px; background: none; color: #fff; text-decoration: none; text-align: left;
+  border: 0; border-radius: var(--radius-md); background: none; color: #fff; text-decoration: none; text-align: left;
   font: 600 var(--fs-sm) var(--font-text); white-space: nowrap; overflow: hidden; cursor: pointer;
 }
 .item svg { flex: none; }
@@ -69,7 +64,7 @@
   .app { flex-direction: column; }
   .nav {
     position: fixed; inset: auto 0 0 0; height: var(--tab-h); width: auto !important; flex-direction: row; padding: 0; gap: 0; order: 2;
-    border-top: 1px solid rgba(255, 255, 255, .2); box-shadow: 0 -2px 12px rgba(20, 26, 46, .16);
+    border-top: 1px solid rgba(255, 255, 255, .2); box-shadow: 0 -2px 12px rgba(0, 0, 0, .12);
     padding-bottom: env(safe-area-inset-bottom);
   }
   .head, .foot { display: none; }
@@ -79,7 +74,7 @@
   .full { display: none !important; }
   .short { display: block; }
   .ind { border-radius: 0; }
-  .ind::before { left: 16px; right: 16px; top: 0; bottom: auto; width: auto; height: 4px; border-radius: 0 0 4px 4px; }
+  .ind::before { left: 16px; right: 16px; top: 0; bottom: auto; width: auto; height: 4px; border-radius: 0 0 var(--radius-xs) var(--radius-xs); }
   .view { padding-bottom: var(--tab-h); }
   .topline { padding: var(--s-3) var(--s-3) 0; }
   .phoneLang { display: block; }
@@ -87,5 +82,5 @@
   .mainFull { height: calc(100dvh - var(--tab-h)); }
   .pageFoot { padding: var(--s-3) var(--s-3) var(--s-4); }
 }
-@media (prefers-reduced-motion: reduce) { .ltr { animation: none; } .ind { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ind { transition: none; } }
 @media print { .app { display: block; } .main { padding: 0; max-width: none; } }

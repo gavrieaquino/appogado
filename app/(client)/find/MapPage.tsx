@@ -277,7 +277,7 @@ export default function MapPage() {
           <Icon name="more" size={20} />{t("mp.more")}
         </button>
         <div className={`${s.scrim} ${drawer ? s.scrimOn : ""}`} onClick={() => setDrawer(false)} aria-hidden />
-        <div ref={drawerRef} id="mp-drawer" role="dialog" aria-modal="true" aria-labelledby="mp-drawer-h" className={`glass ${s.drawer} ${drawer ? s.drawerOpen : ""}`} inert={!drawer}>
+        <div ref={drawerRef} id="mp-drawer" role="dialog" aria-modal="true" aria-labelledby="mp-drawer-h" className={`${s.drawer} ${drawer ? s.drawerOpen : ""}`} inert={!drawer}>
           <div className={s.drawerHead}>
             <h2 id="mp-drawer-h">{t("mp.more")}</h2>
             <button type="button" className={s.x} onClick={() => { setDrawer(false); optBtn.current?.focus(); }} aria-label={t("mp.close")}><Icon name="close" size={20} /></button>

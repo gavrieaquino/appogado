@@ -19,9 +19,7 @@ export default function Home() {
   const { t, lang } = useT();
   return (
     <div className={s.home}>
-      <div className={s.bg} aria-hidden />
       <div className={s.inner}>
-        <p className="eyebrow">{t("h.tagline")}</p>
         <h1 className={s.h1}>
           {t("h.answer1", { n: lawyers.length, o: offices.length })}
           <span className={s.h1b}>{t("h.answer2")}</span>

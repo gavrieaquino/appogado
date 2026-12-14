@@ -55,7 +55,6 @@ export default function Ask() {
   return (
     <div className={`page-in ${s.page}`}>
       <header className={s.head}>
-        <p className="eyebrow">{t("ask.kicker")}</p>
         <h1 className={s.title}>{t("ask.title")}</h1>
         <p className={s.lead}>{t("ask.lead")}</p>
       </header>

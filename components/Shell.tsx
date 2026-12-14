@@ -13,7 +13,6 @@ export type NavItem = { href: string; label: Key | string; short?: Key | string;
 type Props = { audience: "client" | "lawyer" | "admin"; items: NavItem[]; children: React.ReactNode };
 
 const isActive = (path: string, href: string, exact = false) => (href === "/" || exact ? path === href : path === href || path.startsWith(href));
-const WORD = "APPogado".split("");
 // Pages that own the whole viewport (map-first). Everything else is a document page.
 const FULL_BLEED = ["/find/"];
 
@@ -27,7 +26,6 @@ export default function Shell({ audience, items, children }: Props) {
   const listRef = useRef<HTMLUListElement>(null);
   const indRef = useRef<HTMLSpanElement>(null);
   const [open, setOpen] = useState(true);
-  const [weaving, setWeaving] = useState(0);
   const activeIndex = items.findIndex((i) => isActive(path, i.href, i.exact));
   const full = FULL_BLEED.includes(path);
 
@@ -60,7 +58,6 @@ export default function Shell({ audience, items, children }: Props) {
   const toggle = () => {
     const next = !open;
     setOpen(next);
-    if (next) setWeaving((w) => w + 1);
     try { localStorage.setItem("appogado.nav", next ? "open" : "closed"); } catch { /* ignore */ }
     setTimeout(() => window.dispatchEvent(new Event("resize")), 260);
   };
@@ -76,9 +73,7 @@ export default function Shell({ audience, items, children }: Props) {
           <Link href={audience === "client" ? "/" : "/app/"} className={s.brand} aria-label="APPogado home">
             <span className={s.mark} aria-hidden>A</span>
             <span className={s.words}>
-              <span className={s.word} key={weaving} aria-hidden>
-                {WORD.map((c, i) => <span key={i} className={s.ltr} style={{ "--i": i } as React.CSSProperties}>{c}</span>)}
-              </span>
+              <span className={s.word} aria-hidden>APPogado</span>
               {audience !== "client" && <span className={s.sub}>{audience === "admin" ? "Admin" : "for lawyers"}</span>}
             </span>
           </Link>

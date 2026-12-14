@@ -13,7 +13,6 @@ const D = {
   "nav.forLawyersShort": { en: "Lawyers", fil: "Abogado" },
   "nav.ask": { en: "Ask the assistant", fil: "Magtanong sa assistant" },
   "nav.askShort": { en: "Ask", fil: "Magtanong" },
-  "ask.kicker": { en: "Scripted assistant", fil: "Assistant na may script" },
   "ask.title": { en: "Tell it as a chat, or ask a general question", fil: "Ikuwento sa chat, o magtanong ng pangkalahatang tanong" },
   "ask.lead": { en: "The assistant asks the same questions as the form, one at a time, then makes your one-page brief. It follows a script, gives general information only, and does not send anything anywhere.", fil: "Itatanong ng assistant ang parehong tanong sa form, isa-isa, saka gagawin ang isang pahinang buod mo. Sumusunod ito sa script, pangkalahatang impormasyon lang ang ibinibigay, at wala itong ipinapadala kahit saan." },
   "ask.panel": { en: "APPogado assistant", fil: "APPogado assistant" },
@@ -52,7 +51,6 @@ const D = {
   "home.s3d": { en: "Pick a lawyer, or ask for free help if you cannot afford one.", fil: "Pumili ng abogado, o humingi ng libreng tulong kung hindi mo kaya ang bayad." },
   "home.free": { en: "You never pay APPogado. If you hire a lawyer for a paid matter, you pay the lawyer directly.", fil: "Hindi ka kailanman magbabayad sa APPogado. Kung kukuha ka ng abogado para sa may bayad na usapin, sa abogado ka direktang magbabayad." },
 
-  "h.tagline": { en: "Describe it once. Reach a verified lawyer.", fil: "Ikuwento nang isang beses. Makipag-ugnayan sa beripikadong abogado." },
   "h.answer1": { en: "{n} verified lawyers in {o} Quezon City offices take matters like yours.", fil: "{n} beripikadong abogado sa {o} opisina sa Quezon City ang humahawak ng usaping tulad ng sa iyo." },
   "h.answer2": { en: "Describe your problem once, check your one-page brief, then choose who gets it.", fil: "Ikuwento ang problema mo nang isang beses, suriin ang isang pahinang buod, saka pumili kung kanino ipapadala." },
   "h.def": { en: "Free for clients. If you hire a lawyer for a paid matter, you pay the lawyer directly. APPogado takes no share.", fil: "Libre para sa kliyente. Kung kukuha ka ng abogado para sa may bayad na usapin, sa abogado ka direktang magbabayad. Walang hati ang APPogado." },

@@ -10,16 +10,16 @@
 :global(.ap-rank) {
   display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
   background: var(--act); border: 2px solid #fff; color: var(--ink);
-  font: 700 var(--fs-sm) var(--font-display); box-shadow: 0 1px 6px rgba(20, 26, 46, .55); cursor: pointer;
+  font: 700 var(--fs-sm) var(--font-display); box-shadow: 0 1px 6px rgba(0, 0, 0, .55); cursor: pointer;
   transition: box-shadow .15s, transform .15s, opacity .15s;
 }
-:global(.ap-dot) { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--brand); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(20, 26, 46, .5); cursor: pointer; transition: box-shadow .15s, opacity .15s; }
+:global(.ap-dot) { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--brand); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .5); cursor: pointer; transition: box-shadow .15s, opacity .15s; }
 :global(.ap-none) { display: block; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid #8f96ab; cursor: pointer; transition: opacity .15s; }
-:global(.ap-you) { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); border: 4px solid #fff; box-shadow: 0 0 0 1px rgba(20, 26, 46, .4), 0 1px 6px rgba(20, 26, 46, .5); }
-:global(.ap-hl .ap-rank), :global(.ap-hl .ap-dot) { box-shadow: 0 0 0 4px var(--ink), 0 1px 6px rgba(20, 26, 46, .55); }
+:global(.ap-you) { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); border: 4px solid #fff; box-shadow: 0 0 0 1px rgba(20, 26, 46, .4), 0 1px 6px rgba(0, 0, 0, .5); }
+:global(.ap-hl .ap-rank), :global(.ap-hl .ap-dot) { box-shadow: 0 0 0 4px var(--ink), 0 1px 6px rgba(0, 0, 0, .55); }
 :global(.ap-hl .ap-rank) { transform: scale(1.12); }
 :global(.ap-dim) { opacity: .45; }
 :global(.leaflet-control-zoom a) { width: 44px !important; height: 44px !important; line-height: 44px !important; font-size: 20px !important; }
-:global(.leaflet-control-zoom) { border: 0 !important; box-shadow: var(--shadow) !important; border-radius: 12px !important; overflow: hidden; }
+:global(.leaflet-control-zoom) { border: 0 !important; box-shadow: var(--shadow) !important; border-radius: var(--radius-md) !important; overflow: hidden; }
 :global(.leaflet-control-attribution) { font-size: var(--fs-xs); }
 @media (prefers-reduced-motion: reduce) { :global(.ap-rank), :global(.ap-dot) { transition: none; } :global(.ap-hl .ap-rank) { transform: none; } }
