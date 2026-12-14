@@ -24,7 +24,7 @@ describe("names with titles (regression: 'Mr. Roberto Lim' became 'Mr.' / '[NAME
 describe("template brief", () => {
   it("does not split a fact after a title", () => {
     const b = buildBrief({ story: "I texted the owner, Mr. Roberto Lim, twice. He did not reply.", wants: "", otherParty: "", deadline: null, files: [], city: "Quezon City", language: "en", proBono: false });
-    expect(b.facts).toEqual(["I texted the owner, Mr. [NAME], twice.", "He did not reply."]);
+    expect(b.facts).toEqual(["Client texted the owner, Mr. [NAME], twice.", "He did not reply."]);
   });
   it("classifies common Filipino and English wording", () => {
     expect(classify("Hindi binigay ng amo ko ang final pay at sahod ko")).toBe("labor");

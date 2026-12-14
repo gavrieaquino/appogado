@@ -52,8 +52,8 @@ for (const [w, h] of SIZES) {
     if (sw > w) fail(`${w}px ${r}: horizontal scroll (${sw}px)`);
     if (errs.length) fail(`${w}px ${r}: console errors: ${errs.join(" | ").slice(0, 300)}`);
     const small = await page.evaluate(() => [...document.querySelectorAll("a.btn, button.btn, label:has(> input[type=radio]), select, .input")]
-      .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.height < 38; }).length);
-    if (small) fail(`${w}px ${r}: ${small} controls under 38px tall`);
+      .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.height < 44; }).length);
+    if (small) fail(`${w}px ${r}: ${small} controls under 44px tall`);
   }
   console.log(`ok   ${w}x${h}: ${ROUTES.length} routes visited`);
   await ctx.close();
@@ -259,7 +259,7 @@ const shot = async (page, name) => { await page.waitForTimeout(900); await page.
   const page = await ctx.newPage();
   try {
     await page.goto(BASE + "/app/inbox/brief/?id=b03");
-    await page.getByText("Decide on this brief").waitFor();
+    await page.getByText("Your decision", { exact: true }).waitFor();
     if (await page.getByRole("radio", { name: "No conflict" }).isVisible()) throw new Error("sheet open before tap");
     await shot(page, "13-phone-brief-peek");
     await page.getByRole("button", { name: "Show decision" }).click();

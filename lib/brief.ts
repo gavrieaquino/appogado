@@ -47,12 +47,38 @@ export function sentences(text: string, max = 5): string[] {
     .map((s) => (/[.!?]$/.test(s) ? s : `${s}.`));
 }
 
+// Lawyers read briefs in the third person ("Client resigned..."), like the sample briefs.
+// English only: Filipino stays as the client wrote it, and the card says "Written in Filipino".
+export function thirdPerson(text: string): string {
+  return text
+    .replace(/\bI(?:'m| am)\b/g, "Client is")
+    .replace(/\bI(?:'ve| have)\b/g, "Client has")
+    .replace(/\bI\b/g, "Client")
+    .replace(/\bMy\b/g, "The client's")
+    .replace(/\bmy\b/g, "the client's")
+    .replace(/\bme\b/g, "the client");
+}
+
+// Title from what the client wants, so it names this matter rather than repeating the category.
+export function titleFrom(wants: string, category: PracticeArea): string {
+  const core = wants.trim()
+    .replace(/^(?:I (?:want|need|would like)(?: to)?|Gusto (?:ko|kong)|Kailangan (?:ko|kong)|To)\s+/i, "")
+    .replace(/\b(?:my|the client's)\s+/gi, "")
+    .replace(/[.!?]+$/, "");
+  if (core.length < 4 || core === "Not stated") return `${PRACTICE[category].en} matter`;
+  const words = core.split(/\s+/);
+  const short = words.length > 9 ? `${words.slice(0, 9).join(" ")}…` : core;
+  return short[0].toUpperCase() + short.slice(1);
+}
+
 export type IntakeInput = { story: string; wants: string; otherParty: string; deadline: string | null; files: string[]; city: string; language: Lang; proBono: boolean };
 
 export function buildBrief(i: IntakeInput): Brief {
   const category = classify(`${i.story} ${i.wants}`);
   const { urgency, reason } = urgencyOf(i.story, i.deadline);
-  const clean = redact(i.story);
+  const voice = i.language === "en" ? thirdPerson : (t: string) => t;
+  const clean = voice(redact(i.story));
+  const wants = voice(redact(i.wants.trim()));
   return {
     id: `d${Date.now().toString(36)}`,
     receivedAt: new Date().toISOString(),
@@ -60,9 +86,9 @@ export function buildBrief(i: IntakeInput): Brief {
     category,
     urgency,
     urgencyReason: reason,
-    title: `${PRACTICE[category].en} matter`,
+    title: titleFrom(redact(i.wants), category),
     facts: sentences(clean),
-    wants: redact(i.wants.trim()) || "Not stated.",
+    wants: wants || "Not stated.",
     otherParty: i.otherParty.trim() || "Not given",
     documents: i.files,
     city: i.city,

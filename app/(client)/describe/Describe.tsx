@@ -73,8 +73,9 @@ export default function Describe() {
       {step === "consent" && (
         <section className={s.col}>
           <p className="muted">
+            {lang === "en" ? "Give your " : "Ibigay ang "}
             <Term def={t("t.consent")}>{t("w.consent")}</Term>
-            {lang === "en" ? ": you choose each one separately." : ": pipiliin mo ang bawat isa nang hiwalay."}
+            {lang === "en" ? " for each one separately." : " mo sa bawat isa nang hiwalay."}
           </p>
           <ul className={s.consent}>
             {(["store", "read", "share"] as const).map((k) => (

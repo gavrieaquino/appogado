@@ -127,7 +127,7 @@ export default function Ulas() {
               {Object.entries(ULAS_CONFIG).map(([k, r]) => (
                 <tr key={k}>
                   <td>{r.label}</td>
-                  <td>{typeof r.value === "number" && r.value < 1 ? `${r.value * 100}%` : String(r.value)}</td>
+                  <td>{typeof r.value === "number" && r.value < 1 ? `${r.value * 100}%` : typeof r.value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.value) ? fmtDate(r.value) : String(r.value)}</td>
                   <td><span className={r.status === "conflict" ? s.conflict : s.unconf}>{r.status === "conflict" ? "Sources conflict" : "Unconfirmed"}</span></td>
                   <td>{r.source}</td>
                 </tr>

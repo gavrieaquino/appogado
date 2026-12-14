@@ -9,6 +9,9 @@ import { translate } from "@/lib/i18n";
 import BriefCard from "@/components/BriefCard";
 import BottomSheet from "@/components/BottomSheet";
 import Term from "@/components/Term";
+import { Answer } from "@/components/Honest";
+import { PRACTICE } from "@/lib/practice";
+import { fmtDate } from "@/lib/demo";
 import s from "./brief.module.css";
 
 type Conflict = "none" | "yes" | "unsure" | null;
@@ -45,7 +48,18 @@ export default function BriefView() {
     brief.status === "accepted" ? `You accepted this as ${brief.acceptedAs === "probono" ? "pro bono" : "a paid matter"}.` :
     brief.status === "declined" ? `You declined this brief${brief.declineReason ? `: ${brief.declineReason.toLowerCase()}` : ""}.` :
     brief.status === "more-info" ? "You asked the client for more information." :
-    "Decide on this brief: accept, ask for more, or decline.";
+    "Your decision";
+
+  // Answer first (house rule): what this brief is and the one thing to do next.
+  const named = brief.otherParty && brief.otherParty !== "Not given";
+  const outcome =
+    brief.status === "accepted" ? (brief.acceptedAs === "probono" ? "Accepted as pro bono. Schedule it in Bookings; closing it logs your ULAS hours." : "Accepted as a paid matter. Schedule it in Bookings.") :
+    brief.status === "declined" ? "Declined. The client sees a general message and can choose someone else." :
+    "Waiting for the client to answer your question.";
+  const answer = decided ? outcome : named
+    ? `Check for a conflict with ${brief.otherParty}, then accept, ask for more, or decline.`
+    : "No other side is named. Accept, ask for more, or decline.";
+  const kicker = `${translate("en", `u.${brief.urgency}`)} · ${PRACTICE[brief.category].en} · received ${fmtDate(brief.receivedAt)}`;
 
   const panel = decided ? (
     <div className="stack">
@@ -112,9 +126,11 @@ export default function BriefView() {
   );
 
   return (
-    <div className={`page-in ${s.grid}`}>
+    <div className="page-in">
+    <p className="no-print"><Link href="/app/inbox/">← Inbox</Link></p>
+    <Answer kicker={kicker}>{answer}</Answer>
+    <div className={s.grid}>
       <div>
-        <p className="no-print"><Link href="/app/inbox/">← Inbox</Link></p>
         <BriefCard brief={brief} showReceived />
         <div className="btn-row no-print" style={{ marginTop: "var(--s-3)" }}>
           <button className="btn" onClick={() => window.print()}>Print brief</button>
@@ -125,6 +141,7 @@ export default function BriefView() {
           {panel}
         </BottomSheet>
       </div>
+    </div>
     </div>
   );
 }

@@ -9,7 +9,8 @@ import LangToggle from "./LangToggle";
 import Icon, { type IconName } from "./Icon";
 import s from "./Shell.module.css";
 
-export type NavItem = { href: string; label: Key | string; short?: Key | string; icon: IconName; exact?: boolean };
+// rail: shown in the desktop rail only, so the phone tab bar keeps 5 items (D30, D36).
+export type NavItem = { href: string; label: Key | string; short?: Key | string; icon: IconName; exact?: boolean; rail?: boolean };
 type Props = { audience: "client" | "lawyer" | "admin"; items: NavItem[]; children: React.ReactNode };
 
 const isActive = (path: string, href: string, exact = false) => (href === "/" || exact ? path === href : path === href || path.startsWith(href));
@@ -38,7 +39,7 @@ export default function Shell({ audience, items, children }: Props) {
     const ind = indRef.current, ul = listRef.current;
     const a = ul?.querySelectorAll<HTMLElement>("a[data-nav]")[activeIndex];
     if (!ind || !ul) return;
-    if (!a) { ind.style.opacity = "0"; return; }
+    if (!a || !a.offsetWidth) { ind.style.opacity = "0"; return; }
     const u = ul.getBoundingClientRect(), r = a.getBoundingClientRect();
     ind.style.opacity = "1";
     ind.style.width = `${r.width}px`;
@@ -84,7 +85,7 @@ export default function Shell({ audience, items, children }: Props) {
         <ul ref={listRef} className={s.list}>
           <span ref={indRef} className={s.ind} aria-hidden />
           {items.map((i, n) => (
-            <li key={i.href}>
+            <li key={i.href} className={i.rail ? s.railOnly : undefined}>
               <Link href={i.href} data-nav className={s.item} aria-current={n === activeIndex ? "page" : undefined} title={label(i.label)}>
                 <Icon name={i.icon} />
                 <span className={s.full}>{label(i.label)}</span>

@@ -5,8 +5,8 @@ const items = [
   { href: "/app/inbox/", label: "Inbox", icon: "inbox" as const },
   { href: "/app/ulas/", label: "ULAS hours", short: "ULAS", icon: "clock" as const },
   { href: "/app/bookings/", label: "Bookings", icon: "calendar" as const },
-  { href: "/app/assistant/", label: "Assistant", short: "Ask", icon: "chat" as const },
-  { href: "/app/account/", label: "Account", icon: "user" as const },
+  { href: "/app/assistant/", label: "Assistant", icon: "chat" as const },
+  { href: "/app/account/", label: "Account", icon: "user" as const, rail: true },
 ];
 
 export default function LawyerLayout({ children }: { children: React.ReactNode }) {

@@ -83,7 +83,7 @@ export default function Today() {
         </section>
 
         <section className={`${s.tile} ${s.plan}`} aria-labelledby="t-plan">
-          <h2 id="t-plan" className={s.h}><Link href="/app/account/" className={s.cover}>Plan</Link></h2>
+          <h2 id="t-plan" className={s.h}><Link href="/app/account/" className={s.cover}>Plan and account</Link></h2>
           <p className={s.mid}>{peso(account.foundingPrice)}<span className={s.unit}>a month, founding rate</span></p>
           <p className={s.small}>Until {fmtDate(account.foundingUntil)}. Never shown on your public profile.</p>
         </section>
