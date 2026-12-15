@@ -50,9 +50,20 @@ export function sentences(text: string, max = 5): string[] {
 // Lawyers read briefs in the third person ("Client resigned..."), like the sample briefs.
 // English only: Filipino stays as the client wrote it, and the card says "Written in Filipino".
 export function thirdPerson(text: string): string {
+  // Quoted speech keeps its speaker: "I will fire you" said by the boss must not become "Client will...".
+  return text.split(/("[^"]*"|“[^”]*”)/).map((part, i) => (i % 2 ? part : voiceOf(part))).join("");
+}
+
+const A = "['’]"; // straight or curly apostrophe
+// "I'd" + past participle means "I had"; otherwise "I would". Regular -ed plus the common irregulars.
+const PARTICIPLE = "\\w+ed|been|paid|gone|done|seen|told|said|left|sent|made|had|got|gotten|given|taken|known|bought|brought|lost|spent|kept|found|heard|thought|met|lent|borrowed|won|written|signed";
+function voiceOf(text: string): string {
   return text
-    .replace(/\bI(?:'m| am)\b/g, "Client is")
-    .replace(/\bI(?:'ve| have)\b/g, "Client has")
+    .replace(new RegExp(`\\bI(?:${A}m| am)\\b`, "g"), "Client is")
+    .replace(new RegExp(`\\bI(?:${A}ve| have)\\b`, "g"), "Client has")
+    .replace(new RegExp(`\\bI${A}ll\\b`, "g"), "Client will")
+    .replace(new RegExp(`\\bI${A}d (${PARTICIPLE})\\b`, "g"), "Client had $1")
+    .replace(new RegExp(`\\bI${A}d\\b`, "g"), "Client would")
     .replace(/\bI\b/g, "Client")
     .replace(/\bMy\b/g, "The client's")
     .replace(/\bmy\b/g, "the client's")
@@ -67,7 +78,9 @@ export function titleFrom(wants: string, category: PracticeArea): string {
     .replace(/[.!?]+$/, "");
   if (core.length < 4 || core === "Not stated") return `${PRACTICE[category].en} matter`;
   const words = core.split(/\s+/);
-  const short = words.length > 9 ? `${words.slice(0, 9).join(" ")}…` : core;
+  let short = words.length > 9 ? words.slice(0, 9).join(" ") : core;
+  if (short.length > 70) { const cut = short.lastIndexOf(" ", 70); short = short.slice(0, cut > 20 ? cut : 70); }
+  if (short !== core) short += "…";
   return short[0].toUpperCase() + short.slice(1);
 }
 
