@@ -51,7 +51,7 @@ img, svg { max-width: 100%; }
 .field > label, .field > legend, .label { font-weight: 600; }
 .hint { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
 .input, .textarea, .select {
-  width: 100%; min-height: var(--touch); padding: var(--s-2) var(--s-3); border: 1px solid #9aa0b2; border-radius: var(--radius-md);
+  width: 100%; min-height: var(--touch); padding: var(--s-2) var(--s-3); border: 1px solid #9aa0b2; border-radius: var(--radius-sm);
   background: var(--surface); color: var(--ink); font-size: var(--fs-sm);
 }
 .textarea { min-height: 160px; resize: vertical; line-height: 1.5; font-size: var(--fs-md); }

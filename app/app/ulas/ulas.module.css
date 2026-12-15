@@ -13,7 +13,7 @@
 .miles li[data-done]::before { background: var(--ok-ink); border-color: var(--ok-ink); }
 .miles li[data-done]::after { content: "✓"; position: absolute; left: 4px; top: 1px; color: var(--surface); font-size: 12px; font-weight: 800; }
 .miles span { color: var(--muted); }
-.conflict { display: inline-block; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--warn-bg); color: var(--warn-ink); font-weight: 650; white-space: nowrap; }
-.unconf { display: inline-block; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--info-bg); color: var(--info-ink); font-weight: 650; white-space: nowrap; }
+.conflict { display: inline-block; padding: 2px 8px; border-radius: var(--radius-sm); background: var(--warn-bg); color: var(--warn-ink); font-weight: 650; white-space: nowrap; }
+.unconf { color: var(--muted); } /* plain text; only conflicts get a pill so they stand out (D38) */
 @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .stats { grid-template-columns: 1fr; } }

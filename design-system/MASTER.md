@@ -20,6 +20,7 @@ What APPogado takes:
 - **Origin, sign-up:** legal fine print sits directly under the action it governs, with underlined links. Keep the info-not-advice notice next to the action on brief and chat surfaces.
 - **Origin, landing:** the hero's main control is one question field with one action. Candidate for Home: a "What happened?" field that carries into `/describe`. Not built; needs a sketch and a yes (g2k-design-stack step 3).
 - **Notion:** real product proof right under the headline. Candidate for `/for-lawyers`: the Today bento shown under the headline. Not built; same condition.
+- **Notion, applied (D38):** Home shows the real sample brief card beside the headline (under it on phones).
 - **Both:** hairline borders and very soft shadows; small radius on controls.
 
 What APPogado does not take, and why:
@@ -36,7 +37,7 @@ What APPogado does not take, and why:
 | Type | `--font-display` (Space Grotesk: headings, every number), `--font-text` (Public Sans); `--fs-xs` 12, `--fs-sm` 14, `--fs-md` 16, `--fs-lg` 24, `--fs-xl` 32 to 48 | Body 16 px on phones, line height 1.5. Display text tracks slightly negative. |
 | Spacing | `--s-1` 4 to `--s-7` 64 (8 px scale) | No one-off spacing values. |
 | Colour | Neutrals `--ink`, `--muted`, `--line`, `--bg`, `--surface`; brand `--brand` purple (structure); `--act` soft gold (act here, solid only); status `--info-*`, `--warn-*`, `--ok-*` | No raw hex in components except the map island's dark fill and marker rings. Text 4.5:1. Brand hex awaits the owner (M10). |
-| Radius | `--radius-xs` 4, `--radius-sm` 8, `--radius-md` 12, `--radius` 16, `--radius-pill` | Nested corners are concentric: outer = inner + padding (the language toggle: 12 = 10 + 2). |
+| Radius | `--radius-xs` 4, `--radius-sm` 8 (inputs, chips, tags, status labels), `--radius-md` 12, `--radius` 12 (cards, sheets), `--radius-pill` (buttons, map status island, chat input, meter bars only) | D38. Nested corners are concentric: outer = inner + padding (the language toggle: 8 = 6 + 2; the Home preview clips its brief card instead of nesting a second radius). |
 | Shadow | `--shadow-soft`, `--shadow`, `--shadow-lift` | Neutral black, layered, low opacity. Never tinted. Marker outline rings are borders, not shadows. |
 | Motion | `--ease`, `--dur` 200 ms, `--dur-slow` 600 ms; `--spring-spatial` + `--spring-spatial-ms` | One ease for every state change. The spring only for gesture-driven phone sheets and the map controls that ride on them. All zero under reduced motion. |
 

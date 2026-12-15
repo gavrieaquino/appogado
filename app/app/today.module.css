@@ -30,7 +30,7 @@
 .ls { font-weight: 400; font-size: var(--fs-xs); color: var(--muted); }
 .dot, .dotUrgent { flex: none; width: 10px; height: 10px; margin-top: 4px; border-radius: 50%; background: var(--brand); }
 .dotUrgent { background: var(--act); box-shadow: 0 0 0 1px rgba(20, 26, 46, .45); }
-.tag, .tagPb { align-self: flex-start; padding: 2px 10px; border-radius: var(--radius-pill); font: 600 var(--fs-xs) var(--font-text); background: var(--bg); color: var(--muted); }
+.tag, .tagPb { align-self: flex-start; padding: 2px 10px; border-radius: var(--radius-sm); font: 600 var(--fs-xs) var(--font-text); background: var(--bg); color: var(--muted); }
 .tagPb { background: var(--ok-bg); color: var(--ok-ink); }
 .foot { display: flex; align-items: center; gap: var(--s-1); margin: var(--gap) 0 0; font-size: var(--fs-xs); color: var(--muted); }
 .ulas :global(.sr-only) + * { margin: 0; }

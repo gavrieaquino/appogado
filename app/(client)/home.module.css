@@ -1,6 +1,15 @@
 /* Home, after LAMBAT home.css (gis-ui-kit). */
-.home { position: relative; isolation: isolate; margin: calc(-1 * var(--s-5)) calc(-1 * var(--s-6)) 0; padding: var(--s-5) var(--s-6) var(--s-4); overflow: hidden; }
-.inner { max-width: 880px; container: home / inline-size; }
+.home { container: home / inline-size; position: relative; isolation: isolate; margin: calc(-1 * var(--s-5)) calc(-1 * var(--s-6)) 0; padding: var(--s-5) var(--s-6) var(--s-4); overflow: hidden; }
+.inner { max-width: 1120px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "card" "stats" "how" "quote" "notice"; column-gap: var(--s-5); }
+/* Layout A (D38): headline left, the sample brief card right and spanning the text column. */
+@container home (min-width: 1000px) {
+  .inner { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); grid-template-areas: "head card" "stats card" "how card" "quote quote" "notice notice"; align-items: start; }
+}
+.head { grid-area: head; }
+.stats { grid-area: stats; }
+.steps { grid-area: how; margin-top: var(--s-5); }
+.inner > blockquote { grid-area: quote; }
+.inner > :last-child { grid-area: notice; }
 .h1 { max-width: 30ch; margin: var(--s-2) 0 var(--s-3); font-size: clamp(1.6rem, 3.4vw, 2.4rem); line-height: 1.18; font-weight: 700; letter-spacing: -.015em; }
 .h1b { display: block; margin-top: var(--s-2); font-size: .62em; line-height: 1.35; font-weight: 600; color: var(--brand-dark); letter-spacing: 0; }
 .def { max-width: 58ch; margin: 0 0 var(--s-4); font-size: var(--fs-sm); color: var(--muted); }
@@ -11,16 +20,14 @@
 .strip div { display: flex; flex-direction: column; }
 .strip dt { order: 2; font-size: var(--fs-sm); color: var(--muted); }
 .strip dd { order: 1; margin: 0; font: 700 var(--fs-xl)/1 var(--font-display); color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
-.lede { max-width: 56ch; margin: var(--s-5) 0 0; }
-.how { display: grid; grid-template-columns: 1fr; gap: var(--s-5); align-items: start; margin-top: var(--s-5); }
-@container home (min-width: 720px) { .how { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); } }
-.preview { display: block; padding: var(--s-3); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); color: inherit; text-decoration: none; transition: box-shadow .15s, transform .15s; }
-.preview:hover { box-shadow: 0 6px 20px rgba(0, 0, 0, .12); transform: translateY(-2px); color: inherit; }
+.lede { max-width: 56ch; margin: var(--s-4) 0 0; }
+.preview { grid-area: card; display: block; overflow: hidden; margin-top: var(--s-4); padding: 0 0 var(--s-3); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); color: inherit; text-decoration: none; transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.preview:hover { box-shadow: var(--shadow-lift); transform: translateY(-2px); color: inherit; }
 .preview:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
 .pvCard { pointer-events: none; }
-.pvCard > article { box-shadow: none; }
-.pvCap { display: flex; align-items: center; gap: var(--s-2); margin: var(--s-3) 0 var(--s-1); font: 700 var(--fs-md) var(--font-display); color: var(--brand); }
-.pvLegend { display: block; font-size: var(--fs-sm); color: var(--muted); }
+.pvCard > article { box-shadow: none; border-radius: 0; } /* the preview is the outer surface (concentric corners) */
+.pvCap { display: flex; align-items: center; gap: var(--s-2); margin: var(--s-3) var(--s-4) var(--s-1); font: 700 var(--fs-md) var(--font-display); color: var(--brand); }
+.pvLegend { display: block; margin: 0 var(--s-4); font-size: var(--fs-sm); color: var(--muted); }
 .steps h2 { margin: 0 0 var(--s-3); font-size: var(--fs-md); }
 .steps ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-4); }
 .steps li { display: flex; gap: var(--s-3); align-items: flex-start; font-size: var(--fs-sm); line-height: 1.5; }

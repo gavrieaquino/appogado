@@ -20,46 +20,49 @@ export default function Home() {
   return (
     <div className={s.home}>
       <div className={s.inner}>
-        <h1 className={s.h1}>
-          {t("h.answer1", { n: lawyers.length, o: offices.length })}
-          <span className={s.h1b}>{t("h.answer2")}</span>
-        </h1>
-        <p className={s.def}>{t("h.def")}</p>
-        <div className={s.cta}>
-          <Link className="btn btn-primary" href="/describe/">{t("home.cta")}<Icon name="arrow" size={18} /></Link>
-          <Link className={s.nearLink} href="/find/">{t("h.near")}</Link>
-          <Link className={s.nearLink} href="/ask/">{t("home.chat")}</Link>
+        <div className={s.head}>
+          <h1 className={s.h1}>
+            {t("h.answer1", { n: lawyers.length, o: offices.length })}
+            <span className={s.h1b}>{t("h.answer2")}</span>
+          </h1>
+          <p className={s.def}>{t("h.def")}</p>
+          <div className={s.cta}>
+            <Link className="btn btn-primary" href="/describe/">{t("home.cta")}<Icon name="arrow" size={18} /></Link>
+            <Link className={s.nearLink} href="/find/">{t("h.near")}</Link>
+            <Link className={s.nearLink} href="/ask/">{t("home.chat")}</Link>
+          </div>
         </div>
 
-        <dl className={`${s.strip} reveal`}>
-          <div><dt>{t("h.stLawyers")}</dt><dd><RollNumber value={lawyers.length} /></dd></div>
-          <div><dt>{t("h.stOffices")}</dt><dd><RollNumber value={offices.length} /></dd></div>
-          <div><dt>{t("h.stAreas")}</dt><dd><RollNumber value={PRACTICE_KEYS.length} /></dd></div>
-        </dl>
+        {/* Product proof beside the headline (D38, after the Notion reference): the real brief card. */}
+        <Link className={s.preview} href="/describe/">
+          <div className={s.pvCard}><BriefCard brief={sample} lang={lang} headingLevel={2} /></div>
+          <span className={s.pvCap}>{t("h.pvCap")}<Icon name="arrow" size={18} /></span>
+          <span className={s.pvLegend}>{t("h.pvLegend")}</span>
+        </Link>
 
-        <p className={`${s.lede} reveal`}>{t("h.lede")}</p>
-
-        <div className={`${s.how} reveal`}>
-          <Link className={s.preview} href="/describe/">
-            <div className={s.pvCard}><BriefCard brief={sample} lang={lang} headingLevel={3} /></div>
-            <span className={s.pvCap}>{t("h.pvCap")}<Icon name="arrow" size={18} /></span>
-            <span className={s.pvLegend}>{t("h.pvLegend")}</span>
-          </Link>
-          <section className={s.steps} aria-labelledby="how">
-            <h2 id="how">{t("home.how")}</h2>
-            <ol>
-              {([1, 2, 3] as const).map((n) => (
-                <li key={n}>
-                  <span className={s.n} aria-hidden>{n}</span>
-                  <div>
-                    <b>{t(`home.s${n}t`)}</b>
-                    {n === 2 ? <>{t("home.s2d")} <Term def={t("t.brief")}>{lang === "en" ? "What is a brief?" : "Ano ang buod?"}</Term></> : t(`home.s${n}d`)}
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
+        <div className={`${s.stats} reveal`}>
+          <dl className={s.strip}>
+            <div><dt>{t("h.stLawyers")}</dt><dd><RollNumber value={lawyers.length} /></dd></div>
+            <div><dt>{t("h.stOffices")}</dt><dd><RollNumber value={offices.length} /></dd></div>
+            <div><dt>{t("h.stAreas")}</dt><dd><RollNumber value={PRACTICE_KEYS.length} /></dd></div>
+          </dl>
+          <p className={s.lede}>{t("h.lede")}</p>
         </div>
+
+        <section className={`${s.steps} reveal`} aria-labelledby="how">
+          <h2 id="how">{t("home.how")}</h2>
+          <ol>
+            {([1, 2, 3] as const).map((n) => (
+              <li key={n}>
+                <span className={s.n} aria-hidden>{n}</span>
+                <div>
+                  <b>{t(`home.s${n}t`)}</b>
+                  {n === 2 ? <>{t("home.s2d")} <Term def={t("t.brief")}>{lang === "en" ? "What is a brief?" : "Ano ang buod?"}</Term></> : t(`home.s${n}d`)}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
 
         <blockquote className={`${s.quote} reveal`}>
           <p>{t("h.quote")}</p>

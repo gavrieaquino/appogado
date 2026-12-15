@@ -35,3 +35,4 @@
 }
 .chatLink { margin: 0 0 var(--s-3); }
 .chatLink a { display: inline-flex; align-items: center; min-height: var(--touch); font-weight: 600; }
+.go { margin-top: var(--s-4); } /* space between the fine print and the step action */

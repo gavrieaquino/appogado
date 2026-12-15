@@ -8,7 +8,7 @@
 .verified { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
 .check { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 6px; border-radius: 50%; background: var(--ok-bg); color: var(--ok-ink); font-size: 11px; font-weight: 800; }
 .areas { display: flex; flex-wrap: wrap; gap: var(--s-1); padding: 0; margin: 0; list-style: none; }
-.areas li { padding: 2px var(--s-2); border-radius: var(--radius-pill); background: var(--brand-wash); color: var(--brand-dark); font-size: var(--fs-sm); font-weight: 600; }
+.areas li { padding: 2px var(--s-2); border-radius: var(--radius-sm); background: var(--brand-wash); color: var(--brand-dark); font-size: var(--fs-sm); font-weight: 600; }
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2) var(--s-3); margin: var(--s-1) 0 0; font-size: var(--fs-sm); }
 .facts dt { color: var(--muted); font-size: var(--fs-xs); }
 .facts dd { margin: 0; }

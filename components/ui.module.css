@@ -11,10 +11,10 @@
 .answer { margin: 0; font: 700 var(--fs-lg)/1.25 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
 .kicker { margin: 0 0 var(--s-2); font-size: var(--fs-sm); color: var(--muted); font-weight: 600; }
 .tags { display: flex; flex-wrap: wrap; gap: var(--s-1); padding: 0; margin: 0; list-style: none; }
-.tag { display: inline-flex; align-items: center; min-height: 28px; padding: 0 var(--s-2); border-radius: var(--radius-pill); background: var(--bg); border: 1px solid var(--line); font-size: var(--fs-sm); }
+.tag { display: inline-flex; align-items: center; min-height: 28px; padding: 0 var(--s-2); border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--line); font-size: var(--fs-sm); }
 .tagUrgent { background: var(--warn-bg); color: var(--warn-ink); border-color: transparent; font-weight: 600; }
 .tagPb { background: var(--ok-bg); color: var(--ok-ink); border-color: transparent; font-weight: 600; }
-.pill { display: inline-flex; align-items: center; gap: var(--s-2); padding: var(--s-2) var(--s-4) var(--s-2) var(--s-2); border-radius: var(--radius-pill); background: var(--ink); color: var(--bg); font-size: var(--fs-sm); font-weight: 600; box-shadow: var(--shadow); }
+.pill { display: inline-flex; align-items: center; gap: var(--s-2); padding: var(--s-2) var(--s-4) var(--s-2) var(--s-2); border-radius: var(--radius-sm); background: var(--ink); color: var(--bg); font-size: var(--fs-sm); font-weight: 600; box-shadow: var(--shadow); }
 .ring { width: 28px; height: 28px; flex: none; }
 .ringTrack { stroke: color-mix(in srgb, var(--bg) 25%, transparent); }
 .ringBar { stroke: var(--brand-tint); transition: stroke-dashoffset var(--dur) var(--ease); }

@@ -112,7 +112,8 @@ export default function Ulas() {
         <p className="small">Some hours may be covered by a payment to the ULAS Fund. Sources found so far say {peso(ULAS_CONFIG.contributionPerHour.value)} per hour, for up to {cap} hours. The cap is one of the conflicting rules.</p>
         <div className="field" style={{ maxWidth: 280 }}>
           <label htmlFor="pesos">Amount in pesos</label>
-          <input id="pesos" type="number" min="0" step="500" className="input" value={pesos} onChange={(e) => setPesos(e.target.value)} />
+          <p className="hint" id="pesos-hint">For example, 5000</p>
+          <input id="pesos" type="number" min="0" step="500" className="input" aria-describedby="pesos-hint" value={pesos} onChange={(e) => setPesos(e.target.value)} />
         </div>
         <p className="small" aria-live="polite">{pesos ? `This would cover ${fmtNum(offset)} hours${offset === cap ? " (the cap)" : ""}. Your personal minimum still has to be your own service.` : "Enter an amount to see how many hours it would cover. Nothing is paid here."}</p>
       </section>
@@ -127,8 +128,8 @@ export default function Ulas() {
               {Object.entries(ULAS_CONFIG).map(([k, r]) => (
                 <tr key={k}>
                   <td>{r.label}</td>
-                  <td>{typeof r.value === "number" && r.value < 1 ? `${r.value * 100}%` : typeof r.value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.value) ? fmtDate(r.value) : String(r.value)}</td>
-                  <td><span className={r.status === "conflict" ? s.conflict : s.unconf}>{r.status === "conflict" ? "Sources conflict" : "Unconfirmed"}</span></td>
+                  <td className="nb">{typeof r.value === "number" && r.value < 1 ? `${r.value * 100}%` : typeof r.value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.value) ? fmtDate(r.value) : String(r.value)}</td>
+                  <td>{r.status === "conflict" ? <span className={s.conflict}>Sources conflict</span> : <span className={s.unconf}>Unconfirmed</span>}</td>
                   <td>{r.source}</td>
                 </tr>
               ))}

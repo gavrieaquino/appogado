@@ -95,7 +95,7 @@ export default function Describe() {
           </ul>
           {(anyNo || (consentTried && !allYes)) && <p className={s.warn} role="alert" id="consent-need">{t("c.need")}</p>}
           <p className="hint">{t("c.retention")}</p>
-          <div className="btn-row">
+          <div className={`btn-row ${s.go}`}>
             <button className="btn btn-primary" aria-disabled={!allYes || undefined} aria-describedby={!allYes && consentTried ? "consent-need" : undefined}
               onClick={() => {
                 if (!allYes) {
@@ -151,7 +151,7 @@ export default function Describe() {
             {form.files.length > 0 && <ul className={s.fileList}>{form.files.map((f) => <li key={f}>{f}</li>)}</ul>}
           </div>
           <Notice />
-          <div className="btn-row">
+          <div className={`btn-row ${s.go}`}>
             <button type="submit" className="btn btn-primary">{t("f.next")}</button>
           </div>
         </form>
@@ -169,7 +169,7 @@ export default function Describe() {
               : <span key={i}>{x.text}</span>)}
           </div>
           <p className="hint">{t("r.limit")}</p>
-          <div className="btn-row">
+          <div className={`btn-row ${s.go}`}>
             <button className="btn btn-primary" onClick={make}>{t("r.make")}</button>
             <button className="btn" onClick={() => setStep("story")}>{t("r.edit")}</button>
           </div>

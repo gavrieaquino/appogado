@@ -5,7 +5,7 @@
 .kind { margin: 0 0 var(--s-1); font-size: var(--fs-sm); font-weight: 650; color: var(--brand-dark); }
 .title { margin: 0 0 var(--s-3); font: 700 1.25rem/1.25 var(--font-display); }
 .meta { display: flex; flex-wrap: wrap; gap: var(--s-1); padding: 0; margin: 0; list-style: none; }
-.chip { display: inline-flex; align-items: center; min-height: 26px; padding: 0 var(--s-2); border-radius: var(--radius-pill); background: var(--bg); font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+.chip { display: inline-flex; align-items: center; min-height: 26px; padding: 0 var(--s-2); border-radius: var(--radius-sm); background: var(--bg); font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
 .urgent { background: var(--warn-bg); color: var(--warn-ink); }
 .soon { background: var(--info-bg); color: var(--info-ink); }
 .routine { background: var(--bg); color: var(--muted); }
