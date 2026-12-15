@@ -2,6 +2,10 @@
 
 Newest first. One line each: what happened, what rule it became.
 
+- 2026-12-15 — The third-person brief voice rewrote quoted speech ("I will fire you" from the boss became "Client will fire you"), changing who said it. A fresh checker's probe inputs found it, not the author's tests. Rule: text transforms skip quoted speech, and every transform gets a probe list of hostile inputs before it ships.
+- 2026-12-15 — Full-page screenshots froze scroll-linked reveals (sections stayed transparent) and replayed the wordmark animation, and a scorer read both as design faults. Rule: score from viewport screenshots taken in place, and confirm any "blank gap" by scrolling a real page.
+- 2026-12-15 — A fresh-context checker stopped at the usage limit after one command. Rule: run the full gate yourself first; spend the single subagent run on what you cannot judge yourself (fresh eyes, hostile inputs, scoring).
+- 2026-12-14 — The design-stack ban scan found gradients, glass and uppercase labels that earlier decisions had added on purpose (D27, D31). Rule: bans are enforced in code (`npm run check:design`), so a later decision cannot reintroduce them silently.
 - 2026-11-26 — The new snap sheet rendered 1029 px wide on a 390 px phone: the page's own `.col` and the sheet's `.sheet` had equal specificity and the page won. The smoke drag test caught it. Rule: a reusable positioned component raises its own selector specificity (`aside.sheet`).
 - 2026-11-26 — The demo clock at midnight Manila was the previous day in UTC, so "today" showed 24 Nov and days-left differed by one between screens. Rule: fixed demo times are set at noon local.
 - 2026-11-25 — The user said the UI was "not good at all" and asked whether the LAMBAT inspiration had been read. Only the summary had; the LAMBAT source (tokens, shell, answer card, map page) had not, and the UI used none of its visual system. Rule: read a reference's source before building, build its kit first (`gis-ui-kit`), then follow its build order.
