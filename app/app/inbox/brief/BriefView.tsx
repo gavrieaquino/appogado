@@ -127,7 +127,7 @@ export default function BriefView() {
 
   return (
     <div className="page-in">
-    <p className="no-print"><Link href="/app/inbox/">← Inbox</Link></p>
+    <p className="no-print"><Link className="back" href="/app/inbox/">← Inbox</Link></p>
     <Answer kicker={kicker}>{answer}</Answer>
     <div className={s.grid}>
       <div>

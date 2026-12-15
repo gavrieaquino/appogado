@@ -31,9 +31,20 @@ describe("template brief voice and title", () => {
 });
 
 describe("template brief voice edge cases", () => {
-  it("keeps quoted speech with its speaker", () => {
-    expect(thirdPerson('My boss said "I will fire you" and sent me home.')).toBe('The client\'s boss said "I will fire you" and sent the client home.');
-    expect(thirdPerson("He wrote \u201cI own this house\u201d to me.")).toBe("He wrote \u201cI own this house\u201d to the client.");
+  it("leaves any sentence with quoted speech exactly as written, so no one else's words become the client's", () => {
+    expect(thirdPerson('My boss said "I will fire you" and sent me home. I left.')).toBe('My boss said "I will fire you" and sent me home. Client left.');
+    expect(thirdPerson("He wrote \u201cI own this house\u201d to me.")).toBe("He wrote \u201cI own this house\u201d to me.");
+    expect(thirdPerson('He said "she said "I quit" to me" and I left.')).toBe('He said "she said "I quit" to me" and I left.');
+    expect(thirdPerson('She told me "I quit. I cried.')).toBe('She told me "I quit. I cried.');
+    expect(thirdPerson('He said "I quit. I am done. I go." Then I left.')).toBe('He said "I quit. I am done. I go." Then Client left.');
+  });
+  it("makes verbs agree and turns questions around", () => {
+    expect(thirdPerson("I want my final pay. I don't know why.")).toBe("Client wants the client's final pay. Client doesn't know why.");
+    expect(thirdPerson("Am I liable? Can I sue?")).toBe("Is the client liable? Can the client sue?");
+    expect(thirdPerson("Me and my wife rent a room.")).toBe("The client and the client's wife rent a room.");
+  });
+  it("does not treat a numeral or an initial as the narrator", () => {
+    expect(thirdPerson("See Part I and Section I. My I.D. card is gone.")).toBe("See Part I and Section I. The client's I.D. card is gone.");
   });
   it("handles contractions with straight and curly apostrophes", () => {
     expect(thirdPerson("I'm late, I've paid, I'll go, I'd go.")).toBe("Client is late, Client has paid, Client will go, Client would go.");
@@ -44,15 +55,19 @@ describe("template brief voice edge cases", () => {
     expect(thirdPerson("[NAME] took my [PHONE]")).toBe("[NAME] took the client's [PHONE]");
     expect(thirdPerson("Item iMessage Mimi myth")).toBe("Item iMessage Mimi myth");
   });
+  it("keeps Filipino wants whole when stripping a prefix would leave a fragment", () => {
+    expect(titleFrom("Kailangan ko ng tulong", "labor")).toBe("Kailangan ko ng tulong");
+    expect(titleFrom("Kailangan kong mabayaran", "labor")).toBe("Mabayaran");
+  });
   it("falls back for wants that carry no content", () => {
     for (const w of ["I", "my", "...", "!!!", "I want to", "To", "I want to my"]) expect(titleFrom(w, "labor")).toBe("Work and employment matter");
   });
   it("caps very long titles by characters as well as words", () => {
     const t = titleFrom("x".repeat(3000), "labor");
-    expect(t.length).toBe(71);
+    expect(t.length).toBe(70);
     expect(t.endsWith("…")).toBe(true);
     const u = titleFrom("Recover the deposit, the advance rent, the overpaid utilities and the damaged appliances", "land");
-    expect(u.length).toBeLessThanOrEqual(71);
+    expect(u.length).toBeLessThanOrEqual(70);
     expect(u.endsWith("…")).toBe(true);
   });
 });

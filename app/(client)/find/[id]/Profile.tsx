@@ -20,7 +20,7 @@ export default function Profile({ id }: { id: string }) {
   return (
     <div className={`page-in ${s.grid}`}>
       <div>
-        <p><Link href="/find/">← {t("pf.back")}</Link></p>
+        <p><Link className="back" href="/find/">← {t("pf.back")}</Link></p>
         <h1 className={s.name}>{name}</h1>
         <p className={s.checked}><span className={s.tick} aria-hidden>✓</span>{t("pf.checked", { date: fmtDate(l.verifiedOn) })}</p>
         <h2 className={s.h2}>{t("pf.facts")}</h2>

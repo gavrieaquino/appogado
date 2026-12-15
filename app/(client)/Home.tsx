@@ -68,7 +68,7 @@ export default function Home() {
           <p>{t("h.quote")}</p>
           <cite>{t("h.cite")}</cite>
         </blockquote>
-        <Notice />
+        <div className={s.notice}><Notice /></div>
       </div>
     </div>
   );

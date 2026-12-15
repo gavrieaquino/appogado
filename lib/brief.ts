@@ -50,36 +50,52 @@ export function sentences(text: string, max = 5): string[] {
 // Lawyers read briefs in the third person ("Client resigned..."), like the sample briefs.
 // English only: Filipino stays as the client wrote it, and the card says "Written in Filipino".
 export function thirdPerson(text: string): string {
-  // Quoted speech keeps its speaker: "I will fire you" said by the boss must not become "Client will...".
-  return text.split(/("[^"]*"|“[^”]*”)/).map((part, i) => (i % 2 ? part : voiceOf(part))).join("");
+  // A sentence with any quote mark stays exactly as written: quotes can be nested or unbalanced, and
+  // putting someone else's words ("I will fire you") in the client's mouth is worse than mixed voice.
+  // A sentence that starts inside an open quotation (multi-sentence or unclosed) is left alone too.
+  let open = false;
+  return text.split(/(?<=[.!?]|[.!?]["”])(\s+)/).map((part) => {
+    const keep = open || /["“”]/.test(part);
+    for (const ch of part) open = ch === "“" ? true : ch === "”" ? false : ch === '"' ? !open : open;
+    return keep ? part : voiceOf(part);
+  }).join("");
 }
 
 const A = "['’]"; // straight or curly apostrophe
 // "I'd" + past participle means "I had"; otherwise "I would". Regular -ed plus the common irregulars.
 const PARTICIPLE = "\\w+ed|been|paid|gone|done|seen|told|said|left|sent|made|had|got|gotten|given|taken|known|bought|brought|lost|spent|kept|found|heard|thought|met|lent|borrowed|won|written|signed";
+// Present-tense verbs that follow "I" in intake stories; "Client" needs the -s form.
+const PRESENT: Record<string, string> = { want: "wants", need: "needs", live: "lives", work: "works", owe: "owes", know: "knows", think: "thinks", feel: "feels", hope: "hopes", believe: "believes", rent: "rents", own: "owns", pay: "pays", stay: "stays", plan: "plans", wish: "wishes", worry: "worries", do: "does", go: "goes", get: "gets", earn: "earns", receive: "receives", "don't": "doesn't", "don’t": "doesn’t" };
+// "I" that is a numeral or an initial, not the narrator: "Part I", "Section I", "I.D.".
+const NOT_NARRATOR = "(?<!\\b(?:Part|Section|Article|Chapter|Title|Book|Annex|Exhibit|Rule|Volume|Phase|Grade|Class|Level|Schedule)\\s)";
 function voiceOf(text: string): string {
+  const I = `${NOT_NARRATOR}\\bI`;
   return text
-    .replace(new RegExp(`\\bI(?:${A}m| am)\\b`, "g"), "Client is")
-    .replace(new RegExp(`\\bI(?:${A}ve| have)\\b`, "g"), "Client has")
-    .replace(new RegExp(`\\bI${A}ll\\b`, "g"), "Client will")
-    .replace(new RegExp(`\\bI${A}d (${PARTICIPLE})\\b`, "g"), "Client had $1")
-    .replace(new RegExp(`\\bI${A}d\\b`, "g"), "Client would")
-    .replace(/\bI\b/g, "Client")
+    .replace(/\bAm I\b/g, "Is the client")
+    .replace(/\b(Do|Did|Can|Could|Should|Will|Would|Must|May|Might|Have) I\b/g, (_, v: string) => `${v === "Do" ? "Does" : v === "Have" ? "Has" : v} the client`)
+    .replace(new RegExp(`${I}(?:${A}m| am)\\b`, "g"), "Client is")
+    .replace(new RegExp(`${I}(?:${A}ve| have)\\b`, "g"), "Client has")
+    .replace(new RegExp(`${I}${A}ll\\b`, "g"), "Client will")
+    .replace(new RegExp(`${I}${A}d (${PARTICIPLE})\\b`, "g"), "Client had $1")
+    .replace(new RegExp(`${I}${A}d\\b`, "g"), "Client would")
+    .replace(new RegExp(`${I} (${Object.keys(PRESENT).join("|")})\\b`, "g"), (_, v: string) => `Client ${PRESENT[v]}`)
+    .replace(new RegExp(`${I}\\b(?!\\.\\w)`, "g"), "Client")
     .replace(/\bMy\b/g, "The client's")
     .replace(/\bmy\b/g, "the client's")
+    .replace(/\bMe\b/g, "The client")
     .replace(/\bme\b/g, "the client");
 }
 
 // Title from what the client wants, so it names this matter rather than repeating the category.
 export function titleFrom(wants: string, category: PracticeArea): string {
   const core = wants.trim()
-    .replace(/^(?:I (?:want|need|would like)(?: to)?|Gusto (?:ko|kong)|Kailangan (?:ko|kong)|To)\s+/i, "")
+    .replace(/^(?:I (?:want|need|would like)(?: to)?|Gusto kong|Kailangan kong|To)\s+/i, "")
     .replace(/\b(?:my|the client's)\s+/gi, "")
     .replace(/[.!?]+$/, "");
   if (core.length < 4 || core === "Not stated") return `${PRACTICE[category].en} matter`;
   const words = core.split(/\s+/);
   let short = words.length > 9 ? words.slice(0, 9).join(" ") : core;
-  if (short.length > 70) { const cut = short.lastIndexOf(" ", 70); short = short.slice(0, cut > 20 ? cut : 70); }
+  if (short.length > 69) { const cut = short.lastIndexOf(" ", 69); short = short.slice(0, cut > 20 ? cut : 69); } // 70 with the ellipsis
   if (short !== core) short += "…";
   return short[0].toUpperCase() + short.slice(1);
 }

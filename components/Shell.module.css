@@ -11,7 +11,7 @@
 :global(html[data-nav="closed"]) .nav { width: var(--nav-w-closed); }
 .nav :focus-visible { outline-color: #fff; }
 .head { display: flex; align-items: center; gap: var(--s-2); min-height: 48px; padding: 0 var(--s-2); }
-.brand { display: flex; align-items: center; gap: 10px; min-width: 0; color: #fff; text-decoration: none; white-space: nowrap; }
+.brand { display: flex; align-items: center; min-height: var(--touch); gap: 10px; min-width: 0; color: #fff; text-decoration: none; white-space: nowrap; }
 .brand:hover .word { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .mark {
   flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--radius-sm);
@@ -58,6 +58,7 @@
 .main { flex: 1; width: 100%; max-width: 1120px; padding: var(--s-5) var(--s-6) var(--s-6); }
 .main:focus { outline: none; }
 .mainFull { position: relative; flex: 1; min-height: 0; height: 100dvh; }
+.pageFoot a { display: inline-flex; align-items: center; min-height: var(--touch); }
 .pageFoot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); padding: var(--s-3) var(--s-6) var(--s-5); font-size: var(--fs-sm); color: var(--muted); border-top: 1px solid var(--line); }
 
 @media (max-width: 767px) {
