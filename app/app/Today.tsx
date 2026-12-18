@@ -6,13 +6,12 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { useBookings, useBriefs, useHours } from "@/lib/useLawyer";
 import { firmSummary, summarize } from "@/lib/ulas";
-import { DEMO_TODAY, demoToday, fmtDate, fmtNum, peso } from "@/lib/demo";
+import { demoToday, fmtDate, fmtNum, peso } from "@/lib/demo";
 import { PRACTICE } from "@/lib/practice";
 import { account, firm, fullName, me } from "@/lib/data";
 import { Answer } from "@/components/Honest";
 import UlasMeter from "@/components/UlasMeter";
 import RollNumber from "@/components/RollNumber";
-import Icon from "@/components/Icon";
 import s from "./today.module.css";
 
 export default function Today() {
@@ -29,7 +28,7 @@ export default function Today() {
 
   return (
     <div className="page-in">
-      <Answer kicker={`${fmtDate(DEMO_TODAY)} · ${fullName(me)} · sample lawyer`}>
+      <Answer kicker={`${fullName(me)}, sample lawyer`}>
         {fresh.length} new {fresh.length === 1 ? "brief" : "briefs"}, {urgent.length} urgent. {fmtNum(sum.credited)} of {sum.required} ULAS hours, {sum.daysLeft} days left.
       </Answer>
 
@@ -42,7 +41,7 @@ export default function Today() {
             <div><dt>Pace</dt><dd>{fmtNum(sum.hoursPerMonthNeeded)} h a month</dd></div>
             <div><dt>Period ends</dt><dd>{fmtDate(sum.periodEnd)}</dd></div>
           </dl>
-          <p className={s.note}>Rules not yet confirmed by a lawyer.</p>
+          <p className={s.note}>Rules not yet confirmed.</p>
         </section>
 
         <section className={`${s.tile} ${s.briefs}`} aria-labelledby="t-briefs">
@@ -52,7 +51,7 @@ export default function Today() {
             {fresh.slice(0, 3).map((b) => (
               <li key={b.id}>
                 <span className={b.urgency === "urgent" ? s.dotUrgent : s.dot} aria-hidden />
-                <span className={s.lt}>{b.title}<span className={s.ls}>{PRACTICE[b.category].en}{b.proBonoRequested ? " · pro bono asked" : ""}</span></span>
+                <span className={s.lt}>{b.title}<span className={s.ls}>{PRACTICE[b.category].en}</span>{b.proBonoRequested && <span className={s.tagPb}>Pro bono asked</span>}</span>
               </li>
             ))}
           </ul>
@@ -62,7 +61,7 @@ export default function Today() {
           <h2 id="t-next" className={s.h}><Link href="/app/bookings/" className={s.cover}>Next appointment</Link></h2>
           {next ? (
             <>
-              <p className={s.mid}>{fmtDate(next.date!)}<span className={s.unit}>{next.time} · {next.mode}</span></p>
+              <p className={s.mid}>{fmtDate(next.date!)}<span className={s.unit}>{next.time}, {next.mode.charAt(0).toLowerCase() + next.mode.slice(1)}</span></p>
               <p className={s.small}>{next.matter}</p>
               <span className={next.tag === "probono" ? s.tagPb : s.tag}>{next.tag === "probono" ? "Pro bono" : "Paid"}</span>
             </>
@@ -85,10 +84,9 @@ export default function Today() {
         <section className={`${s.tile} ${s.plan}`} aria-labelledby="t-plan">
           <h2 id="t-plan" className={s.h}><Link href="/app/account/" className={s.cover}>Plan and account</Link></h2>
           <p className={s.mid}>{peso(account.foundingPrice)}<span className={s.unit}>a month, founding rate</span></p>
-          <p className={s.small}>Until {fmtDate(account.foundingUntil)}. Never shown on your public profile.</p>
+          <p className={s.small}>Until {fmtDate(account.foundingUntil)}. Not shown on your profile.</p>
         </section>
       </div>
-      <p className={s.foot}><Icon name="arrow" size={16} /> Each tile opens its screen. Sample data only.</p>
     </div>
   );
 }
