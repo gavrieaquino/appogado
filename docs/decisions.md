@@ -72,3 +72,12 @@ white paper, hueless black ink, Epilogue 700/400 (self-hosted, replaces Space Gr
 that means "open, act here" (replaces the D32 gold), hairline edges and no resting shadow, 12 px cards and 10 px controls
 and buttons (replaces pill buttons from D38). Layouts are unchanged (restyle depth). Purple brand (M10) is superseded
 pending the owner's comparison. Project rules still win over Hallmark: compliance, 44 px targets, answer first.
+
+## D40 (18 Dec 2026): Motion for the video demo (amends D37)
+The owner asked for animation wherever it applies, for a demo video, using eight named patterns. Added in
+`components/motion/` and `app/globals.css`: magnetic primary buttons (fine pointers only), toggle squash
+(language toggle, switches), hold to confirm (Reset demo), tap pill glide (Inbox tabs, the existing nav
+indicator), skeleton handoff (`.handoff`, on the brief review), button to progress (Send for pro bono help),
+origin-aware popovers (? terms), search expand (Inbox). Transforms and opacity only; every pattern is off or
+instant under prefers-reduced-motion; hold to confirm works from the keyboard (hold Space or Enter).
+D37's "no entrance animation on screens seen often" is relaxed for the demo; revisit before the pilot.

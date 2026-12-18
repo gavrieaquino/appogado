@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import SearchExpand from "@/components/motion/SearchExpand";
 import { useBriefs } from "@/lib/useLawyer";
 import { PRACTICE } from "@/lib/practice";
 import { fmtDate } from "@/lib/demo";
@@ -21,7 +22,15 @@ export default function Inbox() {
   const [tab, setTab] = useState<BriefStatus>("new");
   const fresh = briefs.filter((b) => b.status === "new");
   const urgent = fresh.filter((b) => b.urgency === "urgent").length;
-  const shown = briefs.filter((b) => b.status === tab);
+  const [q, setQ] = useState("");
+  const shown = briefs.filter((b) => b.status === tab && (!q || b.title.toLowerCase().includes(q.toLowerCase())));
+  // Tap pill glide (motion pattern 4): one indicator slides to the selected tab.
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const [ind, setInd] = useState<{ x: number; w: number } | null>(null);
+  useLayoutEffect(() => {
+    const el = tabsRef.current?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (el) setInd({ x: el.offsetLeft, w: el.offsetWidth });
+  }, [tab, briefs.length]);
   return (
     <div className="page-in">
       <Answer kicker={`${fullName(me)}, sample lawyer`}>
@@ -29,7 +38,9 @@ export default function Inbox() {
       </Answer>
       <p className="muted small">You see only briefs that clients sent to you or that partner clinics routed to you for pro bono. Lawyers cannot browse or contact clients first.</p>
 
-      <div className={s.tabs} role="tablist" aria-label="Filter briefs">
+      <div className={s.bar}>
+      <div ref={tabsRef} className={s.tabs} role="tablist" aria-label="Filter briefs">
+        {ind && <span className={s.ind} aria-hidden style={{ transform: `translateX(${ind.x}px)`, width: ind.w }} />}
         {TABS.map((x) => {
           const n = briefs.filter((b) => b.status === x.key).length;
           return (
@@ -38,6 +49,8 @@ export default function Inbox() {
             </button>
           );
         })}
+      </div>
+      <SearchExpand value={q} onChange={setQ} label="Search briefs" />
       </div>
 
       {shown.length === 0 ? (

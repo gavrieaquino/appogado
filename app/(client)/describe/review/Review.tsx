@@ -11,6 +11,7 @@ import BriefCard from "@/components/BriefCard";
 import Notice from "@/components/Notice";
 import Term from "@/components/Term";
 import { Honest } from "@/components/Honest";
+import ProgressButton from "@/components/motion/ProgressButton";
 import s from "./review.module.css";
 
 export default function Review() {
@@ -32,7 +33,7 @@ export default function Review() {
 
   const area = PRACTICE[draft.category][lang];
   return (
-    <div className={`page-in ${s.grid}`}>
+    <div className={`page-in handoff ${s.grid}`}>
       <div>
         <header className={s.head}>
           <h1 className={s.title}>{t("rv.title")}</h1>
@@ -87,7 +88,7 @@ export default function Review() {
           <h3><Term def={t("t.probono")}>{t("rv.pb")}</Term></h3>
           <p className="muted small">{t("rv.pbD")}</p>
           {pb ? (
-            <button className="btn btn-primary" onClick={() => { sendBrief("probono-routing", true); router.push("/sent/"); }}>{t("rv.pbSend")}</button>
+            <ProgressButton busy={lang === "en" ? "Sending your brief" : "Ipinapadala ang buod mo"} done={lang === "en" ? "Sent" : "Naipadala"} onDone={() => { sendBrief("probono-routing", true); router.push("/sent/"); }}>{t("rv.pbSend")}</ProgressButton>
           ) : (
             <button className="btn" onClick={() => setPb(true)} disabled={editing}>{t("rv.pb")}</button>
           )}
