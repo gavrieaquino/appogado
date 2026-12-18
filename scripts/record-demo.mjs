@@ -38,12 +38,11 @@ await ctx.addInitScript(() => {
   });
 });
 const page = await ctx.newPage();
-let mx = 720, my = 450;
+
 const wait = (ms) => page.waitForTimeout(ms);
-const glide = async (x, y, steps = 28) => { await page.mouse.move(x, y, { steps }); mx = x; my = y; };
+const glide = async (x, y, steps = 28) => { await page.mouse.move(x, y, { steps }); };
 const to = async (loc, steps = 28) => { await loc.scrollIntoViewIfNeeded(); const b = await loc.boundingBox(); await glide(b.x + b.width / 2, b.y + b.height / 2, steps); return b; };
 const click = async (loc, pause = 500) => { await to(loc); await wait(180); await page.mouse.down(); await page.mouse.up(); await wait(pause); };
-const type = async (loc, text) => { await click(loc, 200); await page.keyboard.type(text, { delay: 70 }); };
 
 // 1. Home
 await page.goto(BASE + "/");
@@ -89,9 +88,14 @@ await page.keyboard.type("final", { delay: 110 });
 await wait(1500);
 await page.keyboard.press("Escape");
 await wait(800);
-await click(page.locator("main li a").first(), 1500);
-await click(page.getByRole("radio", { name: "No conflict" }), 700);
-await click(page.getByRole("button", { name: "Accept as pro bono" }), 1800);
+// Open the brief this demo just sent (falls back to the first brief if routing put it elsewhere).
+const mine = page.locator("main li", { has: page.getByText(/From this demo/) }).getByRole("link");
+await click((await mine.count()) ? mine.first() : page.locator("main li a").first(), 1800);
+await page.mouse.wheel(0, 260); await wait(900);
+await click(page.getByRole("radio", { name: "No conflict" }), 1100);
+await click(page.getByRole("button", { name: "Accept as pro bono" }), 600);
+await page.getByText("You accepted this as pro bono.").first().scrollIntoViewIfNeeded();
+await wait(2600);
 
 // 5. Hold to reset
 const reset = page.getByRole("button", { name: /Reset demo/ }).first();
