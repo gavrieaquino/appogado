@@ -25,7 +25,7 @@ export default function Profile({ id }: { id: string }) {
         <p className={s.checked}><span className={s.tick} aria-hidden>✓</span>{t("pf.checked", { date: fmtDate(l.verifiedOn) })}</p>
         <h2 className={s.h2}>{t("pf.facts")}</h2>
         <dl className={s.facts}>
-          <div><dt>{t("pf.roll")}</dt><dd>{l.rollNo} · {l.rollStatus}</dd></div>
+          <div><dt>{t("pf.roll")}</dt><dd>{l.rollNo}, {l.rollStatus}</dd></div>
           <div><dt>{t("pf.areas")}</dt><dd>{l.practiceAreas.map((a) => PRACTICE[a][lang]).join(", ")}</dd></div>
           <div><dt>{t("lc.speaks")}</dt><dd>{l.languages.map((x) => LANGUAGES[x]).join(", ")}</dd></div>
           <div><dt>{t("pf.office")}</dt><dd>{l.barangay}, {l.city}</dd></div>

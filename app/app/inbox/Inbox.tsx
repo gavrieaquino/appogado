@@ -24,7 +24,7 @@ export default function Inbox() {
   const shown = briefs.filter((b) => b.status === tab);
   return (
     <div className="page-in">
-      <Answer kicker={`${fullName(me)} · sample lawyer`}>
+      <Answer kicker={`${fullName(me)}, sample lawyer`}>
         {fresh.length} new {fresh.length === 1 ? "brief" : "briefs"}. {urgent} marked urgent.
       </Answer>
       <p className="muted small">You see only briefs that clients sent to you or that partner clinics routed to you for pro bono. Lawyers cannot browse or contact clients first.</p>
@@ -57,10 +57,10 @@ export default function Inbox() {
                   {b.urgency === "soon" && <li className={`${s.chip} ${s.soon}`}>Soon</li>}
                   {b.proBonoRequested && <li className={`${s.chip} ${s.pb}`}>Pro bono asked</li>}
                   {b.status === "accepted" && <li className={`${s.chip} ${b.acceptedAs === "probono" ? s.pb : ""}`}>Accepted as {b.acceptedAs === "probono" ? "pro bono" : "paid"}</li>}
-                  {b.demo && <li className={`${s.chip} ${s.demo}`}>From this demo{to ? ` · ${to}` : ""}</li>}
+                  {b.demo && <li className={`${s.chip} ${s.demo}`}>From this demo{to ? `, ${to}` : ""}</li>}
                 </ul>
                 <p className={s.meta}>
-                  {fmtDate(b.receivedAt)} · Written in {b.language === "fil" ? "Filipino" : "English"} · {b.source === "partner-clinic" ? b.partner : "Sent by the client"}
+                  {fmtDate(b.receivedAt)}, written in {b.language === "fil" ? "Filipino" : "English"}{b.source === "partner-clinic" ? `, from ${b.partner}` : ""}
                 </p>
               </li>
             );

@@ -19,7 +19,7 @@ export default function Page() {
       <section className={s.hero}>
         <p className={s.kicker}>For lawyers and law firms in the Philippines</p>
         <h1 className={s.title}>Get discovered by the right clients, triage every matter in a minute, and stay ULAS-compliant.</h1>
-        <p className={s.lead}>One subscription covers a verified directory listing, one-page case briefs from clients, and tracking for your 60 pro bono hours. Clients never pay. APPogado never takes a share of your fees.</p>
+        <p className={s.lead}>One subscription. Clients never pay. APPogado never takes a share of your fees.</p>
         <div className="btn-row">
           <Link className="btn btn-primary" href="/app/inbox/">Open the lawyer demo</Link>
           <a className="btn" href="#pricing">See pricing</a>
@@ -28,32 +28,32 @@ export default function Page() {
 
       <section className={`${s.job} reveal`}>
         <div>
-          <p className={s.n}>1 · Get discovered</p>
+          <p className={s.n}>1. Get discovered</p>
           <h2 className={s.h2}>A listing that is the same for everyone</h2>
-          <p className="muted">Clients filter by kind of matter, city, language and years of practice. Every card shows the same verified facts, in alphabetical order. Nobody can pay to be listed higher, so your listing stays within the CPRA rules on advertising.</p>
+          <p className="muted">Every card shows the same verified facts, in alphabetical order. Nobody can pay to be listed higher, so your listing stays within the CPRA rules on advertising.</p>
         </div>
         <div className={s.preview}><LawyerCard lawyer={card} lang="en" /></div>
       </section>
 
       <section className={`${s.job} reveal`}>
         <div>
-          <p className={s.n}>2 · Triage in a minute</p>
+          <p className={s.n}>2. Triage in a minute</p>
           <h2 className={s.h2}>Every matter arrives as a one-page brief</h2>
-          <p className="muted">Clients describe the problem in English or Filipino. You get the key facts, the kind of matter, how urgent it is, the documents, and the other party&rsquo;s name for your conflict check. Accept as paid or pro bono, ask for more, or decline.</p>
+          <p className="muted">Key facts, urgency, documents, and the other party&rsquo;s name for your conflict check. Accept as paid or pro bono, ask for more, or decline.</p>
         </div>
         <div className={s.preview}><BriefCard brief={brief} headingLevel={3} /></div>
       </section>
 
       <section className={`${s.job} reveal`}>
         <div>
-          <p className={s.n}>3 · Stay ULAS-compliant</p>
+          <p className={s.n}>3. Stay ULAS-compliant</p>
           <h2 className={s.h2}>Your 60 hours, counted as you go</h2>
-          <p className="muted">Pro bono matters log their hours when you close each appointment. You see your personal minimum, the days left, and a report ready to print. Firms see the pool and who is behind. Partner legal aid clinics can route vetted pro bono matters to you.</p>
+          <p className="muted">Hours log when you close a pro bono appointment. A report is ready to print. Firms see the pool and who is behind.</p>
         </div>
         <div className={`${s.preview} ${s.ulas}`}>
           <p className={s.ulasLine}>{fmtNum(sum.credited)} of {sum.required} hours. {sum.personalMinimum}-hour personal minimum met. {sum.daysLeft} days left.</p>
           <div className={s.bar}><span style={{ width: `${(sum.credited / sum.required) * 100}%` }} /></div>
-          <p className="hint">Sample lawyer. ULAS rules in this prototype are not yet confirmed by a lawyer.</p>
+          <p className="hint">Sample lawyer. ULAS rules not yet confirmed by a lawyer.</p>
         </div>
       </section>
 

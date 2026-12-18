@@ -65,7 +65,7 @@ export default function Describe() {
   return (
     <div className="page-in">
       <header className={s.head}>
-        <p className={s.step}>{t("d.step", { n: stepNo })} · {t(stepNo === 1 ? "d.s1" : stepNo === 2 ? "d.s2" : "d.s3")}</p>
+        <p className={s.step}>{t("d.step", { n: stepNo })}: {t(stepNo === 1 ? "d.s1" : stepNo === 2 ? "d.s2" : "d.s3")}</p>
         <h1 className={s.title}>{step === "consent" ? t("c.title") : step === "story" ? t("d.title") : t("r.title")}</h1>
         <ol className={s.dots} aria-hidden>{[1, 2, 3].map((n) => <li key={n} data-on={n <= stepNo || undefined} data-now={n === stepNo || undefined} />)}</ol>
       </header>

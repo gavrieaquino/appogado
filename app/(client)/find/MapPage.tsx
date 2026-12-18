@@ -96,7 +96,7 @@ export default function MapPage() {
     o.barangay,
     o.km !== null ? fmtKm(o.km) : null,
     o.lawyers.length ? (o.lawyers.length === 1 ? t("mp.match1") : t("mp.match", { n: o.lawyers.length })) : t("mp.noMatch"),
-  ].filter(Boolean).join(" · ");
+  ].filter(Boolean).join(", ");
   const mapRows: MapRow[] = useMemo(() => shown.map((o) => ({ id: o.id, name: o.name, lat: o.lat, lng: o.lng, matches: o.lawyers.length, rank: o.rank, sub: sub(o) })), [shown, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const areaLabel = f.area ? PRACTICE[f.area][lang].toLowerCase() : "";
@@ -231,7 +231,7 @@ export default function MapPage() {
                           {o.lawyers.map((l) => (
                             <li key={l.id}>
                               <Link href={`/find/${l.id}/`} className={s.lname}>{fullName(l)}</Link>
-                              <span className={s.lsub}>{l.practiceAreas.map((a) => PRACTICE[a][lang]).join(", ")} · {AVAILABILITY[l.availability][lang]}</span>
+                              <span className={s.lsub}>{l.practiceAreas.map((a) => PRACTICE[a][lang]).join(", ")}. {AVAILABILITY[l.availability][lang]}</span>
                             </li>
                           ))}
                         </ul>

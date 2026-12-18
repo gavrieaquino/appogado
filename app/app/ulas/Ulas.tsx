@@ -6,7 +6,6 @@ import { summarize, ULAS_CONFIG } from "@/lib/ulas";
 import { DEMO_TODAY, demoToday, fmtDate, fmtHours, fmtNum, peso } from "@/lib/demo";
 import { logHours } from "@/lib/actions";
 import { downloadCsv } from "@/lib/csv";
-import { fullName, me } from "@/lib/data";
 import { Answer, Honest } from "@/components/Honest";
 import UlasMeter from "@/components/UlasMeter";
 import Term from "@/components/Term";
@@ -37,7 +36,7 @@ export default function Ulas() {
 
   return (
     <div className="page-in">
-      <Answer kicker={`Compliance period ${fmtDate(sum.periodStart)} to ${fmtDate(sum.periodEnd)} · ${fullName(me)}`}>
+      <Answer kicker={`Compliance period ${fmtDate(sum.periodStart)} to ${fmtDate(sum.periodEnd)}`}>
         {fmtNum(sum.credited)} of {sum.required} hours. {sum.personalMet ? `${sum.personalMinimum}-hour personal minimum met.` : `${fmtNum(sum.personalMinimum - sum.rendered)} hours to your ${sum.personalMinimum}-hour personal minimum.`} {sum.daysLeft} days left.
       </Answer>
       <Honest>

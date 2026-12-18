@@ -9,7 +9,7 @@ export const metadata = { title: "Account · APPogado for lawyers (prototype)" }
 export default function Page() {
   return (
     <div className="page-in">
-      <Answer kicker={`${fullName(me)} · member since ${fmtDate(account.memberSince)}`}>
+      <Answer kicker={`${fullName(me)}, member since ${fmtDate(account.memberSince)}`}>
         {account.plan} plan at the founding rate of {peso(account.foundingPrice)} a month, until {fmtDate(account.foundingUntil)}.
       </Answer>
       <div className={s.cols}>

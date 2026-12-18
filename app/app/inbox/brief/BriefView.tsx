@@ -59,7 +59,7 @@ export default function BriefView() {
   const answer = decided ? outcome : named
     ? `Check for a conflict with ${brief.otherParty}, then accept, ask for more, or decline.`
     : "No other side is named. Accept, ask for more, or decline.";
-  const kicker = `${translate("en", `u.${brief.urgency}`)} · ${PRACTICE[brief.category].en} · received ${fmtDate(brief.receivedAt)}`;
+  const kicker = `${translate("en", `u.${brief.urgency}`)}, ${PRACTICE[brief.category].en}, received ${fmtDate(brief.receivedAt)}`;
 
   const panel = decided ? (
     <div className="stack">

@@ -14,7 +14,7 @@ const D = {
   "nav.ask": { en: "Ask the assistant", fil: "Magtanong sa assistant" },
   "nav.askShort": { en: "Ask", fil: "Magtanong" },
   "ask.title": { en: "Tell it as a chat, or ask a general question", fil: "Ikuwento sa chat, o magtanong ng pangkalahatang tanong" },
-  "ask.lead": { en: "The assistant asks the same questions as the form, one at a time, then makes your one-page brief. It follows a script, gives general information only, and does not send anything anywhere.", fil: "Itatanong ng assistant ang parehong tanong sa form, isa-isa, saka gagawin ang isang pahinang buod mo. Sumusunod ito sa script, pangkalahatang impormasyon lang ang ibinibigay, at wala itong ipinapadala kahit saan." },
+  "ask.lead": { en: "The same questions as the form, one at a time. General information only, and nothing is sent anywhere.", fil: "Ang parehong tanong sa form, isa-isa. Pangkalahatang impormasyon lang, at wala itong ipinapadala kahit saan." },
   "ask.panel": { en: "APPogado assistant", fil: "APPogado assistant" },
   "ask.scripted": { en: "Scripted, not AI", fil: "May script, hindi AI" },
   "ask.input": { en: "Your message", fil: "Ang mensahe mo" },

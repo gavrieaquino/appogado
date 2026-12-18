@@ -11,7 +11,7 @@ export default function Page() {
   const min = ULAS_CONFIG.personalMinimum.value;
   return (
     <div className="page-in">
-      <Answer kicker={`${firm.name} · ${firm.members.length} lawyers`}>
+      <Answer kicker={`${firm.name}, ${firm.members.length} lawyers`}>
         {f.behind.length} of {f.covered} covered lawyers have not met the {min}-hour personal minimum. Firm pool: {f.rendered} of {f.required} hours.
       </Answer>
       <Honest>

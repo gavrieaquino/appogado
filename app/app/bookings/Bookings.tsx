@@ -22,10 +22,10 @@ function Row({ b }: { b: Booking }) {
           {b.demo && <li className={`${s.chip} ${s.demo}`}>From this demo</li>}
         </ul>
         <p className={s.meta}>
-          {b.date ? `${fmtDate(b.date)}, ${b.time} · ${b.mode} · ${b.place}` : "Not scheduled yet"}
+          {b.date ? `${fmtDate(b.date)}, ${b.time}, ${b.mode.charAt(0).toLowerCase() + b.mode.slice(1)}, ${b.place}` : "Not scheduled yet"}
         </p>
         <p className={s.meta}>{pb ? "Hours you log when you close this count toward your ULAS hours." : "Paid directly to you. APPogado takes no share of your fee."}</p>
-        {b.status === "done" && <p className={s.done}>Closed{b.hoursLogged ? ` · ${fmtHours(b.hoursLogged)} logged to ULAS` : ""}</p>}
+        {b.status === "done" && <p className={s.done}>Closed{b.hoursLogged ? `, ${fmtHours(b.hoursLogged)} logged to ULAS` : ""}</p>}
       </div>
       <div className={s.actions}>
         <Link className="btn btn-quiet" href={`/app/inbox/brief/?id=${b.briefId}`}>Open brief</Link>
