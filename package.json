@@ -10,7 +10,8 @@
     "test": "vitest run",
     "check:compliance": "node scripts/compliance-check.mjs",
     "check:design": "node scripts/design-check.mjs",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "demo:video": "node scripts/record-demo.mjs"
   },
   "dependencies": {
     "@fontsource-variable/public-sans": "^5.2.6",
