@@ -90,6 +90,18 @@ img, svg { max-width: 100%; }
 /* Press feedback on anything pressable */
 .btn, .press { transition: transform var(--dur) var(--ease), background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
 .btn:active, .press:active { transform: scale(.97); }
+/* Magnetic primary (motion pattern 3): components/motion/Magnetic.tsx sets --mx/--my on hover. */
+.btn-primary { transform: translate(var(--mx, 0), var(--my, 0)); }
+.btn-primary:active { transform: translate(var(--mx, 0), var(--my, 0)) scale(.97); }
+/* Toggle squash (motion pattern 1): the switch knob stretches while it travels. */
+.switch input::after { transition: transform 260ms var(--ease), width 260ms var(--ease); }
+.switch input:active::after { width: 26px; }
+.switch input:checked:active::after { transform: translateX(12px); }
+/* Skeleton handoff (motion pattern 5): what replaces a skeleton rises in from where it stood. */
+.handoff { animation: handoff 420ms var(--ease) both; }
+.handoff > * { animation: handoff 420ms var(--ease) both; }
+.handoff > *:nth-child(2) { animation-delay: 50ms; } .handoff > *:nth-child(3) { animation-delay: 100ms; } .handoff > *:nth-child(n+4) { animation-delay: 150ms; }
+@keyframes handoff { from { opacity: 0; transform: translateY(8px); } }
 /* Lift on hover for cards that are links (desktop pointers only) */
 @media (hover: hover) { .lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); } }
 .lift { transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }

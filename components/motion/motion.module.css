@@ -1,0 +1,26 @@
+/* Hold to confirm: a fill sweeps left to right while held (transform only). */
+.hold { position: relative; overflow: hidden; isolation: isolate; touch-action: none; user-select: none; -webkit-user-select: none; }
+.fill { position: absolute; inset: 0; z-index: -1; background: var(--act-tint); transform: scaleX(0); transform-origin: left center; transition: transform 200ms var(--ease); }
+.hold[data-holding] .fill { transform: scaleX(1); transition: transform var(--hold-ms) linear; }
+
+/* Button to progress: label out, bar fills, tick in. Transforms and opacity only. */
+.prog { position: relative; overflow: hidden; }
+.label { display: inline-flex; align-items: center; gap: var(--s-2); transition: opacity 160ms var(--ease), transform 160ms var(--ease); }
+.track { position: absolute; left: 18%; right: 18%; top: 50%; height: 4px; margin-top: -2px; border-radius: var(--radius-pill); background: color-mix(in oklab, currentColor 25%, transparent); opacity: 0; transition: opacity 160ms var(--ease); overflow: hidden; }
+.bar { position: absolute; inset: 0; background: currentColor; transform: scaleX(0); transform-origin: left center; }
+.tick { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transform: scale(.6); transition: opacity 200ms var(--ease), transform 260ms var(--ease); }
+.tick path { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 280ms var(--ease) 60ms; }
+.prog[data-state="busy"] .label, .prog[data-state="done"] .label { opacity: 0; transform: translateY(-6px); }
+.prog[data-state="busy"] .track { opacity: 1; }
+.prog[data-state="busy"] .bar { transform: scaleX(1); transition: transform var(--prog-ms) cubic-bezier(.4, 0, .2, 1); }
+.prog[data-state="done"] .tick { opacity: 1; transform: scale(1); }
+.prog[data-state="done"] .tick path { stroke-dashoffset: 0; }
+
+/* Search expand (motion pattern 8): a search button that opens into a field. */
+.search { position: relative; display: inline-flex; align-items: center; height: var(--touch); width: var(--touch); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); transition: width 320ms var(--ease), border-color var(--dur) var(--ease); overflow: hidden; }
+.search[data-open] { width: min(320px, 100%); border-color: var(--ink); }
+.searchBtn { flex: none; display: grid; place-items: center; width: calc(var(--touch) - 2px); height: calc(var(--touch) - 2px); border: 0; background: none; color: var(--ink); cursor: pointer; }
+.searchIn { flex: 1; min-width: 0; border: 0; background: none; padding: 0 var(--s-2) 0 0; font: inherit; opacity: 0; transition: opacity 200ms var(--ease) 80ms; }
+.searchIn:focus { outline: none; }
+.search[data-open] .searchIn { opacity: 1; }
+.search:focus-within { outline: 3px solid var(--act); outline-offset: 2px; }

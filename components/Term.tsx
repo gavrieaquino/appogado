@@ -17,7 +17,13 @@ export default function Term({ children, def }: { children: React.ReactNode; def
     p.style.left = `${Math.max(16, Math.min(b.left, window.innerWidth - w - 16))}px`;
     const below = b.bottom + 10;
     const h = p.offsetHeight || 120;
-    p.style.top = `${below + h > window.innerHeight - 8 ? Math.max(8, b.top - h - 10) : below}px`;
+    const left = Math.max(16, Math.min(b.left, window.innerWidth - w - 16));
+    const up = below + h > window.innerHeight - 8;
+    const top = up ? Math.max(8, b.top - h - 10) : below;
+    p.style.top = `${top}px`;
+    // Origin-aware (motion pattern 7): the popover grows out of the term that opened it.
+    p.style.setProperty("--ox", `${Math.round(b.left + b.width / 2 - left)}px`);
+    p.style.setProperty("--oy", up ? "100%" : "0px");
   };
   return (
     <>

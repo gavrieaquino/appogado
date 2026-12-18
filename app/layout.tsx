@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "../design/tokens.css";
 import "./globals.css";
 import { epilogue } from "./fonts";
+import Magnetic from "@/components/motion/Magnetic";
 
 export const metadata: Metadata = {
   title: "APPogado prototype",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 // "only light" also tells Chrome's Auto Dark Mode not to darken the page (D33).
-export const viewport: Viewport = { width: "device-width", initialScale: 1, colorScheme: "only light", themeColor: "#4a2bb5" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, colorScheme: "only light", themeColor: "#141414" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         {children}
+        <Magnetic />
       </body>
     </html>
   );

@@ -9,4 +9,5 @@
   display: none; position: fixed; inset: auto; margin: 0; padding: var(--s-3); border: 1px solid var(--line); border-radius: var(--radius-sm);
   background: var(--surface); color: var(--ink); box-shadow: var(--shadow); font-size: var(--fs-sm); line-height: 1.45; font-weight: 400;
 }
-.pop:popover-open { display: block; }
+.pop:popover-open { display: block; transform-origin: var(--ox, 0) var(--oy, 0); animation: pop-in 180ms var(--ease); }
+@keyframes pop-in { from { opacity: 0; transform: scale(.92); } }

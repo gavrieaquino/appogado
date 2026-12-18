@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { resetDemo } from "@/lib/store";
+import HoldButton from "@/components/motion/HoldButton";
 import { useT, type Key } from "@/lib/i18n";
 import { DEMO_TODAY, fmtDate, withBase } from "@/lib/demo";
 import LangToggle from "./LangToggle";
@@ -97,10 +98,10 @@ export default function Shell({ audience, items, children }: Props) {
         <div className={s.foot}>
           <div className={s.lang}><LangToggle compact tone="brand" /></div>
           <Link href={other.href} className={s.item} title={other.text}><Icon name="swap" /><span className={s.full}>{other.short}</span></Link>
-          <button type="button" className={s.item} title={t("foot.reset")}
-            onClick={() => { resetDemo(); window.location.assign(withBase(audience === "client" ? "/" : "/app/")); }}>
+          <HoldButton className={s.item} label={`${t("foot.reset")} (hold)`}
+            onConfirm={() => { resetDemo(); window.location.assign(withBase(audience === "client" ? "/" : "/app/")); }}>
             <Icon name="reset" /><span className={s.full}>{t("foot.reset")}</span>
-          </button>
+          </HoldButton>
           <p className={s.meta}>Demo date {fmtDate(DEMO_TODAY)}</p>
         </div>
       </nav>
