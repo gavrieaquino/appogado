@@ -1,5 +1,5 @@
 .wrap { position: absolute; inset: 0; }
-.map { position: absolute; inset: 0; background: #dde3ee; z-index: 0; }
+.map { position: absolute; inset: 0; background: var(--map-bg); z-index: 0; }
 /* Quieter raster: OSM standard tiles are busy, so the data carries the page (gis-ui-kit "quiet basemap"). */
 .tiles { filter: saturate(.35) brightness(1.04) contrast(.92); }
 .fail { position: absolute; left: var(--s-3); right: var(--s-3); bottom: var(--s-3); z-index: 500; margin: 0; padding: var(--s-2) var(--s-3); border-radius: var(--radius-sm); background: var(--warn-bg); color: var(--warn-ink); font-weight: 600; font-size: var(--fs-sm); }
@@ -14,7 +14,7 @@
   transition: box-shadow .15s, transform .15s, opacity .15s;
 }
 :global(.ap-dot) { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--brand); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .5); cursor: pointer; transition: box-shadow .15s, opacity .15s; }
-:global(.ap-none) { display: block; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid #8f96ab; cursor: pointer; transition: opacity .15s; }
+:global(.ap-none) { display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--surface-raised); border: 3px solid var(--line-strong); cursor: pointer; transition: opacity .15s; }
 :global(.ap-you) { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); border: 4px solid #fff; box-shadow: 0 0 0 1px rgba(20, 26, 46, .4), 0 1px 6px rgba(0, 0, 0, .5); }
 :global(.ap-hl .ap-rank), :global(.ap-hl .ap-dot) { box-shadow: 0 0 0 4px var(--ink), 0 1px 6px rgba(0, 0, 0, .55); }
 :global(.ap-hl .ap-rank) { transform: scale(1.12); }

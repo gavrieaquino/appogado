@@ -64,3 +64,11 @@ Newest last. Each entry: date, decision, reason, what would reverse it.
 | M16 | Real office locations: lawyer-pinned at sign-up, checked in verification (D24) | Team | Open, needed before pilot |
 | M17 | QC boundary and barangay list source and licence (D24) | Team | Open, needed before pilot |
 | M18 | Lawyer review of the chat's general-information answers (`data/faq.json`, all `reviewed: false`) and of the advice-refusal and danger wording | Lawyer | Open, blocks any real user seeing the chat |
+
+## D39 (18 Dec 2026): Hallmark Ink theme applied as a restyle (pilot)
+The owner said the UI still read as AI-made after the g2k pass. Hallmark (Nutlope/hallmark, MIT, commit 04977e1) dealt three
+themes (Garden, Formwork, Ink); the owner chose **Ink**. Its tokens now fill the D27 token names in `design/tokens.css`:
+white paper, hueless black ink, Epilogue 700/400 (self-hosted, replaces Space Grotesk + Public Sans from D28), one teal
+that means "open, act here" (replaces the D32 gold), hairline edges and no resting shadow, 12 px cards and 10 px controls
+and buttons (replaces pill buttons from D38). Layouts are unchanged (restyle depth). Purple brand (M10) is superseded
+pending the owner's comparison. Project rules still win over Hallmark: compliance, 44 px targets, answer first.

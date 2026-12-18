@@ -1,41 +1,49 @@
-/* APPogado design tokens (decision D27).
-   Structure and values follow LAMBAT's token block (gis-ui-kit/styles/tokens.css):
-   grey page, white cards, one shadow, Space Grotesk for display and numbers, Public Sans for text.
-   Brand = APPogado purple (exact hex to confirm with the owner, M10). Gold = "act here" only:
-   nearest-office badges, the nav tick, the signature band. Gold is never small text on light. */
+/* Hallmark · theme: ink (dealt 3/3, seed help-first-time-client-quezon-e69e·0b9882d8·2026-12-18·r0) · ink: paper · redesign: restyle (pilot) · built: the project
+   critique: a community legal desk printed in plain black; teal means "open, act here"; no resting shadow, hairline edges.
+   waive 22 · ink and greys at zero chroma · a notice board is printed in plain black
+   APPogado design tokens. Values from the Hallmark Ink theme (D39), mapped onto the D27 token names,
+   so every screen takes the new system. --brand is now ink (structure, primary buttons); --act is teal
+   ("open, act here": nearest office, the nav tick, the answer-card bar). */
 
 :root {
   /* Brand: purple carries structure (rail, links, primary buttons, tags, meters, markers, focus). */
-  --brand: #4a2bb5;        /* white text on it: 9.3:1 */
-  --brand-dark: #33197f;
-  --brand-tint: #e9e4f8;
-  --brand-wash: #f5f3fc;
-  --on-brand: #ffffff;
+  --brand: oklch(16% 0 0);
+  --brand-dark: oklch(30% 0 0);
+  --brand-tint: oklch(94% 0.006 100);
+  --brand-wash: oklch(97% 0.004 100);
+  --on-brand: oklch(99.5% 0.003 100);
   /* Act here: LAMBAT gold. Ink text on it (9.7:1). */
   /* Third colour (D32): soft gold, solid accents only, never stripes, never small text. */
-  --act: #e9b949;
-  --act-dark: #c9962a;
-  --act-tint: #fbf1d9;
-  --on-act: #141a2e;
+  --act: oklch(50% 0.095 188);
+  --act-dark: oklch(42% 0.09 188);
+  --act-tint: oklch(93% 0.05 190);
+  --on-act: oklch(99.5% 0.003 100);
+  --act-soft-ink: oklch(27% 0.045 190);
   --gold: var(--act);
 
   /* Neutrals (LAMBAT) */
-  --ink: #141a2e;
-  --muted: #4a5168;
-  --line: #d3d6de;
-  --bg: #eeeeee;
-  --surface: #ffffff;
+  --ink: oklch(16% 0 0);
+  --ink-2: oklch(28% 0 0);
+  --muted: oklch(44% 0 0);
+  --line: oklch(89% 0.004 100);
+  --line-strong: oklch(58% 0 0); /* control edges: 3:1 on paper */
+  --map-bg: oklch(94% 0.006 100);
+  --bg: oklch(99.5% 0.003 100);
+  --surface: oklch(97% 0.004 100);
+  --surface-raised: oklch(99.5% 0.003 100);
   --card: var(--surface);
 
 
   /* Status (never used for ranking or prominence) */
-  --info-bg: #e9e4f8;  --info-ink: #33197f;
+  --info-bg: oklch(93% 0.05 190);  --info-ink: oklch(27% 0.045 190);
   --warn-bg: #fbe7dc;  --warn-ink: #6b2a0a;
   --ok-bg:   #e3f4e8;  --ok-ink:   #145c2c;
 
   /* Type: self-hosted Space Grotesk + Public Sans (decision D28), system fallback */
-  --font-text: var(--f-public-sans, "Public Sans"), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--f-space-grotesk, "Space Grotesk"), system-ui, sans-serif;
+  --font-text: var(--f-epilogue, "Epilogue"), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--f-epilogue, "Epilogue"), ui-sans-serif, system-ui, sans-serif;
+  --tracking-display: -0.04em;
+  --display-weight: 700;
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-md: 1rem;
@@ -49,14 +57,14 @@
   /* Shape and depth: one shadow for everything that floats */
   /* Radius scale (D37). Nested corners are concentric: outer = inner + padding. */
   --radius-xs: 4px;
-  --radius-sm: 8px;
+  --radius-sm: 10px;
   --radius-md: 12px;
   --radius: 12px;
   --radius-pill: 999px;
   /* Shadows: neutral black, layered, low opacity. Never tinted (D37). */
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 10px rgba(0, 0, 0, 0.08);
-  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.1);
+  --shadow: 0 0 0 1px var(--line); /* Ink: flat paper, a hairline edge, no resting shadow */
+  --shadow-soft: 0 0 0 1px var(--line);
+  --shadow-lift: 0 20px 40px rgba(0, 0, 0, 0.16); /* only under what floats */
 
   /* Motion (D37, amends D31): one ease for every state change, one spring for gestures only
      (the phone sheets and the map controls that ride on them). Durations, not curves, vary. */
